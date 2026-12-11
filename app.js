@@ -203,8 +203,8 @@ function alertBox(cls,lead,body){var ic=cls==='ok'?IC.ok:(cls==='flag'?IC.flag:(
 function scoreBlock(b){if(b.score_10==null)return '';var d=b.score_breakdown;var s=susp(b);
  return '<section class="blk score-blk'+(b.score_10>=9?' is-hot':'')+'"><div class="sb-head"><h4>性价比评分<span class="muted">改装 5 + 车况 3 + 距离 2</span></h4><div class="sbig '+scoreCls(b.score_10)+'"><b class="num">'+b.score_10.toFixed(1)+'</b><small class="num">/ 10</small></div></div>'+
  (b.score_10>=9?'<p class="hot-note">≥ 9 分高性价比</p>':'')+sectors(b,true)+
- (d.suspension?'<p class="susp"><span class="fl '+s[0]+'">'+esc(s[1])+'</span><span>'+esc(d.suspension_note||'')+(d.mods_capped?'；改装分已按 R3 避震规则封顶（原始 '+d.mods_raw.toFixed(1)+' → '+d.mods.toFixed(1)+'）':'')+'</span></p>':'')+
- '<p class="reason">'+esc(d.reason)+'</p><p class="fine">估算：改件新价约 '+(d.est_mod_value!=null?yen(d.est_mod_value):'—')+' ÷ 超出素车参考价（'+yen(d.base_price)+'）部分 '+yen(Math.max(d.premium,1000))+' = '+d.ratio+' 倍。评分为人工估算，仅供参考。</p></section>';}
+ (d.suspension?'<p class="susp"><span class="fl '+s[0]+'">'+esc(s[1])+'</span><span>'+esc(d.suspension_note||'')+(d.sus_deduction>0?'；避震扣 -'+d.sus_deduction.toFixed(1):'')+(d.fairing_deduction>0?'；无赛包扣 -'+d.fairing_deduction.toFixed(1):'')+((d.sus_deduction>0||d.fairing_deduction>0)&&d.base_mod_score!=null?'（基础 '+d.base_mod_score.toFixed(1)+' → '+d.mods.toFixed(1)+'）':'')+'</span></p>':'')+
+ '<p class="reason">'+esc(d.reason)+'</p><p class="fine">估算：改件二手估值约 '+(d.est_mod_value!=null?yen(d.est_mod_value):'—')+' ÷ 超出素车参考价（'+yen(d.base_price)+'）部分 '+yen(Math.max(d.premium,1000))+' = '+d.ratio+' 倍。评分为人工估算，仅供参考。</p></section>';}
 function detailHTML(b){var t=TM[b.tier];var al=[];
  if(b.flag)al.push(alertBox('flag','已隔离（'+esc(b.flag)+'）',esc(b.flag_reason)+'　· 原始归类：'+TM[b.tier0].label+'；不计入干净均价 / 中位数。'));
  if(b.good!=null&&b.good<95)al.push(alertBox('bad','好评率仅 '+b.good+'%','（&lt; 95%），下单前请重点核实实物与卖家。'));
