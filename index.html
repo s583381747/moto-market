@@ -1,48 +1,75 @@
 <!doctype html>
 <html lang="zh-CN" data-theme="light"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>凯越 350RR / 赫雷兹 · v2 试点三档验收报告</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>闲鱼赛道车行情</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="robots" content="noindex"></head><body>
-<nav class="models" aria-label="车型切换"><div class="wrap">
-<a class="model on" href="./" data-model="kove" aria-current="page">凯越 350RR<small>v2 · 208 台</small></a>
-<a class="model" href="#r3" data-model="r3">雅马哈 R3<small>v2 · 167 台</small></a>
-<span class="model soon" title="即将上线">KTM RC390<small>即将上线</small></span>
-<span class="model soon" title="即将上线">雅马哈 R15<small>即将上线</small></span>
-</div></nav>
-<header class="hero"><button class="theme-btn" id="themeBtn" type="button">🌙 深色模式</button>
-<div class="wrap">
-<div class="eyebrow" id="heroEyebrow">Kove 350RR · Xianyu (goofish) · Pilot v2 · 3-Tier Acceptance</div>
-<h1 id="heroH1">凯越 350RR / 赫雷兹 · 三档验收报告<small>完整赛化 / 半赛化 / 纯素车 + 异常价隔离 · 每台车真实图片 · 详情页 DOM 原文</small></h1>
-<div class="meta" id="heroMeta"></div>
-<div class="note" id="heroNote"></div>
+<script>try{if(localStorage.getItem('k350v2theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head><body>
+<a class="skip" href="#grid">跳到车源列表</a>
+<header class="topbar"><div class="wrap topbar-in">
+ <a class="brand" href="./" aria-label="闲鱼赛道车行情 首页"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M12 5.5v3M12 15.5v3M5.5 12h3M15.5 12h3"/><circle cx="12" cy="12" r="2.25"/></svg><span>赛道车行情</span></a>
+ <nav class="models" aria-label="车型切换">
+  <a class="model on" href="./" data-model="kove" aria-current="page">凯越 350RR<small>208 台</small></a>
+  <a class="model" href="#r3" data-model="r3">雅马哈 R3<small>167 台</small></a>
+  <span class="model soon" aria-disabled="true">KTM RC390<small>即将上线</small></span>
+  <span class="model soon" aria-disabled="true">雅马哈 R15<small>即将上线</small></span>
+ </nav>
+ <button class="icon-btn" id="themeBtn" type="button" aria-label="切换到深色模式" title="切换深色 / 浅色"></button>
 </div></header>
-<div class="wrap"><div class="kpis" id="kpis"></div></div>
-<nav class="tabs"><div class="wrap">
-<button class="tab on" data-tab="lib" type="button">车源库<span class="cnt" id="cntLib"></span></button>
-<button class="tab" data-tab="qa" type="button">验收标准与收敛日志</button>
+<section class="masthead"><div class="wrap">
+ <h1 id="heroH1">凯越 350RR / 赫雷兹</h1>
+ <p class="dek" id="heroDek">完整赛化 / 半赛化 / 纯素车 + 异常价隔离</p>
+ <div class="meta" id="heroMeta"></div>
+ <details class="note"><summary>数据口径与说明</summary><div class="note-body" id="heroNote"></div></details>
+</div></section>
+<nav class="tabs" aria-label="页面"><div class="wrap">
+ <button class="tab on" data-tab="lib" type="button" aria-pressed="true">车源库<span class="cnt num" id="cntLib"></span></button>
+ <button class="tab" data-tab="qa" type="button" aria-pressed="false">验收标准与收敛日志</button>
 </div></nav>
-<main class="wrap">
+<main>
 <section class="panel on" id="p-lib">
-<div class="filters">
- <div class="frow"><span class="flabel">档位</span><span id="tierPills"></span></div>
- <div class="frow"><span class="flabel">价格</span><span id="pricePills"></span>
-  <input type="number" id="pmin" placeholder="最低 ¥" min="0" step="500"><span>–</span><input type="number" id="pmax" placeholder="最高 ¥" min="0" step="500"></div>
- <div class="frow"><span class="flabel">筛选</span>
-  <select id="yearSel"></select><select id="condSel"><option value="all">新旧不限</option><option value="new">新车 / 库存</option><option value="used">二手车</option></select>
-  <input type="text" id="q" placeholder="搜索 地区 / 标题关键词 / 商品ID">
-  <select id="sortSel"><option value="default">默认: 实拍图优先 · 档位 · 价格低→高</option><option value="pa">价格 低→高</option><option value="pd">价格 高→低</option><option value="yd">年份 新→旧</option><option value="det">已抓详情优先</option><option value="sc">性价比评分从高到低</option></select></div>
- <div class="frow"><label class="chk"><input type="checkbox" id="hideFlag" checked> 隐藏异常 / 事故 / 引流价</label>
-  <label class="chk"><input type="checkbox" id="detOnly"> 仅看已抓完整详情（DOM原文 + v1记录）</label><span class="sp"></span><button class="linkbtn" id="resetBtn" type="button">重置全部筛选</button></div>
-</div>
-<div class="resultbar"><div id="resTxt"></div><div id="resStat" class="num"></div></div>
-<div class="grid" id="grid"></div><button class="more" id="moreBtn" type="button" style="display:none"></button>
+ <div class="wrap"><div class="tiers" id="tierPills" role="group" aria-label="档位"></div></div>
+ <div class="toolbar" id="toolbar"><div class="wrap tb-in">
+  <div class="tb-row">
+   <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="q" placeholder="搜索标题 / 地区 / ID" autocomplete="off" aria-label="搜索车源"></label>
+   <div class="pills pricePills quick" role="group" aria-label="价格区间"></div>
+   <label class="sel sort"><span class="vh">排序</span><select id="sortSel" aria-label="排序"><option value="default">默认排序</option><option value="sc">综合性价比 高→低</option><option value="pa">价格 低→高</option><option value="pd">价格 高→低</option><option value="yd">年份 新→旧</option><option value="det">已抓详情优先</option></select></label>
+   <button class="btn-ghost ftoggle" id="filterToggle" type="button" aria-expanded="false" aria-controls="fpanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="ft-l">筛选</span><span class="fcount num" id="fcount" hidden></span></button>
+  </div>
+  <div class="fpanel" id="fpanel" role="region" aria-label="更多筛选">
+   <div class="fgroup"><span class="flabel">价格</span><div class="pills pricePills" id="pricePills"></div>
+    <div class="range"><input type="number" id="pmin" placeholder="最低 ¥" min="0" step="500" inputmode="numeric" aria-label="最低价格"><span aria-hidden="true">–</span><input type="number" id="pmax" placeholder="最高 ¥" min="0" step="500" inputmode="numeric" aria-label="最高价格"></div></div>
+   <div class="fgroup"><span class="flabel">地区</span><select id="regionSel" aria-label="地区"></select></div>
+   <div class="fgroup"><span class="flabel">车况</span><select id="yearSel" aria-label="年份"></select><select id="condSel" aria-label="新旧"><option value="all">新旧不限</option><option value="new">新车 / 库存</option><option value="used">二手车</option></select></div>
+   <div class="fgroup checks">
+    <label class="chk"><input type="checkbox" id="hideFlag" checked><span>隐藏异常 / 事故 / 引流价</span></label>
+    <label class="chk"><input type="checkbox" id="detOnly"><span>仅看已抓完整详情</span></label></div>
+   <div class="fgroup fend"><button class="linkbtn" id="resetBtn" type="button">重置全部筛选</button><button class="btn-ghost" id="fdone" type="button">完成</button></div>
+  </div>
+ </div></div>
+ <div class="wrap">
+  <div class="resultbar" aria-live="polite"><div id="resTxt"></div><div id="resStat" class="num"></div></div>
+  <div class="grid" id="grid"><div class="card skel" aria-hidden="true"><div class="ph"></div><div class="cb"><i></i><i></i><i></i></div></div><div class="card skel" aria-hidden="true"><div class="ph"></div><div class="cb"><i></i><i></i><i></i></div></div><div class="card skel" aria-hidden="true"><div class="ph"></div><div class="cb"><i></i><i></i><i></i></div></div><div class="card skel" aria-hidden="true"><div class="ph"></div><div class="cb"><i></i><i></i><i></i></div></div></div>
+  <button class="more" id="moreBtn" type="button" hidden></button>
+ </div>
 </section>
 <section class="panel" id="p-qa"></section>
 </main>
-<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
-<div class="lb" id="lb"><button class="x" id="lbx" type="button">✕</button><button class="nav l" id="lbp" type="button">‹</button><img id="lbimg" alt=""><button class="nav r" id="lbn" type="button">›</button><span class="cnt2" id="lbc"></span></div>
-<noscript><p style="padding:20px">本页面需要启用 JavaScript。</p></noscript>
+<footer class="foot"><div class="wrap">数据来自闲鱼（goofish.com）公开商品页；评分为人工估算，仅供参考，下单前请自行核实实车与卖家。</div></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden><div class="mbox" id="mbox"></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="全屏看图" hidden>
+ <div class="lb-stage" id="lbStage"></div>
+ <button class="lb-btn x" id="lbx" type="button" aria-label="关闭全屏"></button>
+ <button class="lb-btn nav l" id="lbp" type="button" aria-label="上一张"></button>
+ <button class="lb-btn nav r" id="lbn" type="button" aria-label="下一张"></button>
+ <div class="lb-bar"><span class="num" id="lbc"></span><span class="lb-hint">点击图片放大 · ← → 切换 · Esc 关闭</span></div>
+</div>
+<noscript><p class="wrap" style="padding:20px 0">本页面需要启用 JavaScript。</p></noscript>
 <script src="app.js" defer></script>
 </body></html>
