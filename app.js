@@ -1,10 +1,10 @@
 'use strict';
 /* moto-market · 闲鱼赛道车行情 — frontend (data contract: data/*.json, unchanged) */
 var P,B,IM,QA,CONV,META;
-function isR3(){return !!(META&&(META.model==='r3'||META.model==='r15'));}
-function MK(){return META&&META.model==='r15'?'r15':(isR3()?'r3':'kove');}
+function isR3(){return !!(META&&(META.model==='r3'||META.model==='r15'||META.model==='kove'||META.scored));}
+function MK(){return META&&META.model==='r15'?'r15':(META&&META.model==='r3'?'r3':'kove');}
 function MN(){return isR3()?(META.model_name||'雅马哈 R3'):'凯越 350RR / 赫雷兹';}
-function MS(){return isR3()?(META.model_name||'雅马哈 R3').replace('雅马哈 ',''):'凯越 350RR';}
+function MS(){return isR3()?(META.model_short||(META.model_name||'雅马哈 R3').replace('雅马哈 ','')):'凯越 350RR';}
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function imgSrc(i){return i==null?'':IM[i];}
@@ -91,8 +91,8 @@ function sectors(b,big){var d=b.score_breakdown;if(!d)return '';
   return '<div class="sec" style="flex:'+s[2]+'"><span class="sec-bar"><i style="transform:scaleX('+f.toFixed(3)+')"></i></span><span class="sec-l"><span>'+s[0]+'</span><b class="num">'+s[1].toFixed(1)+'</b>'+(big?'<small class="num">/ '+s[2]+'</small>':'')+'</span></div>';}).join('')+'</div>';}
 
 /* ---------- card ---------- */
-function detShort(b){if(b.detail_captured)return '已抓详情';if(b.detail==='dom')return 'DOM 原文';if(b.detail==='v1')return 'v1 详情';return '仅列表';}
-function detLabel(b){if(b.detail_captured)return '详情已抓 · '+b.gal.length+' 图';if(b.detail==='dom')return '详情 DOM 原文';if(b.detail==='v1')return 'v1 详情记录';return '仅列表卡片';}
+function detShort(b){if(b.detail_captured)return '已抓详情';if(b.detail==='dom')return 'DOM 原文';return '仅列表';}
+function detLabel(b){if(b.detail_captured)return '详情已抓 · '+b.gal.length+' 图';if(b.detail==='dom')return '详情 DOM 原文';return '仅列表卡片';}
 function goodCredit(c){return /极好|优秀|百分百/.test(c||'');}
 function cardFlags(b){var f=[];var s=susp(b);if(s)f.push(s);
  if(b.credit_badge==='卖家信用较差')f.push(['bad','卖家信用较差']);
@@ -103,7 +103,7 @@ function cardFlags(b){var f=[];var s=susp(b);if(s)f.push(s);
  if(b.drop)f.push(['neu',b.drop]);
  return f;}
 function cardHTML(b){var t=TM[b.tier];
- var ph=b.card_img!=null?'<img loading="lazy" decoding="async" alt="'+esc(b.title.slice(0,40))+'" src="'+imgSrc(b.card_img)+'">':'<div class="noimg"><b>无图</b><span>v1 记录中无封面 URL，且未进详情页</span></div>';
+ var ph=b.card_img!=null?'<img loading="lazy" decoding="async" alt="'+esc(b.title.slice(0,40))+'" src="'+imgSrc(b.card_img)+'">':'<div class="noimg"><b>无图</b><span>无封面 URL，且未进详情页</span></div>';
  var tag=b.flag?'<span class="tag t-flag" title="'+esc(b.flag_reason||'')+'">'+IC.flag+esc(b.flag)+'</span>':'<span class="tag '+t.cls+'">'+t.label+'</span>';
  var n=b.gal.length;
  var meta=[b.loc||'地区未知'];if(b.year)meta.push(b.year+' 年款');(b.chips||[]).slice(0,2).forEach(function(c){meta.push(c);});
@@ -149,11 +149,8 @@ function setup(){
  $('regionSel').innerHTML='<option value="all">地区不限</option><option value="jzh">江浙沪（距苏州近）· '+jz+'</option>'+Object.keys(pc).sort(function(a,b){return pc[b]-pc[a]||a.localeCompare(b,'zh');}).map(function(p){return '<option value="'+esc(p)+'">'+esc(p)+' · '+pc[p]+'</option>';}).join('');$('regionSel').value=S.region;
  var det=B.filter(function(b){return b.detail_captured;}).length;
  if(isR3()){
- $('heroMeta').innerHTML='<span>生成 '+esc(META.generated)+'</span><span>去重整车 <b class="num">'+B.length+'</b> 台</span><span>已抓详情 <b class="num">'+det+'</b> 台</span><span>图片 <b class="num">'+QA.n_imgs_embedded+'</b> 张（按需加载）</span><span class="m-x">v2 Phase 1 赛道关键词列表穷举</span>';
- $('heroNote').innerHTML='<p><b>状态：</b>'+esc(QA.status_note)+'。</p><p><b>数据口径：</b>'+B.length+' 台为 Phase 1 赛道 / 改装类关键词去重'+(META.blindspot?' + BFS 推荐区 / 暗词盲区补漏':'')+'后的整车（已剔除 '+((QA.excluded_non_whole.rental||[]).length+(QA.excluded_non_whole.excluded||[]).length+((QA.blindspot&&QA.blindspot.excluded)||[]).length)+' 条出租 / 配件 / 已售 / 非整车）。其中 <b>'+det+'</b> 台已<b>完整抓取详情页</b>（全部缩略图 + 卖家原文 + 信用 + 规格 + 性价比评分），其余为<b>列表卡片级</b>信息（真实封面 + 标价 + 链接，档位为列表标题 / 封面初筛）；纯素车按 V2 规则只保留卡片级。</p><p>已知异常低价（¥888 / ¥1,500 / ¥2,340）、占位价、疑似重复、一帖多车、疑似非 '+esc(MS())+' 共 <b>'+B.filter(function(b){return b.tier==='FLAGGED';}).length+'</b> 台已隔离到「待核实/异常价」，<b>不计入</b>三档干净均价 / 中位数。</p><p><b>性价比评分</b>：改装件性价比 5 分 + 车况成色 3 分 + 距苏州距离 2 分；'+esc(MS())+' 避震必改——纯扣分无封顶：原厂避震 -1.5 / 仅单端升级 -0.6 / 前后都换 0；无赛道包围 -0.8；改装分最低 0'+(META.scoring&&META.scoring.base_stock_price?'；素车参考价 ¥'+Number(META.scoring.base_stock_price).toLocaleString('en-US')+'（'+esc(META.scoring.base_stock_basis||'')+'）':'')+'。卡片上以「避震未改」/「仅单端避震升级」标出。</p>';
- } else {
- $('heroMeta').innerHTML='<span>生成 '+esc(META.generated)+'</span><span>去重车源 <b class="num">'+B.length+'</b> 台</span><span>图片 <b class="num">'+QA.n_imgs_embedded+'</b> 张（按需加载）</span><span class="m-x">v2 两阶段扫描 + v1 存档合并</span>';
- $('heroNote').innerHTML='<p><b>数据口径：</b>赛化 / 半赛化来自 Phase 1 全别名词 + 排序交叉扫描；纯素车来自 Phase 2 裸词 <code>凯越350RR</code> / <code>凯越350 赫雷兹</code> 的<b>抽样扫描（未穷举，详见「验收标准」页）</b>。</p><p>每张卡片图为真实列表封面；只有 <b>'+B.filter(function(b){return b.detail==='dom';}).length+'</b> 台为本轮 DOM 原文详情、<b>'+B.filter(function(b){return b.detail==='v1';}).length+'</b> 台为 v1 详情记录（未做 DOM 校验），其余仅列表标题，卡片上均有明确标注。均价 / 中位数<b>已排除</b>异常价 / 事故 / 协议户 / 引流 / 重复挂牌。</p>';
+ $('heroMeta').innerHTML='<span>生成 '+esc(META.generated)+'</span><span>去重整车 <b class="num">'+B.length+'</b> 台</span><span>已抓详情 <b class="num">'+det+'</b> 台</span><span>图片 <b class="num">'+QA.n_imgs_embedded+'</b> 张（按需加载）</span><span class="m-x">'+esc(META.scan_label||'v2 Phase 1 赛道关键词列表穷举')+'</span>';
+ $('heroNote').innerHTML='<p><b>状态：</b>'+esc(QA.status_note)+'。</p><p><b>数据口径：</b>'+B.length+' 台为 '+esc(META.scan_label||'Phase 1 赛道 / 改装类关键词')+' 去重'+(META.blindspot?' + BFS 推荐区 / 暗词盲区补漏':'')+'后的整车（已剔除 '+((QA.excluded_non_whole.rental||[]).length+(QA.excluded_non_whole.excluded||[]).length+((QA.blindspot&&QA.blindspot.excluded)||[]).length)+' 条出租 / 配件 / 已售 / 非整车）。其中 <b>'+det+'</b> 台已<b>完整抓取详情页</b>（全部缩略图 + 卖家原文 + 信用 + 规格 + 性价比评分），其余为<b>列表卡片级</b>信息（真实封面 + 标价 + 链接，档位为列表标题 / 封面初筛）；纯素车按 V2 规则只保留卡片级。</p><p>'+(META.flag_note?esc(META.flag_note):'已知异常低价（¥888 / ¥1,500 / ¥2,340）、占位价、疑似重复、一帖多车、疑似非 '+esc(MS()))+' 共 <b>'+B.filter(function(b){return b.tier==='FLAGGED';}).length+'</b> 台已隔离到「待核实/异常价」，<b>不计入</b>三档干净均价 / 中位数。</p><p><b>性价比评分</b>：改装件性价比 5 分 + 车况成色 3 分 + 距苏州距离 2 分；'+esc(MS())+' 避震必改——纯扣分无封顶：原厂避震 -1.5 / 仅单端升级 -0.6 / 前后都换 0；无赛道包围 -0.8；改装分最低 0'+(META.scoring&&META.scoring.base_stock_price?'；素车参考价 ¥'+Number(META.scoring.base_stock_price).toLocaleString('en-US')+'（'+esc(META.scoring.base_stock_basis||'')+'）':'')+'。卡片上以「避震未改」/「仅单端避震升级」标出。</p>';
  }
  if(BOUND)return;BOUND=true;
  setTheme(document.documentElement.getAttribute('data-theme')==='dark');
@@ -212,7 +209,6 @@ function detailHTML(b){var t=TM[b.tier];var al=[];
  if(b.flag)al.push(alertBox('flag','已隔离（'+esc(b.flag)+'）',esc(b.flag_reason)+'　· 原始归类：'+TM[b.tier0].label+'；不计入干净均价 / 中位数。'));
  if(b.good!=null&&b.good<95)al.push(alertBox('bad','好评率仅 '+b.good+'%','（&lt; 95%），下单前请重点核实实物与卖家。'));
  if(/电动车/.test(b.title)||(b.notes||[]).some(function(n){return /电动车|电瓶|沙滩|玩具|轮胎/.test(n);}))al.push(alertBox('warn','非摩托车分类','该帖被卖家挂在非摩托车分类（如「电动车」类目），闲鱼默认摩托分类搜索可能搜不到；需核实确为'+MN()+' 实车。'));
- if(b.detail==='v1')al.push(alertBox('warn','v1 详情记录','本车详情来自 v1 采集，图数（'+b.captured+' 张）未与页面左侧缩略图数核对，正文 / 规格未经 DOM innerText 校验，可能缺图或有改写；建议用新流程重抓。'));
  if(b.detail==='list')al.push(alertBox('info','仅列表卡片，未进详情页','下方只有列表卡片信息'+(b.card_img!=null?'与封面图':'（该车无任何图片）')+'，没有卖家描述原文、完整图集与规格表。'));
  if(b.title_fid==='condensed')al.push(alertBox('info','标题为采集摘要','本车标题取自采集日志的摘要版，非列表卡片原文，可能有缩写。'));
  if(b.credit_badge==='卖家信用较差')al.push(alertBox('bad','卖家信用较差','详情页「卖家信用较差」徽章'+(b.good!=null?'（好评率 '+b.good+'%）':'')+'，下单前请重点核实实物与卖家。'));
@@ -223,23 +219,22 @@ function detailHTML(b){var t=TM[b.tier];var al=[];
  if(b.detail_captured&&b.credit_badge==null&&!okl)okl='详情页完整采集：缩略图 '+b.thumb_count+' 张 = 已抓 '+b.captured+' 张；「卖家信用」徽章：详情页未渲染。';
  var desc;
  if(b.detail==='dom')desc='<section class="blk"><h4>卖家描述<span class="src ok">DOM 原文（innerText，未改写）</span></h4><div class="desc">'+esc(b.desc)+'</div></section>';
- else if(b.detail==='v1')desc='<section class="blk"><h4>卖家描述<span class="src warn">v1 详情记录（非本轮 DOM 校验）</span></h4><div class="desc">'+esc(b.desc)+'</div></section>';
  else desc='<section class="blk"><h4>卖家描述<span class="src">仅列表标题，未进详情页</span></h4><p class="muted">无描述原文。列表标题：'+esc(b.title)+'</p></section>';
  var sel;
- if(b.detail==='dom'||b.detail==='v1'){var g=b.good;
+ if(b.detail==='dom'){var g=b.good;
   var hasGood=/好评率/.test(b.seller_meta||'');var chips=(b.seller_meta||'').split(' | ').filter(Boolean).map(function(x){var c=/好评率/.test(x)&&g!=null?(g<95?' bad':' ok'):'';return '<span class="chip'+c+'">'+esc(x)+'</span>';}).join('');
   sel='<section class="blk"><h4>卖家 / 信用</h4><div class="seller"><b>'+esc(b.seller)+'</b>'+(b.credit_badge_img?'<img class="cbadge" alt="'+esc(b.credit_badge)+'" src="'+b.credit_badge_img+'">':'')+(b.credit_badge?'<span class="fl '+(b.credit_badge==='卖家信用较差'?'bad':(goodCredit(b.credit_badge)?'ok':'neu'))+'">'+esc(b.credit_badge)+'</span>':'')+'</div><div class="chips">'+chips+(hasGood?'':(g!=null?'<span class="chip '+(g<95?'bad':'ok')+'">好评率 '+g+'%</span>':'<span class="chip">未展示好评率</span>'))+(b.credit?'<span class="chip">列表标签：'+esc(b.credit)+'</span>':'')+'</div>'+
    '<p class="fine">'+(b.views!=null?(b.wanted!=null?'想要 '+b.wanted+' · ':'')+'浏览 '+b.views:(b.wanted_views?esc(b.wanted_views):''))+'</p></section>';}
  else sel='<section class="blk"><h4>卖家 / 信用</h4><div class="chips">'+(b.credit?'<span class="chip ok">列表标签：'+esc(b.credit)+'</span>':'<span class="chip">列表未显示信用标签</span>')+'</div><p class="fine">未进详情页，无好评率 / 卖家资料</p></section>';
  var rows=[];
- if(b.detail==='dom'||b.detail==='v1'){Object.keys(b.specs||{}).forEach(function(k){rows.push([k,esc(b.specs[k])]);});}
+ if(b.detail==='dom'){Object.keys(b.specs||{}).forEach(function(k){rows.push([k,esc(b.specs[k])]);});}
  else{rows.push(['地区（列表）',esc(b.loc||'未知')]);if(b.chips.length)rows.push(['列表标签（排量/类型/里程）',esc(b.chips.join(' / '))]);else if(b.cpv)rows.push(['列表标签',esc(b.cpv)]);if(b.wanted!=null)rows.push(['想要人数（列表）',b.wanted]);if(b.drop)rows.push(['降价（列表）',esc(b.drop)]);}
  rows.push(['推断年份',b.year?b.year+'（据标题/规格推断）':'未标明']);
  rows.push(['档位判定依据',esc(b.flag?'异常隔离：'+b.flag_reason:b.why)]);
- rows.push(['来源关键词',esc((b.queries||[]).join(' / ')||'v1 存档')]);rows.push(['来源阶段',esc((b.src||[]).join(' + '))]);
+ rows.push(['来源关键词',esc((b.queries||[]).join(' / ')||'—')]);rows.push(['来源阶段',esc((b.src||[]).join(' + '))]);
  if((b.notes||[]).length)rows.push(['采集备注',esc(b.notes.join('；'))]);
  var n=G.list.length;
- var galNote=b.gal.length?(b.detail==='dom'?'完整图集 '+b.gal.length+' 张（= 页面缩略图 '+b.thumb_count+' 张）':'v1 图集 '+b.gal.length+' 张（未与页面缩略图数核对）'):'仅列表封面（未进详情页，非完整图集）';
+ var galNote=b.gal.length?(b.detail==='dom'?'完整图集 '+b.gal.length+' 张（= 页面缩略图 '+b.thumb_count+' 张）':'图集 '+b.gal.length+' 张'):'仅列表封面（未进详情页，非完整图集）';
  var tag=b.flag?'<span class="tag t-flag">'+IC.flag+esc(b.flag)+'</span>':'<span class="tag '+t.cls+'">'+t.label+'</span>';
  return '<button class="mclose" id="mclose" type="button" aria-label="关闭详情">'+IC.x+'</button>'+
   '<div class="mgal"><div class="stage" id="stage"><img id="mimg" alt="" decoding="async">'+
@@ -319,51 +314,7 @@ function covTable(gs){return '<div class="tblw"><table class="t"><thead><tr><th 
 function tierRow(label,a,cls,note){var s=stats(a);return '<tr class="'+(cls||'')+'"><td class="l">'+label+'</td><td>'+a.length+'</td><td>'+(s.priced||0)+'</td><td>'+(s.priced?yen(s.min):'—')+'</td><td>'+(s.priced?yen(s.max):'—')+'</td><td>'+(s.priced?yen(s.avg):'—')+'</td><td>'+(s.priced?yen(s.med):'—')+'</td><td class="l">'+(note||'')+'</td></tr>';}
 function gate(t,v,d,s){var L={pass:'PASS',warn:'WARN',fail:'FAIL',info:'INFO'};return '<div class="gate '+s+'"><div class="gt"><span>'+t+'</span><span class="st">'+L[s]+'</span></div><div class="gv num">'+v+'</div><div class="gd">'+d+'</div></div>';}
 function renderQA(){
- if(isR3()){renderQA_R3();return;}
- var g1=groups(CONV.phase1,1),g2=groups(CONV.phase2,2);
- var cn=function(a,k){return a.filter(function(g){return g.status===k;}).length;};
- var open1=g1.filter(function(g){return g.status==='open';}),open2=g2.filter(function(g){return g.status==='open';});
- var hasUrl=B.filter(function(b){return b.has_cover_url;}).length,coverOk=B.filter(function(b){return b.has_cover_url&&b.card_img!=null;}).length;
- var real=B.filter(function(b){return b.has_real_img;}).length,miss=B.filter(function(b){return !b.has_real_img;});
- var v2=QA.v2_detail;var v2ok=v2.filter(function(x){return x.cap===x.thumb&&x.match===true;}).length;
- var v2emb=B.filter(function(b){return b.detail==='dom'&&b.gal.length===b.captured;}).length;
- var v2desc=B.filter(function(b){return b.detail==='dom'&&b.desc&&b.desc.trim().length>0;}).length;
- var v1n=B.filter(function(b){return b.detail==='v1';}).length,listn=B.filter(function(b){return b.detail==='list';}).length;
- var goodN=B.filter(function(b){return b.detail==='dom'&&b.good!=null;}).length;
- var cond=B.filter(function(b){return b.title_fid==='condensed';}).length;
- var ids={};B.forEach(function(b){ids[b.id]=1;});var uniq=Object.keys(ids).length;
- var fl=B.filter(function(b){return b.tier==='FLAGGED';});var fk={};fl.forEach(function(b){fk[b.flag]=(fk[b.flag]||0)+1;});
- var dlOk=QA.dl_ok+QA.v1_ok,dlT=QA.dl_total+QA.v1_total;
- var G=[];
- G.push(gate('图片下载成功率（v2 新下载 + v1 复用）',(100*dlOk/dlT).toFixed(1)+'%','v2 新下载 '+QA.dl_ok+'/'+QA.dl_total+'（封面 '+QA.dl_cover+' + 详情图 '+QA.dl_gal+'）；v1 复用 '+QA.v1_ok+'/'+QA.v1_total+'；全部经 Pillow 打开校验且 &gt;1000 字节。',dlOk===dlT?'pass':'fail'));
- G.push(gate('列表封面图覆盖率（有封面 URL 的车）',(100*coverOk/hasUrl).toFixed(1)+'%',coverOk+' / '+hasUrl+' 台封面 URL 全部下载并嵌入页面，无蓝色占位卡。',coverOk===hasUrl?'pass':'fail'));
- G.push(gate('有真实照片的车源占比（全部 '+B.length+' 台）',(100*real/B.length).toFixed(2)+'%',real+' / '+B.length+' 台卡片是真实摩托照片；缺图 '+miss.length+' 台：'+miss.map(function(b){return b.id+'（v1 存档仅列表标题，无封面 URL，未进详情页）';}).join('；')+'。',miss.length?'warn':'pass'));
- G.push(gate('v2 详情图集完整性（已抓 = 页面缩略图数）',v2ok+' / '+v2.length,v2.map(function(x){return x.id.slice(-4)+': '+x.cap+'/'+x.thumb;}).join(' · ')+'；页面内嵌图集张数一致 '+v2emb+'/'+v2.length+'。',v2ok===v2.length?'pass':'fail'));
- G.push(gate('卖家描述 DOM 原文通过率（v2 详情）',v2desc+' / '+v2.length,'7 台描述均为 DOM innerText 抓取记录（非空、保留换行），页面原样展示并标注「DOM原文抓取」，无改写。',v2desc===v2.length?'pass':'fail'));
- G.push(gate('v1 详情记录（未经 DOM 校验）',v1n+' 台','5 台 v1 详情的图数/正文未对照缩略图校验，页面已标注「⚠ v1详情记录」；建议用新流程重抓这 5 台以保证与原帖一致。','warn'));
- G.push(gate('「仅列表标题」诚实标注',listn+' / '+listn,'所有未进详情页的车卡片均标注「仅列表标题，未进详情页」，不冒充完整描述。','pass'));
- G.push(gate('卖家信用 / 好评率采集（v2 详情）','好评率 '+goodN+' / '+v2.length,'「卖家信用」徽章在这 7 个详情页均未渲染（0/7）；好评率已采集 '+goodN+' 台，其余为成交少的新卖家无好评率。<b>1102790118605 好评率 87%</b> 已红色告警；列表层面 '+B.filter(function(b){return b.credit;}).length+' 台带「卖家信用优秀/极好/百分百好评」标签。','info'));
- G.push(gate('标题保真度',(B.length-cond)+' / '+B.length+' 为卡片原文',cond+' 台（仅出现在 Phase 1 的车）标题取自采集摘要，已在卡片上标「标题为采集摘要」。',cond?'warn':'pass'));
- G.push(gate('异常价隔离（不计入干净统计）',fl.length+' 台','协议户/事故车/引流价/重复挂牌：'+Object.keys(fk).map(function(k){return k+' '+fk[k];}).join('、')+'。可用「隐藏异常」开关或「待核实/异常价」档位查看。','pass'));
- G.push(gate('去重校验（按 item_id）',uniq+' / '+B.length,'Phase 1 / Phase 2 / v1 三来源合并后无重复 ID。',uniq===B.length?'pass':'fail'));
- G.push(gate('Phase 1 赛化/半赛化 收敛',cn(g1,'full')+cn(g1,'zero')+cn(g1,'low')+' / '+g1.length+' 查询组已收口','未收口: '+(open1.length?open1.map(function(g){return g.query+'（'+g.sort+'，已扫 '+g.scraped+'/'+g.total+' 页，末页新增率 '+g.lastRate+'%）';}).join('；'):'无')+'。','warn'));
- G.push(gate('Phase 2 纯素车 收敛',cn(g2,'full')+cn(g2,'zero')+cn(g2,'low')+' / '+g2.length+' 查询组已收口','<b>素车为抽样，未穷举</b>：全部 '+open2.length+' 组仍在大量新增（'+open2.map(function(g){return g.query+(g.sort==='default'?'':'·'+g.sort)+' '+g.scraped+'/'+g.total+' 页';}).join('；')+'）。裸词默认排序共 50 页 ≈ 1,500 条，已扫约 10%。','fail'));
- var cl=B.filter(function(b){return b.tier!=='FLAGGED';});var tb='<div class="tblw"><table class="t"><thead><tr><th class="l">档位</th><th>台数</th><th>有价台数</th><th>最低价</th><th>最高价</th><th>均价</th><th>中位数</th><th class="l">说明</th></tr></thead><tbody>'+
-  tierRow('完整赛化 FULL_TRACK',B.filter(function(b){return b.tier==='FULL_TRACK';}),'','6 台均为详情页确认的满改/赛道车；Phase 1/2 其余「赛道版花」均为原厂涂装新车，归素车')+
-  tierRow('半赛化 SEMI_TRACK',B.filter(function(b){return b.tier==='SEMI_TRACK';}),'','升高脚踏/分离手把/排气/热熔胎/爆改等赛道向改装；多数仅凭标题关键词')+
-  tierRow('纯素车 STOCK（合计）',B.filter(function(b){return b.tier==='STOCK';}),'','抽样，非全国穷举')+
-  tierRow('　· 新车 / 库存',B.filter(function(b){return b.tier==='STOCK'&&b.isnew;}),'','标题含全新/未上牌/展车/专卖店等')+
-  tierRow('　· 二手',B.filter(function(b){return b.tier==='STOCK'&&!b.isnew;}),'','')+
-  tierRow('干净合计（赛化+半赛化+素车）',cl,'sum','不含异常价')+
-  tierRow('待核实/异常价 FLAGGED',fl,'ex','不计入上方任何均价/中位数')+'</tbody></table></div>';
- var gaps='<ul class="gaps"><li><b>纯素车只是抽样</b>：裸词 凯越350RR 默认排序 50 页仅扫 5 页、最新发布 7 页扫 2 页、赫雷兹 24 页扫 2 页，新增率仍在 23%~100%，全国素车存量远大于 '+B.filter(function(b){return b.tier==='STOCK';}).length+' 台，下一步需按价格分段继续扫。</li><li><b>5 台 v1 详情需重抓</b>：1099071305240 / 1089619120977 / 1075656515673 / 1051197561890 / 1104026274931 的图数与正文未经 DOM 校验。</li><li><b>半赛化多数仅凭标题关键词判定</b>（'+B.filter(function(b){return b.tier==='SEMI_TRACK'&&b.detail==='list';}).length+' 台未进详情页），需点进详情确认改件清单。</li><li><b>年份</b>：'+B.filter(function(b){return b.year==null;}).length+' 台标题未标明年份；地区为闲鱼卡片显示的省级。</li><li><b>非 350 车型已排除</b>（如 450RR / 450SR / 铃木等，见采集日志）。</li><li><b>详情页「卖家信用」徽章 0/7 渲染</b>，无法给出信用等级，仅有好评率与列表标签。</li></ul>';
- $('p-qa').innerHTML='<h2 class="h2">自动验收评分卡 <span class="sub">（页面加载时由嵌入数据实时计算）</span></h2><p class="lead">PASS=达标 · WARN=有已知缺口 · FAIL=未达标 · INFO=仅陈述事实。</p><div class="gates">'+G.join('')+'</div>'+
-  '<h2 class="h2">三档价格汇总 <span class="sub">台数 / 最低 / 最高 / 均价 / 中位数</span></h2><p class="lead">均价与中位数只统计有标价的车，异常价单独列出且不计入干净合计。</p>'+tb+
-  '<h2 class="h2">Phase 1 · 赛化 / 半赛化 收敛日志</h2><p class="lead">关键词 × 排序交叉扫描。「新增去重」为相对 v1 存档与本阶段已见车辆的新增。</p>'+convTable(CONV.phase1)+
-  '<h2 class="h2">Phase 1 · 查询覆盖与收敛判定</h2>'+covTable(g1)+
-  '<h2 class="h2">Phase 2 · 纯素车 裸词扫描日志</h2><p class="lead">「新增去重」为相对 Phase 2 本阶段已见车辆（Phase 2 与 Phase 1 / v1 另有重叠，合并后总去重数见上方 '+B.length+' 台）。</p>'+convTable(CONV.phase2)+
-  '<h2 class="h2">Phase 2 · 查询覆盖与收敛判定</h2>'+covTable(g2)+
-  '<h2 class="h2">已知缺口与下一步</h2>'+gaps;}
+ renderQA_R3();}
 
 function renderQA_R3(){
  var cnt=function(k){return B.filter(function(b){return b.tier===k;}).length;};
@@ -373,7 +324,7 @@ function renderQA_R3(){
  var need=B.filter(function(b){return b.needs_full_detail;});var done=B.filter(function(b){return b.detail==='dom';}).length;
  var G=[];
  G.push('<div class="alert warn" style="grid-column:1/-1;margin:0 0 4px"><b>状态：</b>'+esc(QA.status_note)+'。其余车源为列表卡片级（真实封面 + 标价 + 链接）；'+(QA.bfs_note?esc(QA.bfs_note)+'。':'')+'</div>');
- G.push(gate('Phase 1 列表穷举（去重整车）',B.length+' 台','Phase 1 共记录 '+((META.phase1_categories&&Object.keys(META.phase1_categories).reduce(function(s,k){return s+META.phase1_categories[k];},0))||171)+' 个去重卡片，其中整车 '+esc(MS())+' '+B.length+' 台；剔除出租 '+QA.excluded_non_whole.rental.length+' 条、配件 '+QA.excluded_non_whole.excluded.length+' 条。','pass'));
+ G.push(gate('Phase 1 列表穷举（去重整车）',B.length+' 台','Phase 1 共记录 '+((META.phase1_categories&&Object.keys(META.phase1_categories).reduce(function(s,k){return s+META.phase1_categories[k];},0))||171)+' 个去重卡片，其中整车 '+esc(MS())+' '+B.length+' 台；剔除出租 '+QA.excluded_non_whole.rental.length+' 条、'+(META.model==='kove'?'车商分期引流新车 ':'配件 ')+QA.excluded_non_whole.excluded.length+' 条。','pass'));
  G.push(gate('列表封面图覆盖率',coverOk+' / '+B.length,(100*coverOk/B.length).toFixed(1)+'% 的整车已下载真实列表封面并转为 JPEG（HTTP 200、非空、Pillow 可打开）。',coverOk===B.length?'pass':'fail'));
  G.push(gate('去重校验（按商品 ID）',uniq+' / '+B.length,'新旧车判定以商品 ID 为唯一真源；本页无重复 ID。',uniq===B.length?'pass':'fail'));
  var dc=B.filter(function(b){return b.detail_captured;});var okg=dc.filter(function(b){return b.gal.length===b.thumb_count&&b.captured===b.thumb_count&&b.desc&&b.desc.length>0;}).length;var nGal=dc.reduce(function(s,b){return s+b.gal.length;},0);var dn=dc.length;
@@ -381,10 +332,10 @@ function renderQA_R3(){
  G.push(gate('赛化/半赛化详情页全量抓取',dn+' / '+need.length+' 台','需进详情页的车（完整赛化 + 半赛化，含其中被隔离到异常价的）共 '+need.length+' 台。'+(dn===need.length?'已全部入库；':'<b>正在分批进行中</b>：其余 '+(need.length-dn)+' 台待抓；')+'每台须 100% 抓齐左侧全部缩略图、卖家描述 DOM 原文与卖家信用标签。',dn===need.length?'pass':'warn'));
  G.push(gate('详情完整性（缩略图数 = 已抓 = 本地图集）',okg+' / '+dn,'共 '+nGal+' 张图集图片全部下载为本地 JPEG（HTTP 200 + 可打开）；卖家描述为 DOM innerText 原文、规格键值对与卖家信用标签/资料一并入库。',okg===dn?'pass':'fail'));
  G.push(gate('BFS 推荐区收割（详情页「为你推荐」）',QA.bfs_new_ids+' 个新 ID','从已抓详情页同页 DOM 解析邻居节点共 '+QA.bfs_total_ids+' 个，其中不在 Phase 1 卡片内的新商品 ID '+QA.bfs_new_ids+' 个；尚未分类，不计入本页台数。','info'));
- G.push(gate('性价比评分（5 + 3 + 2 人工估算）',scored.length+' 台已评分','<b>'+esc(MS())+' 避震必改规则（纯扣分无封顶）</b>：原厂避震 -1.5、仅单端升级 -0.6、前后都换 0；无赛道包围 -0.8（无避震 '+scored.filter(function(b){return b.score_breakdown&&b.score_breakdown.suspension==='none';}).length+' 台、单端 '+scored.filter(function(b){return b.score_breakdown&&b.score_breakdown.suspension==='partial';}).length+' 台、前后齐全 '+scored.filter(function(b){return b.score_breakdown&&b.score_breakdown.suspension==='full';}).length+' 台）。改装件性价比 5 分（二手改件估值 ÷ 超出素车参考价）+ 车况成色 3 分（描述/照片/卖家信用）+ 距苏州距离 2 分；≥9 分高亮推送。当前已评分最高 '+Math.max.apply(null,scored.map(function(b){return b.score_10;})).toFixed(1)+' 分，≥9 分 '+scored.filter(function(b){return b.score_10>=9;}).length+' 台。','info'));
+ G.push(gate('性价比评分（5 + 3 + 2 人工估算）',scored.length+' 台已评分','<b>'+esc(MS())+' 避震必改规则（纯扣分无封顶）</b>：原厂避震 -1.5、仅单端升级 -0.6、前后都换 0；无赛道包围 -0.8（无避震 '+scored.filter(function(b){return b.score_breakdown&&b.score_breakdown.suspension==='none';}).length+' 台、单端 '+scored.filter(function(b){return b.score_breakdown&&b.score_breakdown.suspension==='partial';}).length+' 台、前后齐全 '+scored.filter(function(b){return b.score_breakdown&&b.score_breakdown.suspension==='full';}).length+' 台）。改装件性价比 5 分（二手改件估值 ÷ 超出素车参考价）+ 车况成色 3 分（描述/照片/卖家信用）+ 距苏州距离 2 分；≥9 分高亮推送。当前已评分最高 '+Math.max.apply(null,scored.map(function(b){return b.score_10;})).toFixed(1)+' 分，≥9 分 '+scored.filter(function(b){return b.score_10>=9;}).length+' 台。'+(QA.oem_rule?'<br>'+esc(QA.oem_rule)+'。':''),'info'));
  G.push(gate('纯素车卡片级 byproduct',cnt('STOCK')+' 台','纯素车按 V2 规则不进详情页、不追收敛，仅保留封面缩略图 + 标价 + 链接（另有被隔离到异常价的原素车 '+B.filter(function(b){return b.tier0==='STOCK'&&b.tier==='FLAGGED';}).length+' 台）。','info'));
  G.push(gate('异常价隔离（不计入干净统计）',fl.length+' 台',Object.keys(fk).map(function(k){return k+' '+fk[k];}).join('、')+'。可用「待核实/异常价」档位查看。','pass'));
- G.push(gate('档位判定来源','列表初筛','完整赛化 / 半赛化 / 纯素车 当前依据列表标题关键词与封面初筛；详情页抓取完成后按卖家原文复核，档位可能调整。','info'));
+ G.push(gate('档位判定来源',META.model==='kove'?'详情页 + 实拍复核':'列表初筛',META.model==='kove'?'需进详情页的 '+need.length+' 台已按卖家原文 + 实拍逐台复核档位、赛包与避震（原厂件不计改件）；纯素车为卡片级。':'完整赛化 / 半赛化 / 纯素车 当前依据列表标题关键词与封面初筛；详情页抓取完成后按卖家原文复核，档位可能调整。','info'));
  var cl=B.filter(function(b){return b.tier!=='FLAGGED';});
  var tb='<div class="tblw"><table class="t"><thead><tr><th class="l">档位</th><th>台数</th><th>有价台数</th><th>最低价</th><th>最高价</th><th>均价</th><th>中位数</th><th class="l">说明</th></tr></thead><tbody>'+
   tierRow('完整赛化 FULL_TRACK',B.filter(function(b){return b.tier==='FULL_TRACK';}),'','列表初筛；已剔除异常价/重复挂牌')+
@@ -397,7 +348,7 @@ function renderQA_R3(){
   rows.map(function(r){cum+=r.new_unique_cards;return '<tr><td class="l">'+esc(r.query)+'</td><td class="l">'+esc(r.sort)+'</td><td>'+r.page+'</td><td>'+r.total_pages+'</td><td>'+r.raw_cards+'</td><td>'+r.new_unique_cards+'</td><td>'+cum+'</td><td class="l sub">'+esc(r.note)+'</td></tr>';}).join('')+'</tbody></table></div>';
  var flt='<div class="tblw"><table class="t"><thead><tr><th class="l">商品ID</th><th class="l">原初筛档位</th><th>标价</th><th class="l">隔离原因</th><th class="l">说明</th></tr></thead><tbody>'+
   fl.map(function(b){return '<tr><td class="l"><a href="'+b.url+'" target="_blank" rel="noopener">'+b.id+'</a></td><td class="l">'+TM[b.tier0].label+'</td><td>'+yen(b.price)+'</td><td class="l">'+esc(b.flag)+'</td><td class="l">'+esc(b.flag_reason)+'</td></tr>';}).join('')+'</tbody></table></div>';
- var gaps='<ul class="gaps"><li><b>'+esc(QA.status_note)+'</b>：每批详情页抓完后补齐图集、卖家原文与信用标签，并复核档位；详情页复核时有 '+B.filter(function(b){return b.detail_captured&&/降为/.test(b.tier_note||'');}).length+' 台因描述仅写「基础改」/无清单从完整赛化降为半赛化/素车，另有 '+B.filter(function(b){return b.detail_captured&&b.tier==='FLAGGED'&&/详情页复核/.test(b.tier_note||'');}).length+' 台因无清单高价/重复/多台合帖隔离到待核实。</li><li><b>素车来自赛道类关键词结果中的顺带卡片</b>，不是裸词穷举；按 V2 规则素车不追收敛。</li>'+(CONV.notes||[]).map(function(n){return '<li>'+esc(n)+'</li>';}).join('')+'<li><b>年份</b>：'+B.filter(function(b){return b.year==null;}).length+' 台标题未标明年份（年份据标题推断）。</li></ul>';
+ var gaps='<ul class="gaps"><li><b>'+esc(QA.status_note)+'</b>：每批详情页抓完后补齐图集、卖家原文与信用标签，并复核档位；详情页复核时有 '+B.filter(function(b){return b.detail_captured&&/降为/.test(b.tier_note||'');}).length+' 台因描述仅写「基础改」/无清单从完整赛化降为半赛化/素车，另有 '+B.filter(function(b){return b.detail_captured&&b.tier==='FLAGGED'&&/详情页复核/.test(b.tier_note||'');}).length+' 台因无清单高价/重复/多台合帖隔离到待核实。</li>'+(META.model==='kove'?'<li><b>素车来自主词 / 错别字 / 价格切片 / 新发布 全池扫描的卡片</b>，按 V2 规则只保留卡片级、不追收敛。</li>':'<li><b>素车来自赛道类关键词结果中的顺带卡片</b>，不是裸词穷举；按 V2 规则素车不追收敛。</li>')+''+(CONV.notes||[]).map(function(n){return '<li>'+esc(n)+'</li>';}).join('')+'<li><b>年份</b>：'+B.filter(function(b){return b.year==null;}).length+' 台标题未标明年份（年份据标题推断）。</li></ul>';
  $('p-qa').innerHTML='<h2 class="h2">'+esc(MN())+' · 验收状态 <span class="sub">（页面加载时由数据实时计算）</span></h2><p class="lead">PASS=达标 · WARN=有已知缺口 / 进行中 · INFO=仅陈述事实。</p><div class="gates">'+G.join('')+'</div>'+
   '<h2 class="h2">三档价格汇总 <span class="sub">台数 / 最低 / 最高 / 均价 / 中位数</span></h2><p class="lead">均价与中位数只统计有标价的车，异常价单独列出且不计入干净合计。</p>'+tb+
   '<h2 class="h2">待核实/异常价 隔离清单</h2>'+flt+
