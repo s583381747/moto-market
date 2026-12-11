@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>凯越 350RR / 赫雷兹 · v2 试点三档验收报告</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="robots" content="noindex"></head><body>
+<nav class="models" aria-label="车型切换"><div class="wrap">
+<a class="model on" href="./" aria-current="page">凯越 350RR<small>v2 · 208 台</small></a>
+<span class="model soon" title="即将上线">雅马哈 R3<small>即将上线</small></span>
+<span class="model soon" title="即将上线">KTM RC390<small>即将上线</small></span>
+<span class="model soon" title="即将上线">雅马哈 R15<small>即将上线</small></span>
+</div></nav>
+<header class="hero"><button class="theme-btn" id="themeBtn" type="button">🌙 深色模式</button>
+<div class="wrap">
+<div class="eyebrow">Kove 350RR · Xianyu (goofish) · Pilot v2 · 3-Tier Acceptance</div>
+<h1>凯越 350RR / 赫雷兹 · 三档验收报告<small>完整赛化 / 半赛化 / 纯素车 + 异常价隔离 · 每台车真实图片 · 详情页 DOM 原文</small></h1>
+<div class="meta" id="heroMeta"></div>
+<div class="note" id="heroNote"></div>
+</div></header>
+<div class="wrap"><div class="kpis" id="kpis"></div></div>
+<nav class="tabs"><div class="wrap">
+<button class="tab on" data-tab="lib" type="button">车源库<span class="cnt" id="cntLib"></span></button>
+<button class="tab" data-tab="qa" type="button">验收标准与收敛日志</button>
+</div></nav>
+<main class="wrap">
+<section class="panel on" id="p-lib">
+<div class="filters">
+ <div class="frow"><span class="flabel">档位</span><span id="tierPills"></span></div>
+ <div class="frow"><span class="flabel">价格</span><span id="pricePills"></span>
+  <input type="number" id="pmin" placeholder="最低 ¥" min="0" step="500"><span>–</span><input type="number" id="pmax" placeholder="最高 ¥" min="0" step="500"></div>
+ <div class="frow"><span class="flabel">筛选</span>
+  <select id="yearSel"></select><select id="condSel"><option value="all">新旧不限</option><option value="new">新车 / 库存</option><option value="used">二手车</option></select>
+  <input type="text" id="q" placeholder="搜索 地区 / 标题关键词 / 商品ID">
+  <select id="sortSel"><option value="default">默认: 实拍图优先 · 档位 · 价格低→高</option><option value="pa">价格 低→高</option><option value="pd">价格 高→低</option><option value="yd">年份 新→旧</option><option value="det">已抓详情优先</option></select></div>
+ <div class="frow"><label class="chk"><input type="checkbox" id="hideFlag" checked> 隐藏异常 / 事故 / 引流价</label>
+  <label class="chk"><input type="checkbox" id="detOnly"> 仅看已抓完整详情（DOM原文 + v1记录）</label><span class="sp"></span><button class="linkbtn" id="resetBtn" type="button">重置全部筛选</button></div>
+</div>
+<div class="resultbar"><div id="resTxt"></div><div id="resStat" class="num"></div></div>
+<div class="grid" id="grid"></div><button class="more" id="moreBtn" type="button" style="display:none"></button>
+</section>
+<section class="panel" id="p-qa"></section>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+<div class="lb" id="lb"><button class="x" id="lbx" type="button">✕</button><button class="nav l" id="lbp" type="button">‹</button><img id="lbimg" alt=""><button class="nav r" id="lbn" type="button">›</button><span class="cnt2" id="lbc"></span></div>
+<noscript><p style="padding:20px">本页面需要启用 JavaScript。</p></noscript>
+<script src="app.js" defer></script>
+</body></html>

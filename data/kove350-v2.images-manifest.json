@@ -1,0 +1,2369 @@
+[
+ {
+  "idx": 0,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1061585436206/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1061585436206_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 24448
+ },
+ {
+  "idx": 1,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1082823217167/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1082823217167_cover.jpg",
+  "w": 292,
+  "h": 520,
+  "bytes": 24370
+ },
+ {
+  "idx": 2,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1082823217167/gallery_01.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1082823217167_gallery_01.jpg",
+  "w": 619,
+  "h": 1100,
+  "bytes": 101967
+ },
+ {
+  "idx": 3,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1082823217167/gallery_02.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1082823217167_gallery_02.jpg",
+  "w": 619,
+  "h": 1100,
+  "bytes": 130216
+ },
+ {
+  "idx": 4,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1082823217167/gallery_03.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1082823217167_gallery_03.jpg",
+  "w": 619,
+  "h": 1100,
+  "bytes": 101099
+ },
+ {
+  "idx": 5,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1082823217167/gallery_04.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1082823217167_gallery_04.jpg",
+  "w": 619,
+  "h": 1100,
+  "bytes": 105210
+ },
+ {
+  "idx": 6,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1082823217167/gallery_05.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1082823217167_gallery_05.jpg",
+  "w": 619,
+  "h": 1100,
+  "bytes": 108516
+ },
+ {
+  "idx": 7,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1082823217167/gallery_06.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1082823217167_gallery_06.jpg",
+  "w": 506,
+  "h": 1100,
+  "bytes": 55801
+ },
+ {
+  "idx": 8,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1090567615121/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1090567615121_cover.jpg",
+  "w": 360,
+  "h": 240,
+  "bytes": 14705
+ },
+ {
+  "idx": 9,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1090567615121/gallery_01.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1090567615121_gallery_01.jpg",
+  "w": 820,
+  "h": 547,
+  "bytes": 63697
+ },
+ {
+  "idx": 10,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1090567615121/gallery_02.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1090567615121_gallery_02.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 149688
+ },
+ {
+  "idx": 11,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1090567615121/gallery_03.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1090567615121_gallery_03.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 114231
+ },
+ {
+  "idx": 12,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1074388873503/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1074388873503_cover.jpg",
+  "w": 360,
+  "h": 239,
+  "bytes": 17487
+ },
+ {
+  "idx": 13,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1099071305240/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1099071305240_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 21078
+ },
+ {
+  "idx": 14,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1099071305240/v1_gallery_01.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1099071305240_v1_gallery_01.jpg",
+  "w": 820,
+  "h": 615,
+  "bytes": 120848
+ },
+ {
+  "idx": 15,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1099071305240/v1_gallery_02.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1099071305240_v1_gallery_02.jpg",
+  "w": 820,
+  "h": 615,
+  "bytes": 90719
+ },
+ {
+  "idx": 16,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1099071305240/v1_gallery_03.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1099071305240_v1_gallery_03.jpg",
+  "w": 820,
+  "h": 615,
+  "bytes": 86424
+ },
+ {
+  "idx": 17,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1099071305240/v1_gallery_04.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1099071305240_v1_gallery_04.jpg",
+  "w": 820,
+  "h": 615,
+  "bytes": 105618
+ },
+ {
+  "idx": 18,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1099071305240/v1_gallery_05.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1099071305240_v1_gallery_05.jpg",
+  "w": 820,
+  "h": 615,
+  "bytes": 78163
+ },
+ {
+  "idx": 19,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1034991476025/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1034991476025_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 31744
+ },
+ {
+  "idx": 20,
+  "src": "/workspace/xianyu-data/kove350-v2/images/919912400678/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/919912400678_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 21525
+ },
+ {
+  "idx": 21,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1051197561890/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1051197561890_cover.jpg",
+  "w": 360,
+  "h": 203,
+  "bytes": 17002
+ },
+ {
+  "idx": 22,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1051197561890/v1_gallery_01.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1051197561890_v1_gallery_01.jpg",
+  "w": 800,
+  "h": 450,
+  "bytes": 77197
+ },
+ {
+  "idx": 23,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1051197561890/v1_gallery_02.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1051197561890_v1_gallery_02.jpg",
+  "w": 733,
+  "h": 1100,
+  "bytes": 115534
+ },
+ {
+  "idx": 24,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1051197561890/v1_gallery_03.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1051197561890_v1_gallery_03.jpg",
+  "w": 820,
+  "h": 547,
+  "bytes": 54699
+ },
+ {
+  "idx": 25,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1051197561890/v1_gallery_04.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1051197561890_v1_gallery_04.jpg",
+  "w": 820,
+  "h": 618,
+  "bytes": 76480
+ },
+ {
+  "idx": 26,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1051197561890/v1_gallery_05.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1051197561890_v1_gallery_05.jpg",
+  "w": 820,
+  "h": 461,
+  "bytes": 51328
+ },
+ {
+  "idx": 27,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1075656515673/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1075656515673_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 33193
+ },
+ {
+  "idx": 28,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1075656515673/v1_gallery_01.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1075656515673_v1_gallery_01.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 186745
+ },
+ {
+  "idx": 29,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1075656515673/v1_gallery_02.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1075656515673_v1_gallery_02.jpg",
+  "w": 820,
+  "h": 1025,
+  "bytes": 119584
+ },
+ {
+  "idx": 30,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1075656515673/v1_gallery_03.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1075656515673_v1_gallery_03.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 176386
+ },
+ {
+  "idx": 31,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1099473034697/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1099473034697_cover.jpg",
+  "w": 360,
+  "h": 479,
+  "bytes": 34622
+ },
+ {
+  "idx": 32,
+  "src": "/workspace/xianyu-data/kove350-v2/images/998184993686/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/998184993686_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 17306
+ },
+ {
+  "idx": 33,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1098806319311/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1098806319311_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 32945
+ },
+ {
+  "idx": 34,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1074695646647/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1074695646647_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 34346
+ },
+ {
+  "idx": 35,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1074695646647/gallery_01.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1074695646647_gallery_01.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 211927
+ },
+ {
+  "idx": 36,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1074695646647/gallery_02.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1074695646647_gallery_02.jpg",
+  "w": 619,
+  "h": 1100,
+  "bytes": 138293
+ },
+ {
+  "idx": 37,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1074695646647/gallery_03.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1074695646647_gallery_03.jpg",
+  "w": 619,
+  "h": 1100,
+  "bytes": 128148
+ },
+ {
+  "idx": 38,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1074695646647/gallery_04.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1074695646647_gallery_04.jpg",
+  "w": 619,
+  "h": 1100,
+  "bytes": 151620
+ },
+ {
+  "idx": 39,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1074695646647/gallery_05.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1074695646647_gallery_05.jpg",
+  "w": 619,
+  "h": 1100,
+  "bytes": 82092
+ },
+ {
+  "idx": 40,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1074695646647/gallery_06.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1074695646647_gallery_06.jpg",
+  "w": 619,
+  "h": 1100,
+  "bytes": 103851
+ },
+ {
+  "idx": 41,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1074695646647/gallery_07.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1074695646647_gallery_07.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 92334
+ },
+ {
+  "idx": 42,
+  "src": "/workspace/xianyu-data/kove350-v2/images/956654398154/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/956654398154_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 19502
+ },
+ {
+  "idx": 43,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1081159484376/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1081159484376_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 27751
+ },
+ {
+  "idx": 44,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1081159484376/gallery_01.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1081159484376_gallery_01.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 133437
+ },
+ {
+  "idx": 45,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1038122327360/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1038122327360_cover.jpg",
+  "w": 360,
+  "h": 240,
+  "bytes": 14992
+ },
+ {
+  "idx": 46,
+  "src": "/workspace/xianyu-data/kove350-v2/images/920102818697/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/920102818697_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 26030
+ },
+ {
+  "idx": 47,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1039429427867/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1039429427867_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 18926
+ },
+ {
+  "idx": 48,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1105054875515/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1105054875515_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 28137
+ },
+ {
+  "idx": 49,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1105054875515/gallery_01.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1105054875515_gallery_01.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 111748
+ },
+ {
+  "idx": 50,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1105054875515/gallery_02.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1105054875515_gallery_02.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 146493
+ },
+ {
+  "idx": 51,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1105054875515/gallery_03.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1105054875515_gallery_03.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 161286
+ },
+ {
+  "idx": 52,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1105054875515/gallery_04.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1105054875515_gallery_04.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 151960
+ },
+ {
+  "idx": 53,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1105054875515/gallery_05.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1105054875515_gallery_05.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 177745
+ },
+ {
+  "idx": 54,
+  "src": "/workspace/xianyu-data/kove350-v2/images/962292653790/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/962292653790_cover.jpg",
+  "w": 219,
+  "h": 520,
+  "bytes": 16554
+ },
+ {
+  "idx": 55,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1030718371466/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1030718371466_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 27068
+ },
+ {
+  "idx": 56,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1104463369545/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1104463369545_cover.jpg",
+  "w": 309,
+  "h": 520,
+  "bytes": 21282
+ },
+ {
+  "idx": 57,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1104148599808/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1104148599808_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 22437
+ },
+ {
+  "idx": 58,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1069934125151/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1069934125151_cover.jpg",
+  "w": 360,
+  "h": 453,
+  "bytes": 33084
+ },
+ {
+  "idx": 59,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1074630191920/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1074630191920_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 27888
+ },
+ {
+  "idx": 60,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1103208446217/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1103208446217_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 31662
+ },
+ {
+  "idx": 61,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1059915887073/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1059915887073_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 38560
+ },
+ {
+  "idx": 62,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1101244211010/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1101244211010_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 27733
+ },
+ {
+  "idx": 63,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1091563351565/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1091563351565_cover.jpg",
+  "w": 360,
+  "h": 238,
+  "bytes": 16667
+ },
+ {
+  "idx": 64,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1100614236388/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1100614236388_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 17830
+ },
+ {
+  "idx": 65,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1105843585619/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1105843585619_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 25411
+ },
+ {
+  "idx": 66,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1103767615761/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1103767615761_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 22187
+ },
+ {
+  "idx": 67,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1100933716116/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1100933716116_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 31455
+ },
+ {
+  "idx": 68,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1101724459484/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1101724459484_cover.jpg",
+  "w": 292,
+  "h": 520,
+  "bytes": 27228
+ },
+ {
+  "idx": 69,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1091639635070/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1091639635070_cover.jpg",
+  "w": 360,
+  "h": 482,
+  "bytes": 31273
+ },
+ {
+  "idx": 70,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1056154887903/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1056154887903_cover.jpg",
+  "w": 360,
+  "h": 360,
+  "bytes": 16346
+ },
+ {
+  "idx": 71,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1081081994882/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1081081994882_cover.jpg",
+  "w": 360,
+  "h": 162,
+  "bytes": 12213
+ },
+ {
+  "idx": 72,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1075511614107/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1075511614107_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 28086
+ },
+ {
+  "idx": 73,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1086956259117/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1086956259117_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 26513
+ },
+ {
+  "idx": 74,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1060497550263/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1060497550263_cover.jpg",
+  "w": 360,
+  "h": 267,
+  "bytes": 27212
+ },
+ {
+  "idx": 75,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1060497550263/gallery_01.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1060497550263_gallery_01.jpg",
+  "w": 820,
+  "h": 609,
+  "bytes": 140202
+ },
+ {
+  "idx": 76,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1059381740818/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1059381740818_cover.jpg",
+  "w": 360,
+  "h": 459,
+  "bytes": 26681
+ },
+ {
+  "idx": 77,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1089059296121/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1089059296121_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 29508
+ },
+ {
+  "idx": 78,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1092340177660/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1092340177660_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 29327
+ },
+ {
+  "idx": 79,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1092417172472/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1092417172472_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 29031
+ },
+ {
+  "idx": 80,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1104026274931/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1104026274931_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 27476
+ },
+ {
+  "idx": 81,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1104026274931/v1_gallery_01.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1104026274931_v1_gallery_01.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 153824
+ },
+ {
+  "idx": 82,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1104026274931/v1_gallery_02.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1104026274931_v1_gallery_02.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 132053
+ },
+ {
+  "idx": 83,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1104026274931/v1_gallery_03.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1104026274931_v1_gallery_03.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 161893
+ },
+ {
+  "idx": 84,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1104026274931/v1_gallery_04.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1104026274931_v1_gallery_04.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 90691
+ },
+ {
+  "idx": 85,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1104026274931/v1_gallery_05.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1104026274931_v1_gallery_05.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 159466
+ },
+ {
+  "idx": 86,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1104026274931/v1_gallery_06.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1104026274931_v1_gallery_06.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 165881
+ },
+ {
+  "idx": 87,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1106939244085/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1101244211010_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 27733
+ },
+ {
+  "idx": 88,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1107264973445/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1107264973445_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 26546
+ },
+ {
+  "idx": 89,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1072961200956/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1072961200956_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 28456
+ },
+ {
+  "idx": 90,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1100308276038/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1100308276038_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 28310
+ },
+ {
+  "idx": 91,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1082000195705/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1082000195705_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 14390
+ },
+ {
+  "idx": 92,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1101817411934/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1101817411934_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 16566
+ },
+ {
+  "idx": 93,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1103844967071/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1103844967071_cover.jpg",
+  "w": 360,
+  "h": 202,
+  "bytes": 12563
+ },
+ {
+  "idx": 94,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1103673011983/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1103673011983_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 19799
+ },
+ {
+  "idx": 95,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1083933849664/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1083933849664_cover.jpg",
+  "w": 360,
+  "h": 320,
+  "bytes": 17566
+ },
+ {
+  "idx": 96,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1106777405136/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1106777405136_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 19648
+ },
+ {
+  "idx": 97,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1105846633197/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1105846633197_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 19746
+ },
+ {
+  "idx": 98,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1006023243639/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1006023243639_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 17538
+ },
+ {
+  "idx": 99,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1064990394633/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1064990394633_cover.jpg",
+  "w": 292,
+  "h": 520,
+  "bytes": 33718
+ },
+ {
+  "idx": 100,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1101970399963/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1101970399963_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 17579
+ },
+ {
+  "idx": 101,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1104628559858/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1104628559858_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 35392
+ },
+ {
+  "idx": 102,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1105527529309/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1105527529309_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 31934
+ },
+ {
+  "idx": 103,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1108080044407/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1108080044407_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 31087
+ },
+ {
+  "idx": 104,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1081603013294/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1081603013294_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 39502
+ },
+ {
+  "idx": 105,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1105359369462/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1105359369462_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 30049
+ },
+ {
+  "idx": 106,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1096831133797/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1096831133797_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 31939
+ },
+ {
+  "idx": 107,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1090412517647/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1090412517647_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 29453
+ },
+ {
+  "idx": 108,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1102964927741/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1102964927741_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 31641
+ },
+ {
+  "idx": 109,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1091596085313/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1091596085313_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 18007
+ },
+ {
+  "idx": 110,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1064226937512/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1064226937512_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 15296
+ },
+ {
+  "idx": 111,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1039887890307/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1039887890307_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 20492
+ },
+ {
+  "idx": 112,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1106242045782/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1106242045782_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 29934
+ },
+ {
+  "idx": 113,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1100304404929/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1100304404929_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 16598
+ },
+ {
+  "idx": 114,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1036604145317/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1036604145317_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 32274
+ },
+ {
+  "idx": 115,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1092136031979/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1092136031979_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 8237
+ },
+ {
+  "idx": 116,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1108048344072/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1108048344072_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 15575
+ },
+ {
+  "idx": 117,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1105013291633/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1105013291633_cover.jpg",
+  "w": 240,
+  "h": 520,
+  "bytes": 14886
+ },
+ {
+  "idx": 118,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1106643833558/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1106643833558_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 18786
+ },
+ {
+  "idx": 119,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1090368396871/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1090368396871_cover.jpg",
+  "w": 360,
+  "h": 360,
+  "bytes": 21698
+ },
+ {
+  "idx": 120,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1097725344417/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1097725344417_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 17536
+ },
+ {
+  "idx": 121,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1071791955971/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1071791955971_cover.jpg",
+  "w": 292,
+  "h": 520,
+  "bytes": 28287
+ },
+ {
+  "idx": 122,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1025806108523/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1025806108523_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 28587
+ },
+ {
+  "idx": 123,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1091209773222/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1091209773222_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 32453
+ },
+ {
+  "idx": 124,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1081477138869/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1081477138869_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 33919
+ },
+ {
+  "idx": 125,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1107115956885/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1107115956885_cover.jpg",
+  "w": 292,
+  "h": 520,
+  "bytes": 14371
+ },
+ {
+  "idx": 126,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1100697656704/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1100697656704_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 32745
+ },
+ {
+  "idx": 127,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1084936320634/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1084936320634_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 33451
+ },
+ {
+  "idx": 128,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1086156212130/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1086156212130_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 22503
+ },
+ {
+  "idx": 129,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1099369176562/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1099369176562_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 20213
+ },
+ {
+  "idx": 130,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1028758357906/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1028758357906_cover.jpg",
+  "w": 237,
+  "h": 520,
+  "bytes": 21308
+ },
+ {
+  "idx": 131,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1096997194004/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1096997194004_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 30383
+ },
+ {
+  "idx": 132,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1095142422211/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1095142422211_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 29543
+ },
+ {
+  "idx": 133,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1083184992966/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1083184992966_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 35235
+ },
+ {
+  "idx": 134,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1106791628569/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1106791628569_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 28169
+ },
+ {
+  "idx": 135,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1103418308563/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1103418308563_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 14994
+ },
+ {
+  "idx": 136,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1099588550674/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1099588550674_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 18931
+ },
+ {
+  "idx": 137,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1091001960822/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1091001960822_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 15354
+ },
+ {
+  "idx": 138,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1101142586837/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1101142586837_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 15057
+ },
+ {
+  "idx": 139,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1097813187543/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1097813187543_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 24635
+ },
+ {
+  "idx": 140,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1101321365153/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1101321365153_cover.jpg",
+  "w": 360,
+  "h": 370,
+  "bytes": 26094
+ },
+ {
+  "idx": 141,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1070986033652/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1070986033652_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 24420
+ },
+ {
+  "idx": 142,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1084294852895/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1084294852895_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 32244
+ },
+ {
+  "idx": 143,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1047296515839/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1047296515839_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 17257
+ },
+ {
+  "idx": 144,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1079138737379/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1079138737379_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 32747
+ },
+ {
+  "idx": 145,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1069220542916/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1069220542916_cover.jpg",
+  "w": 360,
+  "h": 431,
+  "bytes": 31915
+ },
+ {
+  "idx": 146,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1093384893240/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1093384893240_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 17700
+ },
+ {
+  "idx": 147,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1074777780636/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1074777780636_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 17157
+ },
+ {
+  "idx": 148,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1083941965580/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1083941965580_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 14370
+ },
+ {
+  "idx": 149,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1098154795663/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1098154795663_cover.jpg",
+  "w": 360,
+  "h": 263,
+  "bytes": 19790
+ },
+ {
+  "idx": 150,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1104503521408/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1104503521408_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 30458
+ },
+ {
+  "idx": 151,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1102553669547/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1102553669547_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 12500
+ },
+ {
+  "idx": 152,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1103249944953/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1103249944953_cover.jpg",
+  "w": 360,
+  "h": 202,
+  "bytes": 15288
+ },
+ {
+  "idx": 153,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1089648606996/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1089648606996_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 37720
+ },
+ {
+  "idx": 154,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1104669116015/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1104669116015_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 28524
+ },
+ {
+  "idx": 155,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1073997227463/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1073997227463_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 31480
+ },
+ {
+  "idx": 156,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1068846680893/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1068846680893_cover.jpg",
+  "w": 292,
+  "h": 520,
+  "bytes": 17804
+ },
+ {
+  "idx": 157,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1091491501062/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1091491501062_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 22318
+ },
+ {
+  "idx": 158,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1083498002772/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1083498002772_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 36119
+ },
+ {
+  "idx": 159,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1071503060753/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1071503060753_cover.jpg",
+  "w": 292,
+  "h": 520,
+  "bytes": 28310
+ },
+ {
+  "idx": 160,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1082134751711/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1082134751711_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 17852
+ },
+ {
+  "idx": 161,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1099982891689/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1099982891689_cover.jpg",
+  "w": 292,
+  "h": 520,
+  "bytes": 25365
+ },
+ {
+  "idx": 162,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1091219952420/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1091219952420_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 18163
+ },
+ {
+  "idx": 163,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1072806897346/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1072806897346_cover.jpg",
+  "w": 360,
+  "h": 433,
+  "bytes": 24003
+ },
+ {
+  "idx": 164,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1077496231832/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1077496231832_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 19825
+ },
+ {
+  "idx": 165,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1083633041666/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1083633041666_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 16630
+ },
+ {
+  "idx": 166,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1084247211477/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1084247211477_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 20769
+ },
+ {
+  "idx": 167,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1091951113066/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1091951113066_cover.jpg",
+  "w": 360,
+  "h": 448,
+  "bytes": 22562
+ },
+ {
+  "idx": 168,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1033828068524/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1033828068524_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 21696
+ },
+ {
+  "idx": 169,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1082646611431/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1082646611431_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 16837
+ },
+ {
+  "idx": 170,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1052204126400/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1052204126400_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 19789
+ },
+ {
+  "idx": 171,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1098222210348/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1098222210348_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 30489
+ },
+ {
+  "idx": 172,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1066584973785/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1066584973785_cover.jpg",
+  "w": 292,
+  "h": 520,
+  "bytes": 26586
+ },
+ {
+  "idx": 173,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1081291762447/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1081291762447_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 20312
+ },
+ {
+  "idx": 174,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1089262598149/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1089262598149_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 18654
+ },
+ {
+  "idx": 175,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1079517057064/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1079517057064_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 17089
+ },
+ {
+  "idx": 176,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1087856043477/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1087856043477_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 14354
+ },
+ {
+  "idx": 177,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1089498048175/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1089498048175_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 16036
+ },
+ {
+  "idx": 178,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1085265944880/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1085265944880_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 10096
+ },
+ {
+  "idx": 179,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1096976948390/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1096976948390_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 31159
+ },
+ {
+  "idx": 180,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1076913638369/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1076913638369_cover.jpg",
+  "w": 292,
+  "h": 520,
+  "bytes": 19160
+ },
+ {
+  "idx": 181,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1089687069648/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1089687069648_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 17499
+ },
+ {
+  "idx": 182,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1095797813838/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1095797813838_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 20959
+ },
+ {
+  "idx": 183,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1047769168429/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1047769168429_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 30866
+ },
+ {
+  "idx": 184,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1061723399276/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1061723399276_cover.jpg",
+  "w": 360,
+  "h": 360,
+  "bytes": 24207
+ },
+ {
+  "idx": 185,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1049920197257/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1049920197257_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 24462
+ },
+ {
+  "idx": 186,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1067522429020/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1067522429020_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 46216
+ },
+ {
+  "idx": 187,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1097708216747/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1097708216747_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 41087
+ },
+ {
+  "idx": 188,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1074577386101/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1074577386101_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 15302
+ },
+ {
+  "idx": 189,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1098098429389/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1098098429389_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 31388
+ },
+ {
+  "idx": 190,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1028741350560/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1028741350560_cover.jpg",
+  "w": 338,
+  "h": 520,
+  "bytes": 27104
+ },
+ {
+  "idx": 191,
+  "src": "/workspace/xianyu-data/kove350-v2/images/993883769148/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/993883769148_cover.jpg",
+  "w": 292,
+  "h": 520,
+  "bytes": 24165
+ },
+ {
+  "idx": 192,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1091733868006/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1091733868006_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 18170
+ },
+ {
+  "idx": 193,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1068398891182/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1068398891182_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 24835
+ },
+ {
+  "idx": 194,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1057444242879/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1057444242879_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 19236
+ },
+ {
+  "idx": 195,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1092857933302/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1092857933302_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 28679
+ },
+ {
+  "idx": 196,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1088748439168/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1088748439168_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 32037
+ },
+ {
+  "idx": 197,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1050793556157/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1050793556157_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 14674
+ },
+ {
+  "idx": 198,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1106761544474/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1106761544474_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 29217
+ },
+ {
+  "idx": 199,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1097063406814/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1097063406814_cover.jpg",
+  "w": 292,
+  "h": 520,
+  "bytes": 14810
+ },
+ {
+  "idx": 200,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1082936375686/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1082936375686_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 11431
+ },
+ {
+  "idx": 201,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1098251523947/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1098251523947_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 24394
+ },
+ {
+  "idx": 202,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1091817798852/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1091817798852_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 15029
+ },
+ {
+  "idx": 203,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1104725000946/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1104725000946_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 28601
+ },
+ {
+  "idx": 204,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1099588378734/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1099588378734_cover.jpg",
+  "w": 292,
+  "h": 520,
+  "bytes": 20758
+ },
+ {
+  "idx": 205,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1105955549902/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1105955549902_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 17661
+ },
+ {
+  "idx": 206,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1053371216989/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1053371216989_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 18625
+ },
+ {
+  "idx": 207,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1056605328920/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1056605328920_cover.jpg",
+  "w": 360,
+  "h": 166,
+  "bytes": 13963
+ },
+ {
+  "idx": 208,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1092399218352/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1092399218352_cover.jpg",
+  "w": 292,
+  "h": 520,
+  "bytes": 26011
+ },
+ {
+  "idx": 209,
+  "src": "/workspace/xianyu-data/kove350-v2/images/982982550299/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/982982550299_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 28235
+ },
+ {
+  "idx": 210,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1093055254651/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1096831133797_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 31939
+ },
+ {
+  "idx": 211,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1000891793236/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1000891793236_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 19174
+ },
+ {
+  "idx": 212,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1098127345666/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1098127345666_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 30395
+ },
+ {
+  "idx": 213,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1060516156909/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1060516156909_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 28488
+ },
+ {
+  "idx": 214,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1092857783675/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1092857783675_cover.jpg",
+  "w": 360,
+  "h": 162,
+  "bytes": 12632
+ },
+ {
+  "idx": 215,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1103280543529/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1103280543529_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 17102
+ },
+ {
+  "idx": 216,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1105376133615/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1105376133615_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 26555
+ },
+ {
+  "idx": 217,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1106229142638/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1106229142638_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 12993
+ },
+ {
+  "idx": 218,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1106987732233/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1106987732233_cover.jpg",
+  "w": 360,
+  "h": 202,
+  "bytes": 14987
+ },
+ {
+  "idx": 219,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1107028069694/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1107028069694_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 16370
+ },
+ {
+  "idx": 220,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1103225991266/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1103225991266_cover.jpg",
+  "w": 360,
+  "h": 202,
+  "bytes": 13179
+ },
+ {
+  "idx": 221,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1104633594092/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1104633594092_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 19138
+ },
+ {
+  "idx": 222,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1103677235661/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1103677235661_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 15491
+ },
+ {
+  "idx": 223,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1107240409141/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1107240409141_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 22052
+ },
+ {
+  "idx": 224,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1103335587670/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1103335587670_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 17488
+ },
+ {
+  "idx": 225,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1105128313019/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1105128313019_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 28899
+ },
+ {
+  "idx": 226,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1106326080163/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1106326080163_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 11632
+ },
+ {
+  "idx": 227,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1105346634738/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1105346634738_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 15868
+ },
+ {
+  "idx": 228,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1105048325805/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1105048325805_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 16393
+ },
+ {
+  "idx": 229,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1107019444064/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1107019444064_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 18208
+ },
+ {
+  "idx": 230,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1106151428552/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1106151428552_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 28968
+ },
+ {
+  "idx": 231,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1103632334301/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1103632334301_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 21045
+ },
+ {
+  "idx": 232,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1105518676036/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1105518676036_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 26179
+ },
+ {
+  "idx": 233,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1105158608303/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1105158608303_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 37586
+ },
+ {
+  "idx": 234,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1102790118605/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1102790118605_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 27699
+ },
+ {
+  "idx": 235,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1102790118605/gallery_01.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1102790118605_gallery_01.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 108781
+ },
+ {
+  "idx": 236,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1102790118605/gallery_02.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1102790118605_gallery_02.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 96640
+ },
+ {
+  "idx": 237,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1102790118605/gallery_03.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1102790118605_gallery_03.jpg",
+  "w": 820,
+  "h": 615,
+  "bytes": 89581
+ },
+ {
+  "idx": 238,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1102790118605/gallery_04.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1102790118605_gallery_04.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 120192
+ },
+ {
+  "idx": 239,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1102790118605/gallery_05.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1102790118605_gallery_05.jpg",
+  "w": 820,
+  "h": 615,
+  "bytes": 90768
+ },
+ {
+  "idx": 240,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1102790118605/gallery_06.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1102790118605_gallery_06.jpg",
+  "w": 820,
+  "h": 615,
+  "bytes": 73548
+ },
+ {
+  "idx": 241,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1102790118605/gallery_07.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1102790118605_gallery_07.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 85115
+ },
+ {
+  "idx": 242,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1102790118605/gallery_08.webp",
+  "role": "gal",
+  "file": "images/kove350-v2/1102790118605_gallery_08.jpg",
+  "w": 820,
+  "h": 1093,
+  "bytes": 86263
+ },
+ {
+  "idx": 243,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1104728468544/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1104728468544_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 35502
+ },
+ {
+  "idx": 244,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1092200155847/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1092200155847_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 43266
+ },
+ {
+  "idx": 245,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1104041132355/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1104041132355_cover.jpg",
+  "w": 292,
+  "h": 520,
+  "bytes": 18445
+ },
+ {
+  "idx": 246,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1099928759668/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1099928759668_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 14547
+ },
+ {
+  "idx": 247,
+  "src": "/workspace/xianyu-data/kove350-v2/images/991246885362/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/991246885362_cover.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 19346
+ },
+ {
+  "idx": 248,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1032623634848/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1032623634848_cover.jpg",
+  "w": 360,
+  "h": 168,
+  "bytes": 14113
+ },
+ {
+  "idx": 249,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1083187588375/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1083187588375_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 29394
+ },
+ {
+  "idx": 250,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1094315331893/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1094315331893_cover.jpg",
+  "w": 292,
+  "h": 520,
+  "bytes": 30328
+ },
+ {
+  "idx": 251,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1060973858593/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1060973858593_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 24844
+ },
+ {
+  "idx": 252,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1096993518237/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1098127345666_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 30395
+ },
+ {
+  "idx": 253,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1089069914657/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1089069914657_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 31571
+ },
+ {
+  "idx": 254,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1058519793741/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1058519793741_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 30344
+ },
+ {
+  "idx": 255,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1101617506592/cover.webp",
+  "role": "cover",
+  "file": "images/kove350-v2/1101617506592_cover.jpg",
+  "w": 360,
+  "h": 480,
+  "bytes": 21067
+ },
+ {
+  "idx": 256,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1089619120977/v1_gallery_01.jpg",
+  "role": "cover",
+  "file": "images/kove350-v2/1089619120977_cover_from_v1_gallery_01.jpg",
+  "w": 360,
+  "h": 270,
+  "bytes": 13856
+ },
+ {
+  "idx": 257,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1089619120977/v1_gallery_01.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1089619120977_v1_gallery_01.jpg",
+  "w": 820,
+  "h": 615,
+  "bytes": 71883
+ },
+ {
+  "idx": 258,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1089619120977/v1_gallery_02.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1089619120977_v1_gallery_02.jpg",
+  "w": 820,
+  "h": 615,
+  "bytes": 65387
+ },
+ {
+  "idx": 259,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1089619120977/v1_gallery_03.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1089619120977_v1_gallery_03.jpg",
+  "w": 820,
+  "h": 615,
+  "bytes": 70983
+ },
+ {
+  "idx": 260,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1089619120977/v1_gallery_04.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1089619120977_v1_gallery_04.jpg",
+  "w": 820,
+  "h": 615,
+  "bytes": 70366
+ },
+ {
+  "idx": 261,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1089619120977/v1_gallery_05.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1089619120977_v1_gallery_05.jpg",
+  "w": 820,
+  "h": 615,
+  "bytes": 54526
+ },
+ {
+  "idx": 262,
+  "src": "/workspace/xianyu-data/kove350-v2/images/1089619120977/v1_gallery_06.jpg",
+  "role": "gal",
+  "file": "images/kove350-v2/1089619120977_v1_gallery_06.jpg",
+  "w": 820,
+  "h": 615,
+  "bytes": 66691
+ }
+]
