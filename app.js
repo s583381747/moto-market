@@ -54,7 +54,7 @@ var PRESETS=[['all','不限',null,null],['lt1','< 1万',0,9999],['a','1–1.5万
 var YEARS=[['all','年份不限'],['2026','2026'],['2025','2025'],['na','年份未标明']];
 var JZH=['江苏','浙江','上海'];
 function resetFilters(){S=freshState();
- $('pmin').value='';$('pmax').value='';$('condSel').value='all';$('q').value='';$('sortSel').value='default';$('hideFlag').checked=true;$('detOnly').checked=false;
+ $('pmin').value='';$('pmax').value='';$('condSel').value='all';$('q').value='';$('sortSel').value='default';$('hideFlag').checked=true;syncTimeBtn();$('detOnly').checked=false;
  if($('regionSel'))$('regionSel').value='all';if($('yearSel'))$('yearSel').value='all';}
 function provOf(b){return (b.loc||'').split(/\s+/)[0]||'';}
 function passBase(b){ // every filter except tier
@@ -66,11 +66,34 @@ function passBase(b){ // every filter except tier
  if(S.q){var q=S.q.toLowerCase();var h=(b.title+' '+(b.loc||'')+' '+b.id+' '+(b.desc||'')).toLowerCase();if(h.indexOf(q)<0)return false;}
  return true;}
 function passTier(b,tier){if(tier==='ALL')return !(S.hide&&b.tier==='FLAGGED');return b.tier===tier;}
+/* ---------- 「按时间排序」 key: newest first, never invents timestamps ----------
+   1) explicit per-bike capture fields (added_at / first_seen / captured_at / first_seen_at), if a future run writes them;
+   2) hourly incremental runs: qa.incremental[].run ("YYYY-MM-DD HH:MM EST") for ids listed in .added, or src tag incr[_bfs]_YYYYMMDD_HHMM;
+   3) everything else (initial baseline / backfill batches) = 0, ordered by numeric Xianyu item id descending
+      (Xianyu ids are time-ordered; 12-digit ids are older than 13-digit ids).
+   Later incremental runs therefore always land above the baseline automatically. */
+var TIME_FIELDS=['added_at','first_seen','captured_at','first_seen_at'];
+function parseTs(v){if(v==null||v==='')return null;if(typeof v==='number')return v<1e12?v*1000:v;
+ var s=String(v).trim();if(/^\d{10,13}$/.test(s)){var n=Number(s);return s.length<=10?n*1000:n;}
+ var m=s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?\s*(EST|EDT|CST|UTC|Z)?$/);
+ if(m){var off=m[7]==='EST'?5:(m[7]==='EDT'?4:(m[7]==='CST'?-8:0));return Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]+off,+m[5],+(m[6]||0));}
+ var t=Date.parse(s);return isNaN(t)?null:t;}
+var INCR_MAP=null,INCR_FOR=null;
+function incrMap(){if(INCR_MAP&&INCR_FOR===P)return INCR_MAP;var mp={};INCR_FOR=P;
+ var runs=(QA&&QA.incremental)||[];runs.forEach(function(r){var t=parseTs(r&&r.run);if(t==null)return;(r.added||[]).forEach(function(id){id=String(id);if(mp[id]==null||t>mp[id])mp[id]=t;});});
+ INCR_MAP=mp;return mp;}
+function timeKey(b){var i,t;
+ for(i=0;i<TIME_FIELDS.length;i++){t=parseTs(b[TIME_FIELDS[i]]);if(t!=null)return t;}
+ t=incrMap()[String(b.id)];if(t!=null)return t;
+ var src=b.src||[];for(i=0;i<src.length;i++){var m=String(src[i]).match(/^incr(?:_[a-z]+)?_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})$/);if(m)return Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]+5,+m[5]);}
+ return 0;}
+function idKey(b){var n=Number(b.id);return isFinite(n)?n:0;}
 function cmp(a,b){
  if(S.sort==='sc'){var sa=a.score_10==null?-1:a.score_10,sb=b.score_10==null?-1:b.score_10;if(sa!==sb)return sb-sa;return (a.price==null)-(b.price==null)||a.price-b.price;}
  if(S.sort==='pa'){return (a.price==null)-(b.price==null)||a.price-b.price;}
  if(S.sort==='pd'){return (a.price==null)-(b.price==null)||b.price-a.price;}
  if(S.sort==='yd'){return (b.year||0)-(a.year||0)||(a.price||0)-(b.price||0);}
+ if(S.sort==='time'){var ta=timeKey(a),tb=timeKey(b);if(ta!==tb)return tb-ta;var ia=idKey(a),ib=idKey(b);if(ia!==ib)return ib-ia;}
  if(S.sort==='det'){var da=a.detail==='list'?1:0,db=b.detail==='list'?1:0;if(da!==db)return da-db;}
  if(a.has_real_img!==b.has_real_img)return a.has_real_img?-1:1;
  if(TM[a.tier].ord!==TM[b.tier].ord)return TM[a.tier].ord-TM[b.tier].ord;
@@ -173,7 +196,8 @@ function setup(){
  $('pmin').oninput=function(){S.min=num(this.value);S.shown=PAGE;render();};$('pmax').oninput=function(){S.max=num(this.value);S.shown=PAGE;render();};
  $('yearSel').onchange=function(){S.year=this.value;S.shown=PAGE;render();};$('condSel').onchange=function(){S.cond=this.value;S.shown=PAGE;render();};
  $('regionSel').onchange=function(){S.region=this.value;S.shown=PAGE;render();};
- $('sortSel').onchange=function(){S.sort=this.value;render();};
+ $('sortSel').onchange=function(){S.sort=this.value;syncTimeBtn();render();};
+ $('timeSortBtn').onclick=function(){S.sort=S.sort==='time'?'default':'time';$('sortSel').value=S.sort;S.shown=PAGE;syncTimeBtn();render();window.scrollTo({top:$('toolbar').offsetTop});};
  $('hideFlag').onchange=function(){S.hide=this.checked;S.shown=PAGE;render();};$('detOnly').onchange=function(){S.det=this.checked;S.shown=PAGE;render();};
  $('moreBtn').onclick=function(){S.shown+=PAGE;render();};
  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!$('moreBtn').hidden){S.shown+=PAGE;render();}});},{rootMargin:'800px 0px'}).observe($('moreBtn'));}
@@ -188,6 +212,7 @@ function setup(){
  $('lbimg').onclick=function(e){e.stopPropagation();lbZoom(e);};
  swipe($('lbStage'),function(d){if(!$('lb').classList.contains('zoom'))lbStep(d);});
 }
+function syncTimeBtn(){var b=$('timeSortBtn');if(!b)return;var on=S.sort==='time';b.setAttribute('aria-pressed',String(on));b.title=on?'当前：按时间排序（新→旧）。点击回到默认排序':'按收录 / 上架时间排序，最新的车排最前；再点一次回到默认排序';}
 function setFP(open){$('toolbar').classList.toggle('open',open);$('filterToggle').setAttribute('aria-expanded',String(open));}
 function switchTab(t){document.querySelectorAll('.tab').forEach(function(x){var on=x.getAttribute('data-tab')===t;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on));});$('p-lib').classList.toggle('on',t==='lib');$('p-qa').classList.toggle('on',t==='qa');window.scrollTo({top:0});}
 function swipe(el,fn){var x0=null,y0=0;el.addEventListener('touchstart',function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;},{passive:true});

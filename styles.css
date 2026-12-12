@@ -427,3 +427,13 @@ table.t tr.ex td{color:var(--ink-3)}
  .modal,.lb{transition:opacity .12s linear!important}
  .card:hover .ph img{transform:none}
 }
+
+/* ---------- 「按时间排序」 toggle (time-descending, newest first) ---------- */
+.tsort{flex:none;cursor:pointer;color:var(--ink)}
+.tsort svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tsort .ts-new{font-size:11px;font-weight:600;color:var(--ink-3);letter-spacing:.02em}
+.tsort[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tsort[aria-pressed=true] .ts-new{color:color-mix(in oklch,var(--bg) 72%,var(--ink))}
+@media (max-width:900px){.tsort .ts-new{display:none}}
+@media (max-width:600px){.tsort{padding:0 9px;font-size:13px;gap:4px}.tsort svg{width:15px;height:15px}}
+@media (max-width:380px){.tsort span{display:none}.tsort{padding:0 10px}}

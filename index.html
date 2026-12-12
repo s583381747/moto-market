@@ -40,7 +40,8 @@
   <div class="tb-row">
    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="q" placeholder="搜索标题 / 地区 / ID" autocomplete="off" aria-label="搜索车源"></label>
    <div class="pills pricePills quick" role="group" aria-label="价格区间"></div>
-   <label class="sel sort"><span class="vh">排序</span><select id="sortSel" aria-label="排序"><option value="default">默认排序</option><option value="sc">综合性价比 高→低</option><option value="pa">价格 低→高</option><option value="pd">价格 高→低</option><option value="yd">年份 新→旧</option><option value="det">已抓详情优先</option></select></label>
+   <label class="sel sort"><span class="vh">排序</span><select id="sortSel" aria-label="排序"><option value="default">默认排序</option><option value="sc">综合性价比 高→低</option><option value="pa">价格 低→高</option><option value="pd">价格 高→低</option><option value="yd">年份 新→旧</option><option value="det">已抓详情优先</option><option value="time">按时间排序 新→旧</option></select></label>
+   <button class="btn-ghost tsort" id="timeSortBtn" type="button" aria-pressed="false" aria-label="按时间排序（新→旧）" title="按收录 / 上架时间排序，最新的车排最前；再点一次回到默认排序"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>按时间排序</span><small class="ts-new" aria-hidden="true">新→旧</small></button>
    <button class="btn-ghost ftoggle" id="filterToggle" type="button" aria-expanded="false" aria-controls="fpanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="ft-l">筛选</span><span class="fcount num" id="fcount" hidden></span></button>
   </div>
   <div class="fpanel" id="fpanel" role="region" aria-label="更多筛选">
