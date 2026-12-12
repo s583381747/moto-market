@@ -1,13 +1,15 @@
 'use strict';
 /* moto-market · 闲鱼赛道车行情 — frontend (data contract: data/*.json, unchanged) */
 var P,B,IM,QA,CONV,META;
-function isR3(){return !!(META&&(META.model==='r3'||META.model==='r15'||META.model==='kove'||META.scored));}
-function MK(){return META&&META.model==='r15'?'r15':(META&&META.model==='r3'?'r3':'kove');}
-function MN(){return isR3()?(META.model_name||'雅马哈 R3'):'凯越 350RR / 赫雷兹';}
-function MS(){return isR3()?(META.model_short||(META.model_name||'雅马哈 R3').replace('雅马哈 ','')):'凯越 350RR';}
+var XCTX=null,VIEW='browse'; /* XCTX: other-model context while a 我的关注 card's detail sheet is open; VIEW: browse | watch */
+function CM(){return (XCTX&&XCTX.meta)||META;}
+function isR3(){var M=CM();return !!(M&&(M.model==='r3'||M.model==='r15'||M.model==='kove'||M.scored));}
+function MK(){var M=CM();return M&&M.model==='r15'?'r15':(M&&M.model==='r3'?'r3':'kove');}
+function MN(){var M=CM();return isR3()?(M.model_name||'雅马哈 R3'):'凯越 350RR / 赫雷兹';}
+function MS(){var M=CM();return isR3()?(M.model_short||(M.model_name||'雅马哈 R3').replace('雅马哈 ','')):'凯越 350RR';}
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function imgSrc(i){return i==null?'':IM[i];}
+function imgSrc(i,im){return i==null?'':(im||(XCTX&&XCTX.imgs)||IM)[i];}
 var RM=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
 
 /* ---------- icons: one stroke family (24px grid, 1.75 stroke, round caps) ---------- */
@@ -24,7 +26,13 @@ var IC={
  warn:svg('<path d="M12 4.5 20.5 19h-17z"/><path d="M12 10v4M12 16.6v.1"/>'),
  info:svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/>'),
  ok:svg('<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.9"/>'),
- flag:svg('<path d="M6 20.5V4.5M6 5h10.5l-2 3.5 2 3.5H6"/>')
+ flag:svg('<path d="M6 20.5V4.5M6 5h10.5l-2 3.5 2 3.5H6"/>'),
+ heart:svg('<path d="M12 19.6s-7.1-4.4-7.1-9.7A3.9 3.9 0 0 1 12 7.7a3.9 3.9 0 0 1 7.1 2.2c0 5.3-7.1 9.7-7.1 9.7z"/>'),
+ star:svg('<path d="m12 4.3 2.35 4.9 5.35.7-3.95 3.7 1 5.3L12 16.3l-4.75 2.6 1-5.3L4.3 9.9l5.35-.7z"/>'),
+ eye:svg('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.75"/>'),
+ eyeoff:svg('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.75"/><path d="M4.5 4.5l15 15"/>'),
+ down:svg('<path d="M12 4.5v10M7.5 10 12 14.5 16.5 10M5 19.5h14"/>'),
+ up:svg('<path d="M12 14.5v-10M7.5 9 12 4.5 16.5 9M5 19.5h14"/>')
 };
 
 /* ---------- model chrome ---------- */
@@ -34,7 +42,7 @@ function applyModelChrome(){var r3=isR3();var key=MK();COUNTS[key]=B.length;
  $('heroH1').textContent=MN();
  $('heroDek').textContent=r3?'完整赛化 / 半赛化 / 纯素车 + 异常价隔离 · 每台车真实列表封面 · 赛化车详情页全量抓取，按 5 + 3 + 2 性价比打分':'完整赛化 / 半赛化 / 纯素车 + 异常价隔离 · 每台车真实图片 · 详情页 DOM 原文';
  var hasScore=B.some(function(b){return b.score_10!=null;});var so=document.querySelector('#sortSel option[value="sc"]');if(so){so.hidden=!hasScore;so.disabled=!hasScore;}
- document.querySelectorAll('.models .model[data-model]').forEach(function(a){var m=a.getAttribute('data-model');var on=m===key;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ document.querySelectorAll('.models .model[data-model]').forEach(function(a){var m=a.getAttribute('data-model');var on=m===key&&VIEW!=='watch';a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   if(COUNTS[m]!=null)a.querySelector('small').textContent=COUNTS[m]+' 台';});
 }
 function boot(data){P=data;B=P.bikes;IM=P.imgs;QA=P.qa;CONV=P.conv;META=P.meta;applyModelChrome();setup();render();renderQA();window.__REPORT_OK__=true;window.__MODEL__=MK();}
@@ -48,16 +56,17 @@ function stats(a){var p=a.map(function(b){return b.price;}).filter(function(x){r
  if(!n)return {n:a.length,priced:0};var med=n%2?p[(n-1)/2]:(p[n/2-1]+p[n/2])/2;
  return {n:a.length,priced:n,min:p[0],max:p[n-1],avg:p.reduce(function(s,x){return s+x;},0)/n,med:med};}
 var PAGE=48;
-function freshState(){return {tier:'ALL',pp:'all',min:null,max:null,year:'all',cond:'all',region:'all',q:'',sort:'default',hide:true,det:false,shown:PAGE};}
+function freshState(){return {tier:'ALL',pp:'all',min:null,max:null,year:'all',cond:'all',region:'all',q:'',sort:'default',hide:true,det:false,shown:PAGE,seen:'all',want:'all',mine:'all'};}
 var S=freshState();
 var PRESETS=[['all','不限',null,null],['lt1','< 1万',0,9999],['a','1–1.5万',10000,14999],['b','1.5–2万',15000,19999],['c','2–3万',20000,29999],['d','≥ 3万',30000,null]];
 var YEARS=[['all','年份不限'],['2026','2026'],['2025','2025'],['na','年份未标明']];
 var JZH=['江苏','浙江','上海'];
-function resetFilters(){S=freshState();
+function resetFilters(keepMine){var km=keepMine?{seen:S.seen,want:S.want,mine:S.mine}:null;S=freshState();if(km){S.seen=km.seen;S.want=km.want;S.mine=km.mine;}
  $('pmin').value='';$('pmax').value='';$('condSel').value='all';$('q').value='';$('sortSel').value='default';$('hideFlag').checked=true;syncTimeBtn();$('detOnly').checked=false;
  if($('regionSel'))$('regionSel').value='all';if($('yearSel'))$('yearSel').value='all';}
 function provOf(b){return (b.loc||'').split(/\s+/)[0]||'';}
 function passBase(b){ // every filter except tier
+ if(!MM.pass(b))return false;
  if(S.det&&b.detail==='list')return false;
  if(S.year!=='all'){if(S.year==='na'){if(b.year!=null)return false;}else if(String(b.year)!==S.year)return false;}
  if(S.cond==='new'&&!b.isnew)return false;if(S.cond==='used'&&b.isnew)return false;
@@ -89,6 +98,7 @@ function timeKey(b){var i,t;
  return 0;}
 function idKey(b){var n=Number(b.id);return isFinite(n)?n:0;}
 function cmp(a,b){
+ if(S.sort==='my_d'||S.sort==='my_a'){var mc=MM.cmpMine(a,b,S.sort==='my_a');if(mc)return mc;}
  if(S.sort==='sc'){var sa=a.score_10==null?-1:a.score_10,sb=b.score_10==null?-1:b.score_10;if(sa!==sb)return sb-sa;return (a.price==null)-(b.price==null)||a.price-b.price;}
  if(S.sort==='pa'){return (a.price==null)-(b.price==null)||a.price-b.price;}
  if(S.sort==='pd'){return (a.price==null)-(b.price==null)||b.price-a.price;}
@@ -125,21 +135,22 @@ function cardFlags(b){var f=[];var s=susp(b);if(s)f.push(s);
  if(b.isnew)f.push(['neu','新车 / 库存']);
  if(b.drop)f.push(['neu',b.drop]);
  return f;}
-function cardHTML(b){var t=TM[b.tier];
- var ph=b.card_img!=null?'<img loading="lazy" decoding="async" alt="'+esc(b.title.slice(0,40))+'" src="'+imgSrc(b.card_img)+'">':'<div class="noimg"><b>无图</b><span>无封面 URL，且未进详情页</span></div>';
+function cardHTML(b,o){o=o||{};var t=TM[b.tier];var im=o.im;
+ var ph=b.card_img!=null?'<img loading="lazy" decoding="async" alt="'+esc(b.title.slice(0,40))+'" src="'+imgSrc(b.card_img,im)+'">':'<div class="noimg"><b>无图</b><span>无封面 URL，且未进详情页</span></div>';
  var tag=b.flag?'<span class="tag t-flag" title="'+esc(b.flag_reason||'')+'">'+IC.flag+esc(b.flag)+'</span>':'<span class="tag '+t.cls+'">'+t.label+'</span>';
  var n=b.gal.length;
- var meta=[b.loc||'地区未知'];if(b.year)meta.push(b.year+' 年款');(b.chips||[]).slice(0,2).forEach(function(c){meta.push(c);});
+ var meta=[];if(o.model)meta.push(MM.short(o.model));meta.push(b.loc||'地区未知');if(b.year)meta.push(b.year+' 年款');(b.chips||[]).slice(0,2).forEach(function(c){meta.push(c);});
  var credit=b.credit_badge||b.credit||'';
  var fl=cardFlags(b);
- var score=b.score_10!=null?'<span class="score '+scoreCls(b.score_10)+'" title="性价比评分（改装 5 + 车况 3 + 距离 2）"><b class="num">'+b.score_10.toFixed(1)+'</b><small>/10</small></span>':'';
- return '<article class="card '+t.cls+(b.score_10!=null&&b.score_10>=9?' is-hot':'')+'" tabindex="0" role="button" data-id="'+b.id+'" aria-label="'+esc((b.price==null?'价格未抓取':yen(b.price))+'，'+t.label+'，'+b.title.slice(0,60))+'">'+
-  '<div class="ph">'+ph+tag+'<span class="pcount">'+IC.cam+'<span class="num">'+(n?n:'封面')+'</span></span></div>'+
+ var score=b.score_10!=null?'<span class="score '+scoreCls(b.score_10)+'" title="AI 性价比评分（改装 5 + 车况 3 + 距离 2），不是你的打分"><i class="ai">AI</i><b class="num">'+b.score_10.toFixed(1)+'</b><small>/10</small></span>':'';
+ return '<article class="card '+t.cls+(b.score_10!=null&&b.score_10>=9?' is-hot':'')+'" tabindex="0" role="group" data-id="'+b.id+'"'+(o.model?' data-model="'+o.model+'"':'')+' aria-label="'+esc((b.price==null?'价格未抓取':yen(b.price))+'，'+t.label+'，'+b.title.slice(0,60))+'">'+
+  '<div class="ph">'+ph+tag+MM.wantBtn(b.id,b.title,false)+'<span class="pcount">'+IC.cam+'<span class="num">'+(n?n:'封面')+'</span></span></div>'+
   '<div class="cb"><div class="row1"><span class="price num'+(b.price==null?' na':'')+'">'+(b.price==null?'价格未抓取':yen(b.price))+'</span>'+score+'</div>'+
   '<h3 class="title">'+esc(b.title)+'</h3>'+
   '<div class="cmeta">'+esc(meta.join(' · '))+'</div>'+
   (b.score_breakdown?sectors(b,false):'')+
   (fl.length?'<div class="flags">'+fl.map(function(x){return '<span class="fl '+x[0]+'">'+esc(x[1])+'</span>';}).join('')+'</div>':'')+
+  '<div class="cact">'+MM.actHTML(b.id)+'</div>'+
   '<div class="cfoot'+(credit?'':' nocr')+'">'+(credit?'<span class="cr'+(credit==='卖家信用较差'?' bad':(goodCredit(credit)?' ok':''))+'">'+esc(credit)+'</span>':'<span class="cr muted">列表未显示信用</span>')+'<span class="ds">'+esc(detShort(b))+'</span></div>'+
   '</div></article>';}
 
@@ -154,7 +165,7 @@ function render(){
  $('grid').innerHTML=shown.length?shown.map(cardHTML).join(''):'<div class="empty"><b>没有符合条件的车源</b><span>当前筛选条件过窄，放宽价格 / 地区，或者</span><button type="button" class="btn-ghost" data-reset="1">重置全部筛选</button></div>';
  var mb=$('moreBtn');if(n>shown.length){mb.hidden=false;mb.textContent='加载更多（已显示 '+shown.length+' / '+n+'）';}else mb.hidden=true;
  renderPills();$('cntLib').textContent=B.length;
- var fc=activeFilterCount();$('fcount').hidden=!fc;$('fcount').textContent=fc;}
+ var fc=activeFilterCount();$('fcount').hidden=!fc;$('fcount').textContent=fc;MM.renderBar();}
 function renderPills(){
  var base=B.filter(passBase);
  var segs=[{k:'ALL',label:'全部',cls:'t-all',a:base.filter(function(b){return passTier(b,'ALL');})}].concat(TIERS.map(function(t){return {k:t.k,label:t.label,cls:t.cls,a:base.filter(function(b){return b.tier===t.k;})};}));
@@ -183,14 +194,14 @@ function setup(){
   var t=e.target.closest('[data-tier]');if(t){S.tier=t.getAttribute('data-tier');S.shown=PAGE;render();return;}
   var p=e.target.closest('[data-pp]');if(p){var id=p.getAttribute('data-pp');PRESETS.forEach(function(x){if(x[0]===id){S.min=x[2];S.max=x[3];$('pmin').value=x[2]==null?'':x[2];$('pmax').value=x[3]==null?'':x[3];}});S.shown=PAGE;render();return;}
   if(e.target.closest('[data-reset]')){resetFilters();render();return;}
-  var c=e.target.closest('.card[data-id]');if(c){openModal(c.getAttribute('data-id'),c);return;}
+  var c=e.target.closest('.card[data-id]');if(c){openModal(c.getAttribute('data-id'),c,c.getAttribute('data-model')||undefined);return;}
   var tb=e.target.closest('.tab');if(tb){switchTab(tb.getAttribute('data-tab'));return;}
  });
  document.addEventListener('keydown',function(e){
   if(LB.on){if(e.key==='Escape'){e.preventDefault();closeLB();}else if(e.key==='ArrowLeft')lbStep(-1);else if(e.key==='ArrowRight')lbStep(1);else if(e.key==='Tab')trap(e,$('lb'));return;}
   if(MO.on){if(e.key==='Escape'){e.preventDefault();closeModal();}else if(e.key==='ArrowLeft')gStep(-1);else if(e.key==='ArrowRight')gStep(1);else if(e.key==='Tab')trap(e,$('modal'));return;}
   if(e.key==='Escape'&&$('toolbar').classList.contains('open')){setFP(false);$('filterToggle').focus();return;}
-  if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('card')&&e.target.dataset.id){e.preventDefault();openModal(e.target.dataset.id,e.target);}});
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('card')&&e.target.dataset.id){e.preventDefault();openModal(e.target.dataset.id,e.target,e.target.dataset.model||undefined);}});
  function num(v){return v===''||v==null?null:Number(v);}
  var qt;$('q').oninput=function(){var v=this.value.trim();clearTimeout(qt);qt=setTimeout(function(){S.q=v;S.shown=PAGE;render();},120);};
  $('pmin').oninput=function(){S.min=num(this.value);S.shown=PAGE;render();};$('pmax').oninput=function(){S.max=num(this.value);S.shown=PAGE;render();};
@@ -222,7 +233,7 @@ function trap(e,root){var f=focusables(root);if(!f.length)return;var a=f[0],z=f[
 
 /* ---------- detail sheet ---------- */
 var G={b:null,list:[],i:0};var LB={on:false};var MO={on:false,from:null,card:null};
-function bikeById(id){for(var i=0;i<B.length;i++)if(B[i].id===id)return B[i];return null;}
+function bikeById(id){var L=(XCTX&&XCTX.bikes)||B;for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i];return null;}
 function kv(rows){return '<dl class="spec">'+rows.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+r[1]+'</dd></div>';}).join('')+'</dl>';}
 function alertBox(cls,lead,body){var ic=cls==='ok'?IC.ok:(cls==='flag'?IC.flag:(cls==='info'?IC.info:IC.warn));return '<div class="alert '+cls+'">'+ic+'<div><b>'+lead+'</b>'+body+'</div></div>';}
 function scoreBlock(b){if(b.score_10==null)return '';var d=b.score_breakdown;var s=susp(b);
@@ -270,12 +281,13 @@ function detailHTML(b){var t=TM[b.tier];var al=[];
    '<div class="mprice"><span class="price num'+(b.price==null?' na':'')+'">'+(b.price==null?'价格未抓取':yen(b.price))+'</span>'+(b.detail==='dom'&&b.price_text?'<span class="ptxt">'+esc(b.price_text)+'</span>':'')+'</div>'+
    '<h2 id="mTitle">'+esc(b.title)+'</h2>'+
    '<a class="btn-primary" href="'+esc(b.url)+'" target="_blank" rel="noopener">在闲鱼打开原帖'+IC.ext+'</a>'+
+   '<section class="minebox" id="mine" aria-label="我的打分与想要">'+MM.mineInner(b.id)+'</section>'+
    (al.length?'<div class="alerts">'+al.join('')+'</div>':'')+
    scoreBlock(b)+desc+sel+
    '<section class="blk"><h4>规格 / 字段</h4>'+kv(rows)+'</section>'+
    (okl?'<div class="alerts">'+alertBox('ok','已核对',okl)+'</div>':'')+
    '<p class="url fine">'+esc(b.url)+'</p></div>';}
-function openModal(id,card){var b=bikeById(id);if(!b)return;G.b=b;G.list=b.gal.length?b.gal:(b.card_img!=null?[b.card_img]:[]);G.i=0;
+function openModal(id,card,model){MM.ctx(model);var b=bikeById(id);if(!b){XCTX=null;return;}G.b=b;G.list=b.gal.length?b.gal:(b.card_img!=null?[b.card_img]:[]);G.i=0;
  MO.from=document.activeElement;MO.card=card||null;
  var cimg=card&&card.querySelector('.ph img');
  var build=function(){var mb=$('mbox');mb.className='mbox '+TM[b.tier].cls;mb.innerHTML=detailHTML(b);
@@ -309,7 +321,7 @@ function gShow(first){var n=G.list.length;var mi=$('mimg');if(!mi)return;if(!n){
  if(n>1){[G.i+1,G.i-1].forEach(function(k){var x=G.list[(k+n)%n];var im=new Image();im.decoding='async';im.src=imgSrc(x);});}}
 function gStep(d){var n=G.list.length;if(n<2)return;G.i=(G.i+d+n)%n;gShow();if(LB.on)lbShow();}
 function closeModal(){if(!MO.on)return;var m=$('modal');var card=MO.card&&document.body.contains(MO.card)?MO.card:null;var cimg=card&&card.querySelector('.ph img');var mi=$('mimg');
- var done=function(){m.classList.remove('on','in');m.hidden=true;document.documentElement.classList.remove('locked');MO.on=false;$('mbox').innerHTML='';};
+ var done=function(){m.classList.remove('on','in');m.hidden=true;document.documentElement.classList.remove('locked');MO.on=false;$('mbox').innerHTML='';XCTX=null;};
  var vt=document.startViewTransition&&!RM.matches&&cimg&&mi&&G.i===0&&mi.complete&&mi.naturalWidth>0;
  if(vt){mi.style.viewTransitionName='bike-photo';document.documentElement.classList.add('vt-close');var tr=document.startViewTransition(function(){mi.style.viewTransitionName='';done();cimg.style.viewTransitionName='bike-photo';});
   tr.finished.finally(function(){cimg.style.viewTransitionName='';document.documentElement.classList.remove('vt-close');});}
@@ -383,7 +395,7 @@ var MODEL_FILES={kove:'data/kove350-v2.json',r3:'data/yamaha-r3-v2.json',r15:'da
 function modelFromHash(){return /^#r15\b/.test(location.hash)?'r15':(/^#r3\b/.test(location.hash)?'r3':'kove');}
 function fetchModel(m){if(MODEL_CACHE[m])return Promise.resolve(MODEL_CACHE[m]);return fetch(MODEL_FILES[m],{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){MODEL_CACHE[m]=d;COUNTS[m]=d.bikes.length;return d;});}
 function loadModel(m){if(m===CUR_MODEL&&P)return;var seq=++LOAD_SEQ;document.body.classList.add('loading');
- function done(data){if(seq!==LOAD_SEQ)return;var first=CUR_MODEL===null;CUR_MODEL=m;if(!first){try{closeLB();}catch(e){}try{closeModal();}catch(e){}resetFilters();}
+ function done(data){if(seq!==LOAD_SEQ)return;var first=CUR_MODEL===null;CUR_MODEL=m;if(!first){try{closeLB();}catch(e){}try{closeModal();}catch(e){}resetFilters(true);}
   boot(data);document.body.classList.remove('loading');if(!first)switchTab('lib');prefetchOther(m);}
  fetchModel(m).then(done).catch(function(e){
  if(seq!==LOAD_SEQ)return;document.body.classList.remove('loading');
@@ -394,7 +406,8 @@ function prefetchOther(m){var os=Object.keys(MODEL_FILES).filter(function(k){ret
  if(window.requestIdleCallback)requestIdleCallback(go,{timeout:4000});else setTimeout(go,2500);}
 document.querySelector('.models').addEventListener('click',function(e){var a=e.target.closest('a.model[data-model]');if(!a)return;e.preventDefault();
  var m=a.getAttribute('data-model');var h=m==='kove'?'':'#'+m;
- if(location.hash!==h){history.pushState(null,'',h||location.pathname+location.search);}loadModel(m);});
-window.addEventListener('hashchange',function(){loadModel(modelFromHash());});
-window.addEventListener('popstate',function(){loadModel(modelFromHash());});
-loadModel(modelFromHash());
+ MM.setView('browse',h);if(location.hash!==h){history.pushState(null,'',h||location.pathname+location.search);}loadModel(m);});
+function route(){if(location.hash==='#watch'){MM.showWatch();return;}MM.setView('browse',location.hash==='#r3'||location.hash==='#r15'?location.hash:'');loadModel(modelFromHash());}
+window.addEventListener('hashchange',route);
+window.addEventListener('popstate',route);
+route();

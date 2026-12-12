@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=social1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem('k350v2theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 </head><body>
@@ -16,11 +16,12 @@
  <a class="brand" href="./" aria-label="闲鱼赛道车行情 首页"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M12 5.5v3M12 15.5v3M5.5 12h3M15.5 12h3"/><circle cx="12" cy="12" r="2.25"/></svg><span>赛道车行情</span></a>
  <nav class="models" aria-label="车型切换">
   <a class="model on" href="./" data-model="kove" aria-current="page">凯越 350RR<small>255 台</small></a>
-  <a class="model" href="#r3" data-model="r3">雅马哈 R3<small>384 台</small></a>
-  <a class="model" href="#r15" data-model="r15">雅马哈 R15<small>70 台</small></a>
+  <a class="model" href="#r3" data-model="r3"><span class="br">雅马哈 </span>R3<small>384 台</small></a>
+  <a class="model" href="#r15" data-model="r15"><span class="br">雅马哈 </span>R15<small>70 台</small></a>
   <span class="model soon" aria-disabled="true">KTM RC390<small>即将上线</small></span>
   
  </nav>
+ <a class="wnav" id="watchNav" href="#watch" aria-label="我的关注，共 0 台"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.1-4.4-7.1-9.7A3.9 3.9 0 0 1 12 7.7a3.9 3.9 0 0 1 7.1 2.2c0 5.3-7.1 9.7-7.1 9.7z"/></svg><span class="wl wl-full">我的关注</span><span class="wl wl-short">关注</span><span class="wcount num" id="wcount">0</span></a>
  <button class="icon-btn" id="themeBtn" type="button" aria-label="切换到深色模式" title="切换深色 / 浅色"></button>
 </div></header>
 <section class="masthead"><div class="wrap">
@@ -36,11 +37,12 @@
 <main>
 <section class="panel on" id="p-lib">
  <div class="wrap"><div class="tiers" id="tierPills" role="group" aria-label="档位"></div></div>
+ <div class="wrap"><div class="mybar" id="myBar" role="region" aria-label="我的看车筛选"></div></div>
  <div class="toolbar" id="toolbar"><div class="wrap tb-in">
   <div class="tb-row">
    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="q" placeholder="搜索标题 / 地区 / ID" autocomplete="off" aria-label="搜索车源"></label>
    <div class="pills pricePills quick" role="group" aria-label="价格区间"></div>
-   <label class="sel sort"><span class="vh">排序</span><select id="sortSel" aria-label="排序"><option value="default">默认排序</option><option value="sc">综合性价比 高→低</option><option value="pa">价格 低→高</option><option value="pd">价格 高→低</option><option value="yd">年份 新→旧</option><option value="det">已抓详情优先</option><option value="time">按时间排序 新→旧</option></select></label>
+   <label class="sel sort"><span class="vh">排序</span><select id="sortSel" aria-label="排序"><option value="default">默认排序</option><option value="sc">综合性价比 高→低</option><option value="pa">价格 低→高</option><option value="pd">价格 高→低</option><option value="yd">年份 新→旧</option><option value="det">已抓详情优先</option><option value="time">按时间排序 新→旧</option><option value="my_d">我的打分 高→低</option><option value="my_a">我的打分 低→高</option></select></label>
    <button class="btn-ghost tsort" id="timeSortBtn" type="button" aria-pressed="false" aria-label="按时间排序（新→旧）" title="按收录 / 上架时间排序，最新的车排最前；再点一次回到默认排序"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>按时间排序</span><small class="ts-new" aria-hidden="true">新→旧</small></button>
    <button class="btn-ghost ftoggle" id="filterToggle" type="button" aria-expanded="false" aria-controls="fpanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="ft-l">筛选</span><span class="fcount num" id="fcount" hidden></span></button>
   </div>
@@ -62,6 +64,24 @@
  </div>
 </section>
 <section class="panel" id="p-qa"></section>
+<section class="panel" id="p-watch" aria-labelledby="wTitle"><div class="wrap wv">
+ <div class="wv-head">
+  <div><h1 id="wTitle">我的关注</h1><p class="dek">你标记「想要」的车，凯越 350RR / 雅马哈 R3 / 雅马哈 R15 汇总在这里。打分和关注只存在这台浏览器里，不会上传。</p></div>
+  <div class="wv-tools" role="group" aria-label="备份与恢复（可选）"><button type="button" class="qbtn" id="wExport" title="把我的打分和关注导出为 JSON 文件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v10M7.5 10 12 14.5 16.5 10M5 19.5h14"/></svg>导出 JSON</button><button type="button" class="qbtn" id="wImport" title="从导出的 JSON 文件恢复（与本机记录合并，保留较新的）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5v-10M7.5 9 12 4.5 16.5 9M5 19.5h14"/></svg>导入 JSON</button><input type="file" id="wFile" accept="application/json,.json" hidden></div>
+ </div>
+ <div id="wBody" hidden>
+  <dl class="wsum" id="wSum"></dl>
+  <div class="wv-ctl"><div class="wchips" id="wChips"></div><label class="sel sort wsort"><span class="vh">排序</span><select id="wSort" aria-label="我的关注排序"><option value="recent">最近加入</option><option value="my_d">我的打分 高→低</option><option value="my_a">我的打分 低→高</option><option value="pa">价格 低→高</option><option value="pd">价格 高→低</option><option value="sc">AI 性价比分 高→低</option></select></label></div>
+  <div class="resultbar" aria-live="polite"><div id="wRes"></div></div>
+  <div class="grid" id="wGrid"></div>
+ </div>
+ <div class="wempty" id="wEmpty" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.1-4.4-7.1-9.7A3.9 3.9 0 0 1 12 7.7a3.9 3.9 0 0 1 7.1 2.2c0 5.3-7.1 9.7-7.1 9.7z"/></svg>
+  <b>还没有标记「想要」的车</b>
+  <p>在任意车源卡片的照片右上角点「想要」，或在详情页点「想要」，它就会出现在这里。三个车型的关注会合在一起，方便横向比较。</p>
+  <button type="button" class="btn-primary" id="wBack">去逛全部车源</button>
+ </div>
+</div></section>
 </main>
 <footer class="foot"><div class="wrap">数据来自闲鱼（goofish.com）公开商品页；评分为人工估算，仅供参考，下单前请自行核实实车与卖家。</div></footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden><div class="mbox" id="mbox"></div></div>
@@ -72,6 +92,10 @@
  <button class="lb-btn nav r" id="lbn" type="button" aria-label="下一张"></button>
  <div class="lb-bar"><span class="num" id="lbc"></span><span class="lb-hint">点击图片放大 · ← → 切换 · Esc 关闭</span></div>
 </div>
+<div class="rpback" id="rpback" hidden></div>
+<div class="ratepop" id="ratepop" role="dialog" aria-label="我的打分" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><p class="wrap" style="padding:20px 0">本页面需要启用 JavaScript。</p></noscript>
-<script src="app.js" defer></script>
+<script src="social.js?v=social1" defer></script>
+<script src="app.js?v=social1" defer></script>
 </body></html>

@@ -437,3 +437,184 @@ table.t tr.ex td{color:var(--ink-3)}
 @media (max-width:900px){.tsort .ts-new{display:none}}
 @media (max-width:600px){.tsort{padding:0 9px;font-size:13px;gap:4px}.tsort svg{width:15px;height:15px}}
 @media (max-width:380px){.tsort span{display:none}.tsort{padding:0 10px}}
+
+/* =====================================================================
+   Social layer · 我的打分 (看过 / 没看过) · 想要 · 我的关注
+   One new hue (violet) = "mine", so a personal score never reads as the AI score (ink / red).
+   Heart rose = 想要. Both reuse the existing 24px / 1.75 stroke icon family.
+   ===================================================================== */
+:root{--mine:oklch(0.49 0.17 292);--mine-bg:oklch(0.95 0.03 292);--on-mine:#fff;--want:oklch(0.55 0.20 15);--on-want:#fff}
+html[data-theme=dark]{--mine:oklch(0.78 0.12 292);--mine-bg:oklch(0.29 0.06 292);--on-mine:oklch(0.2 0.03 292);--want:oklch(0.72 0.16 15);--on-want:oklch(0.2 0.03 15)}
+
+/* top nav: 我的关注 */
+.wnav{flex:none;align-self:stretch;display:flex;align-items:center;gap:7px;padding:0 12px;color:var(--ink-2);text-decoration:none;font-size:14.5px;font-weight:600;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
+.wnav svg{width:17px;height:17px}
+.wnav:hover{color:var(--ink)}
+.wnav.on{color:var(--ink);border-bottom-color:var(--ink)}
+.wnav.has svg{fill:var(--want);stroke:var(--want)}
+.wcount{min-width:22px;height:20px;padding:0 7px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);font:700 12px/20px var(--f-ui);text-align:center;font-variant-numeric:tabular-nums}
+.wnav.has .wcount{background:var(--want);color:var(--on-want)}
+
+/* AI score label, so the system score is never mistaken for yours */
+.score .ai{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.05em;color:var(--ink-3);margin-right:5px;align-self:center}
+.score.good .ai{color:color-mix(in oklch,var(--bg) 70%,var(--ink))}
+.score.hot .ai{color:oklch(1 0 0 / .8)}
+
+/* 想要 button */
+.wbtn{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px 0 8px;border-radius:999px;border:0;font-size:12.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;transition:background .15s,color .15s,border-color .15s,transform .2s var(--ease)}
+.wbtn svg{width:15px;height:15px;stroke-width:2}
+.wbtn:active{transform:scale(.94)}
+.ph .wbtn{position:absolute;right:10px;top:10px;z-index:2;background:oklch(0.15 0.01 255 / .7);color:#fff;box-shadow:0 1px 2px oklch(0 0 0 / .22)}
+.ph .wbtn:hover{background:oklch(0.15 0.01 255 / .88)}
+.ph .wbtn.on{background:#fff;color:oklch(0.22 0.012 255)}
+.wbtn.on svg{fill:var(--want);stroke:var(--want)}
+.ph .wbtn.on svg{fill:oklch(0.58 0.21 15);stroke:oklch(0.58 0.21 15)}
+.wbtn.just svg{animation:heartpop .42s var(--ease)}
+@keyframes heartpop{0%{transform:scale(.6)}55%{transform:scale(1.28)}100%{transform:scale(1)}}
+
+/* card action row: 打分 trigger / 我评 badge + 看过状态 */
+.cact{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:2px;min-height:32px}
+.rbtn{flex:none;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px 0 9px;border-radius:999px;border:1px dashed var(--line-2);background:transparent;color:var(--ink-2);font-size:13px;font-weight:600;white-space:nowrap;transition:background .15s,color .15s,border-color .15s,transform .2s var(--ease)}
+.rbtn svg{width:15px;height:15px;flex:none}
+.rbtn span,.rbtn b{white-space:nowrap}
+.rbtn:hover,.rbtn[aria-expanded=true]{border-style:solid;border-color:var(--mine);background:var(--mine-bg);color:var(--mine)}
+.rbtn:active{transform:scale(.96)}
+.rbtn.mine{border:1px solid var(--mine);background:var(--mine);color:var(--on-mine);padding:0 11px 0 9px;gap:4px}
+.rbtn.mine svg{fill:currentColor}
+.rbtn.mine b{font-family:var(--f-num);font-size:18px;font-weight:700;line-height:1;margin-left:1px}
+.rbtn.mine .rl,.rbtn.mine .ru{font-size:12px;font-weight:600}
+.rbtn.mine:hover,.rbtn.mine[aria-expanded=true]{background:color-mix(in oklch,var(--mine) 88%,black);color:var(--on-mine);border-color:var(--mine)}
+.vs{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--ink-3);white-space:nowrap}
+.vs svg{width:14px;height:14px}
+.vs.seen{color:var(--mine)}
+
+/* 1–10 picker: popover (desktop) / bottom sheet (phones) */
+.rpback{position:fixed;inset:0;z-index:299;background:oklch(0.12 0.01 255 / .5)}
+.rpback[hidden]{display:none}
+.ratepop{position:fixed;z-index:300;width:376px;max-width:calc(100vw - 16px);padding:14px 14px 12px;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--shadow-pop)}
+.ratepop[hidden]{display:none}
+.ratepop:not([hidden]){animation:rpin .18s var(--ease)}
+@keyframes rpin{from{opacity:0;transform:translateY(-4px) scale(.98)}}
+.rp-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.rp-h b{font-size:14px}
+.rp-h span{font-size:12px;color:var(--ink-3)}
+.rp-grid,.rbar{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.rp-n,.rn{height:38px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-family:var(--f-num);font-weight:700;font-size:18px;line-height:1;transition:background .12s,border-color .12s,color .12s,transform .15s var(--ease)}
+.rp-n:hover,.rn:hover{border-color:var(--mine);background:var(--mine-bg);color:var(--mine)}
+.rp-n:active,.rn:active{transform:scale(.93)}
+.rp-n.on,.rn.on{background:var(--mine);border-color:var(--mine);color:var(--on-mine)}
+.rp-f{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-size:12px;color:var(--ink-3);min-height:22px}
+.rp-sc{display:flex;gap:14px}
+.rp-sc i{font-style:normal}
+.toast{width:max-content;position:fixed;left:50%;bottom:24px;z-index:320;display:flex;align-items:center;gap:14px;max-width:min(520px,calc(100vw - 32px));padding:10px 12px 10px 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:13.5px;font-weight:600;box-shadow:var(--shadow-pop);opacity:0;visibility:hidden;transform:translate(-50%,14px);transition:opacity .2s var(--ease),transform .26s var(--ease),visibility 0s linear .26s;pointer-events:none}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto;transition:opacity .2s var(--ease),transform .26s var(--ease),visibility 0s}
+.toast:empty{display:none}
+.t-undo{flex:none;height:30px;padding:0 12px;border:0;border-radius:7px;background:color-mix(in oklch,var(--bg) 20%,transparent);color:var(--bg);font-weight:700;font-size:13px}
+.t-undo:hover{background:color-mix(in oklch,var(--bg) 32%,transparent)}
+
+/* 「我的」filter bar (browse) */
+.mybar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:2px 0 14px}
+.mb-t{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mine)}
+.mb-t svg{width:15px;height:15px;fill:currentColor}
+.mgrp{display:flex;align-items:center;gap:8px}
+.mb-l{font-size:12.5px;font-weight:600;color:var(--ink-3);white-space:nowrap}
+.mybar .pill,.wv-ctl .pill{display:inline-flex;align-items:center}
+.pill .pn{margin-left:6px;font-size:12.5px;color:var(--ink-3);font-weight:600}
+.pill.on .pn{color:color-mix(in oklch,var(--bg) 70%,var(--ink))}
+
+/* detail sheet: my rating block */
+.minebox{display:flex;flex-direction:column;gap:12px;padding:14px 16px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.mine-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mine-h h4{margin:0;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.minebox .wbtn{height:36px;padding:0 14px 0 11px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-size:13.5px}
+.minebox .wbtn svg{width:17px;height:17px}
+.minebox .wbtn:hover{border-color:var(--ink-2)}
+.minebox .wbtn.on{background:color-mix(in oklch,var(--want) 11%,var(--surface));border-color:var(--want);color:var(--want)}
+.minebox .rn{height:42px;font-size:20px}
+.mine-f{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:24px}
+.mine-f .fine{margin:0}
+.mine-f .fine b{color:var(--mine);font-size:14px}
+
+/* 我的关注 view */
+body.view-watch .masthead,body.view-watch .tabs,body.view-watch section.panel:not(#p-watch){display:none}
+#p-watch{display:none}
+body.view-watch #p-watch{display:block}
+.wv{padding-top:28px;padding-bottom:72px}
+.wv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.wv-head h1{margin:0;font-size:36px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.wv-head .dek{max-width:68ch}
+.wv-tools{display:flex;gap:2px;margin-bottom:-4px}
+.qbtn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--ink-3);font-size:13px;font-weight:600;transition:background .15s,color .15s}
+.qbtn svg{width:16px;height:16px}
+.qbtn:hover{background:var(--surface-2);color:var(--ink)}
+.wsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 20px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);overflow:hidden}
+.wsum>div{padding:14px 20px 16px;min-width:0}
+.wsum>div+div{border-left:1px solid var(--line)}
+.wsum dt{font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.wsum dd{margin:6px 0 0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.wsum b{font-family:var(--f-num);font-size:30px;line-height:1;font-weight:700}
+.wsum b.mineN{color:var(--mine)}
+.wsum b.na{color:var(--ink-3)}
+.wsum small{font-size:12.5px;color:var(--ink-3);font-weight:600;margin-right:4px}
+.wsum .sep{color:var(--ink-3)}
+.wv-ctl{display:flex;align-items:center;flex-wrap:wrap;gap:10px 28px}
+.wchips{display:flex;flex-wrap:wrap;gap:10px 28px;flex:1;min-width:0}
+.wv-ctl .sel.sort select{min-width:176px}
+.wempty{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:32px;padding:72px 24px;text-align:center;border:1px dashed var(--line-2);border-radius:var(--r-card);color:var(--ink-2)}
+.wempty[hidden]{display:none}
+.wempty>svg{width:40px;height:40px;stroke-width:1.5;color:var(--ink-3);margin-bottom:6px}
+.wempty b{font-size:18px;color:var(--ink)}
+.wempty p{margin:0 0 12px;max-width:46ch;font-size:14px;line-height:1.75;text-wrap:balance}
+#wBody[hidden]{display:none}
+.card.orphan{cursor:default}
+.card.orphan .noimg b{font-size:14px}
+.card.orphan .cfoot a{font-weight:600}
+
+@media (pointer:coarse){.ph .wbtn{height:34px}.rbtn{height:36px}.rn{height:46px}}
+@media (max-width:900px){
+ .mybar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:0 var(--pad) 12px}
+ .mybar::-webkit-scrollbar{display:none}
+ .mgrp,.mb-t,.mybar .linkbtn{flex:none;white-space:nowrap}
+ .wsum{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wsum>div:nth-child(3){border-left:0}
+ .wsum>div:nth-child(n+3){border-top:1px solid var(--line)}
+ .wv-ctl .sel.sort{margin-left:auto}
+}
+@media (max-width:600px){
+ .wnav{padding:0 8px;gap:5px}
+ .wnav .wl-full{display:none}
+ .models .model .br{display:none}
+ .wnav svg{width:18px;height:18px}
+ .wv{padding-top:20px}
+ .wv-head h1{font-size:28px}
+ .wv-head .dek{font-size:13.5px}
+ .wsum b{font-size:26px}
+ .wsum>div{padding:12px 14px 14px}
+ .wchips{gap:8px 18px}
+ .wv-ctl .sel.sort,.wv-ctl .sel.sort select{width:100%;max-width:none}
+ .ph .wbtn{right:6px;top:6px;height:26px;padding:0 9px 0 7px;font-size:12px;gap:4px}
+ .ph .wbtn svg{width:13px;height:13px}
+ .cact{gap:4px}
+ .rbtn{height:28px;padding:0 9px 0 7px;font-size:12.5px}
+ .rbtn.mine b{font-size:16px}
+ .vs{font-size:11.5px}
+ .mine-f{flex-wrap:wrap}
+ .rbar{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .minebox .rn{height:46px;font-size:21px}
+ .ratepop.sheet{left:0;right:0;top:auto;bottom:0;width:100%;max-width:none;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;animation:sheetin .28s var(--ease)}
+ .ratepop.sheet .rp-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+ .ratepop.sheet .rp-n{height:54px;font-size:24px;border-radius:10px}
+ .ratepop.sheet .rp-h b{font-size:16px}
+ .toast{bottom:16px}
+}
+@keyframes sheetin{from{transform:translateY(24px);opacity:0}}
+
+
+/* watch view: chip groups wrap instead of overflowing on narrow screens */
+.wchips .mgrp{min-width:0;max-width:100%;align-items:flex-start}
+.wchips .mgrp .pills{min-width:0}
+.wchips .mb-l{line-height:32px}
+
+.wempty .btn-primary{align-self:center}
+.wnav .wl-short{display:none}
+@media (max-width:600px){.wnav .wl-short{display:inline}.wsum>div:last-child b{font-size:22px}.wsum>div:last-child .sep{font-size:14px}}
