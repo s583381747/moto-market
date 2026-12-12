@@ -31,6 +31,7 @@ var IC={
  star:svg('<path d="m12 4.3 2.35 4.9 5.35.7-3.95 3.7 1 5.3L12 16.3l-4.75 2.6 1-5.3L4.3 9.9l5.35-.7z"/>'),
  eye:svg('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.75"/>'),
  eyeoff:svg('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.75"/><path d="M4.5 4.5l15 15"/>'),
+ ban:svg('<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>'),
  down:svg('<path d="M12 4.5v10M7.5 10 12 14.5 16.5 10M5 19.5h14"/>'),
  up:svg('<path d="M12 14.5v-10M7.5 9 12 4.5 16.5 9M5 19.5h14"/>')
 };
@@ -56,17 +57,18 @@ function stats(a){var p=a.map(function(b){return b.price;}).filter(function(x){r
  if(!n)return {n:a.length,priced:0};var med=n%2?p[(n-1)/2]:(p[n/2-1]+p[n/2])/2;
  return {n:a.length,priced:n,min:p[0],max:p[n-1],avg:p.reduce(function(s,x){return s+x;},0)/n,med:med};}
 var PAGE=48;
-function freshState(){return {tier:'ALL',pp:'all',min:null,max:null,year:'all',cond:'all',region:'all',q:'',sort:'default',hide:true,det:false,shown:PAGE,seen:'all',want:'all',mine:'all'};}
+function freshState(){return {tier:'ALL',pp:'all',min:null,max:null,year:'all',cond:'all',region:'all',q:'',sort:'default',hide:true,det:false,shown:PAGE,seen:'all',want:'all',mine:'all',lv:'all'};}
 var S=freshState();
 var PRESETS=[['all','不限',null,null],['lt1','< 1万',0,9999],['a','1–1.5万',10000,14999],['b','1.5–2万',15000,19999],['c','2–3万',20000,29999],['d','≥ 3万',30000,null]];
 var YEARS=[['all','年份不限'],['2026','2026'],['2025','2025'],['na','年份未标明']];
 var JZH=['江苏','浙江','上海'];
 function resetFilters(keepMine){var km=keepMine?{seen:S.seen,want:S.want,mine:S.mine}:null;S=freshState();if(km){S.seen=km.seen;S.want=km.want;S.mine=km.mine;}
- $('pmin').value='';$('pmax').value='';$('condSel').value='all';$('q').value='';$('sortSel').value='default';$('hideFlag').checked=true;syncTimeBtn();$('detOnly').checked=false;
+ $('pmin').value='';$('pmax').value='';$('condSel').value='all';$('q').value='';$('sortSel').value='default';$('hideFlag').checked=true;syncTimeBtn();$('detOnly').checked=false;if($('lvSel'))$('lvSel').value='all';
  if($('regionSel'))$('regionSel').value='all';if($('yearSel'))$('yearSel').value='all';}
 function provOf(b){return (b.loc||'').split(/\s+/)[0]||'';}
 function passBase(b){ // every filter except tier
  if(!MM.pass(b))return false;
+ if(S.lv&&S.lv!=='all'){var lvk=liveKind(b);if(S.lv==='live'&&lvk)return false;if(S.lv==='off'&&!lvk)return false;}
  if(S.det&&b.detail==='list')return false;
  if(S.year!=='all'){if(S.year==='na'){if(b.year!=null)return false;}else if(String(b.year)!==S.year)return false;}
  if(S.cond==='new'&&!b.isnew)return false;if(S.cond==='used'&&b.isnew)return false;
@@ -110,7 +112,7 @@ function cmp(a,b){
  var dx=(a.detail==='list'?1:0)-(b.detail==='list'?1:0);if(dx)return dx;
  return (a.price==null)-(b.price==null)||a.price-b.price;}
 function filtered(){return B.filter(function(b){return passBase(b)&&passTier(b,S.tier);}).sort(cmp);}
-function activeFilterCount(){var n=0;if(S.min!=null||S.max!=null)n++;if(S.year!=='all')n++;if(S.cond!=='all')n++;if(S.region!=='all')n++;if(!S.hide)n++;if(S.det)n++;return n;}
+function activeFilterCount(){var n=0;if(S.min!=null||S.max!=null)n++;if(S.year!=='all')n++;if(S.cond!=='all')n++;if(S.region!=='all')n++;if(!S.hide)n++;if(S.det)n++;if(S.lv&&S.lv!=='all')n++;return n;}
 
 /* ---------- score vocabulary ---------- */
 function scoreCls(v){return v>=9?'hot':(v>=8?'good':'');}
@@ -122,6 +124,21 @@ function sectors(b,big){var d=b.score_breakdown;if(!d)return '';
  var lab='性价比分段：'+S3.map(function(s){return s[0]+' '+s[1].toFixed(1)+' / '+s[2];}).join('，');
  return '<div class="sectors'+(big?' big':'')+'" role="img" aria-label="'+lab+'">'+S3.map(function(s){var f=Math.max(0,Math.min(1,s[1]/s[2]));
   return '<div class="sec" style="flex:'+s[2]+'"><span class="sec-bar"><i style="transform:scaleX('+f.toFixed(3)+')"></i></span><span class="sec-l"><span>'+s[0]+'</span><b class="num">'+s[1].toFixed(1)+'</b>'+(big?'<small class="num">/ '+s[2]+'</small>':'')+'</span></div>';}).join('')+'</div>';}
+
+/* ---------- 「已卖出 / 已下架」 status (locked rule: sold / delisted bikes are NEVER removed, only annotated) ---------- */
+var LV_SOLD=['已卖出','已售出','已售','sold'],LV_OFF=['已下架','下架','宝贝不存在','已失效','delisted','offline','removed','unavailable'];
+function liveKind(b){var v=b&&b.live_status;if(v==null)return '';var s=String(v).trim().toLowerCase();if(!s)return '';var i;
+ for(i=0;i<LV_SOLD.length;i++)if(s.indexOf(LV_SOLD[i])>=0)return 'sold';
+ for(i=0;i<LV_OFF.length;i++)if(s.indexOf(LV_OFF[i])>=0)return 'off';
+ return '';}
+function lvLabel(k){return k==='sold'?'已卖出':'已下架';}
+function lvBadge(k){return k?'<span class="lvb lv-'+k+'" title="该车源'+lvLabel(k)+'（仍保留展示）">'+IC.ban+'<span>'+lvLabel(k)+'</span></span>':'';}
+var LV_CHECK=['last_checked_at','status_checked_at','checked_at','last_check_at'];
+function lvWhen(b){var i,t;for(i=0;i<LV_CHECK.length;i++){t=parseTs(b[LV_CHECK[i]]);if(t!=null)return t;}return null;}
+function lvFmt(t){var d=new Date(t+8*3600e3),p=function(x){return String(x).padStart(2,'0');};
+ return d.getUTCFullYear()+'-'+p(d.getUTCMonth()+1)+'-'+p(d.getUTCDate())+' '+p(d.getUTCHours())+':'+p(d.getUTCMinutes())+'（北京时间）';}
+function lvBanner(b){var k=liveKind(b);if(!k)return '';var t=lvWhen(b);
+ return '<div class="lvbanner lv-'+k+'" role="note">'+IC.ban+'<div class="lv-txt"><b>该车源'+lvLabel(k)+'</b><span>'+(t!=null?'最近检查 '+esc(lvFmt(t))+' · ':'')+'按规则保留展示，信息仅供参考，'+(k==='sold'?'该车已经卖掉':'该帖已经下架')+'。</span></div></div>';}
 
 /* ---------- card ---------- */
 function detShort(b){if(b.detail_captured)return '已抓详情';if(b.detail==='dom')return 'DOM 原文';return '仅列表';}
@@ -135,7 +152,7 @@ function cardFlags(b){var f=[];var s=susp(b);if(s)f.push(s);
  if(b.isnew)f.push(['neu','新车 / 库存']);
  if(b.drop)f.push(['neu',b.drop]);
  return f;}
-function cardHTML(b,o){o=o||{};var t=TM[b.tier];var im=o.im;
+function cardHTML(b,o){o=o||{};var t=TM[b.tier];var im=o.im;var lk=liveKind(b);
  var ph=b.card_img!=null?'<img loading="lazy" decoding="async" alt="'+esc(b.title.slice(0,40))+'" src="'+imgSrc(b.card_img,im)+'">':'<div class="noimg"><b>无图</b><span>无封面 URL，且未进详情页</span></div>';
  var tag=b.flag?'<span class="tag t-flag" title="'+esc(b.flag_reason||'')+'">'+IC.flag+esc(b.flag)+'</span>':'<span class="tag '+t.cls+'">'+t.label+'</span>';
  var n=b.gal.length;
@@ -143,8 +160,8 @@ function cardHTML(b,o){o=o||{};var t=TM[b.tier];var im=o.im;
  var credit=b.credit_badge||b.credit||'';
  var fl=cardFlags(b);
  var score=b.score_10!=null?'<span class="score '+scoreCls(b.score_10)+'" title="AI 性价比评分（改装 5 + 车况 3 + 距离 2），不是你的打分"><i class="ai">AI</i><b class="num">'+b.score_10.toFixed(1)+'</b><small>/10</small></span>':'';
- return '<article class="card '+t.cls+(b.score_10!=null&&b.score_10>=9?' is-hot':'')+'" tabindex="0" role="group" data-id="'+b.id+'"'+(o.model?' data-model="'+o.model+'"':'')+' aria-label="'+esc((b.price==null?'价格未抓取':yen(b.price))+'，'+t.label+'，'+b.title.slice(0,60))+'">'+
-  '<div class="ph">'+ph+tag+MM.wantBtn(b.id,b.title,false)+'<span class="pcount">'+IC.cam+'<span class="num">'+(n?n:'封面')+'</span></span></div>'+
+ return '<article class="card '+t.cls+(lk?' lv-off lv-'+lk:'')+(b.score_10!=null&&b.score_10>=9?' is-hot':'')+'" tabindex="0" role="group" data-id="'+b.id+'"'+(o.model?' data-model="'+o.model+'"':'')+' aria-label="'+esc((b.price==null?'价格未抓取':yen(b.price))+'，'+t.label+'，'+b.title.slice(0,60)+(lk?'，'+lvLabel(lk):''))+'">'+
+  '<div class="ph">'+ph+tag+MM.wantBtn(b.id,b.title,false)+'<span class="pcount">'+IC.cam+'<span class="num">'+(n?n:'封面')+'</span></span>'+lvBadge(lk)+'</div>'+
   '<div class="cb"><div class="row1"><span class="price num'+(b.price==null?' na':'')+'">'+(b.price==null?'价格未抓取':yen(b.price))+'</span>'+score+'</div>'+
   '<h3 class="title">'+esc(b.title)+'</h3>'+
   '<div class="cmeta">'+esc(meta.join(' · '))+'</div>'+
@@ -193,7 +210,7 @@ function setup(){
   if(e.target.closest('.modal')||e.target.closest('.lb'))return;
   var t=e.target.closest('[data-tier]');if(t){S.tier=t.getAttribute('data-tier');S.shown=PAGE;render();return;}
   var p=e.target.closest('[data-pp]');if(p){var id=p.getAttribute('data-pp');PRESETS.forEach(function(x){if(x[0]===id){S.min=x[2];S.max=x[3];$('pmin').value=x[2]==null?'':x[2];$('pmax').value=x[3]==null?'':x[3];}});S.shown=PAGE;render();return;}
-  if(e.target.closest('[data-reset]')){resetFilters();render();return;}
+  if(e.target.closest('[data-reset]')){resetFilters();if($('lvSel'))$('lvSel').value='all';render();return;}
   var c=e.target.closest('.card[data-id]');if(c){openModal(c.getAttribute('data-id'),c,c.getAttribute('data-model')||undefined);return;}
   var tb=e.target.closest('.tab');if(tb){switchTab(tb.getAttribute('data-tab'));return;}
  });
@@ -210,9 +227,10 @@ function setup(){
  $('sortSel').onchange=function(){S.sort=this.value;syncTimeBtn();render();};
  $('timeSortBtn').onclick=function(){S.sort=S.sort==='time'?'default':'time';$('sortSel').value=S.sort;S.shown=PAGE;syncTimeBtn();render();window.scrollTo({top:$('toolbar').offsetTop});};
  $('hideFlag').onchange=function(){S.hide=this.checked;S.shown=PAGE;render();};$('detOnly').onchange=function(){S.det=this.checked;S.shown=PAGE;render();};
+ if($('lvSel')){$('lvSel').value=S.lv||'all';$('lvSel').onchange=function(){S.lv=this.value;S.shown=PAGE;render();};}
  $('moreBtn').onclick=function(){S.shown+=PAGE;render();};
  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!$('moreBtn').hidden){S.shown+=PAGE;render();}});},{rootMargin:'800px 0px'}).observe($('moreBtn'));}
- $('resetBtn').onclick=function(){resetFilters();render();};
+ $('resetBtn').onclick=function(){resetFilters();if($('lvSel'))$('lvSel').value='all';render();};
  $('filterToggle').onclick=function(e){e.stopPropagation();setFP(!$('toolbar').classList.contains('open'));};
  $('fdone').onclick=function(){setFP(false);$('filterToggle').focus();};
  document.addEventListener('pointerdown',function(e){if($('toolbar').classList.contains('open')&&!e.target.closest('#fpanel')&&!e.target.closest('#filterToggle'))setFP(false);});
@@ -278,6 +296,7 @@ function detailHTML(b){var t=TM[b.tier];var al=[];
    '<span class="stage-cnt num" id="mcnt"></span>'+(n?'<button class="stage-zoom" id="mzoom" type="button" aria-label="全屏查看原图">'+IC.zoom+'<span>原图</span></button>':'')+'</div>'+
    '<div class="thumbs" id="thumbs" role="list"></div><p class="gal-note">'+galNote+' · 点击大图全屏</p></div>'+
   '<div class="minfo"><div class="mhead">'+tag+'<span class="mid num">ID '+b.id+'</span><span class="mdet">'+esc(detLabel(b))+'</span></div>'+
+   lvBanner(b)+
    '<div class="mprice"><span class="price num'+(b.price==null?' na':'')+'">'+(b.price==null?'价格未抓取':yen(b.price))+'</span>'+(b.detail==='dom'&&b.price_text?'<span class="ptxt">'+esc(b.price_text)+'</span>':'')+'</div>'+
    '<h2 id="mTitle">'+esc(b.title)+'</h2>'+
    '<a class="btn-primary" href="'+esc(b.url)+'" target="_blank" rel="noopener">在闲鱼打开原帖'+IC.ext+'</a>'+
@@ -290,7 +309,7 @@ function detailHTML(b){var t=TM[b.tier];var al=[];
 function openModal(id,card,model){MM.ctx(model);var b=bikeById(id);if(!b){XCTX=null;return;}G.b=b;G.list=b.gal.length?b.gal:(b.card_img!=null?[b.card_img]:[]);G.i=0;
  MO.from=document.activeElement;MO.card=card||null;
  var cimg=card&&card.querySelector('.ph img');
- var build=function(){var mb=$('mbox');mb.className='mbox '+TM[b.tier].cls;mb.innerHTML=detailHTML(b);
+ var build=function(){var mb=$('mbox');mb.className='mbox '+TM[b.tier].cls+(liveKind(b)?' lv-off':'');mb.innerHTML=detailHTML(b);
   var m=$('modal');m.hidden=false;m.classList.add('on');document.documentElement.classList.add('locked');MO.on=true;m.scrollTop=0;mb.scrollTop=0;
   wireModal(b,cimg);};
  var vt=document.startViewTransition&&!RM.matches&&cimg&&cimg.complete&&cimg.naturalWidth>0;

@@ -618,3 +618,30 @@ body.view-watch #p-watch{display:block}
 .wempty .btn-primary{align-self:center}
 .wnav .wl-short{display:none}
 @media (max-width:600px){.wnav .wl-short{display:inline}.wsum>div:last-child b{font-size:22px}.wsum>div:last-child .sep{font-size:14px}}
+
+/* =====================================================================
+   「已卖出 / 已下架」 status — sold / delisted bikes stay on the site, clearly annotated.
+   Warm muted amber-brown = 已卖出, neutral slate = 已下架 (neither violet 我评 nor rose 想要).
+   ===================================================================== */
+:root{--sold-bg:oklch(0.42 0.075 62);--sold-ink:#fff;--sold-tint:oklch(0.955 0.025 75);--sold-txt:oklch(0.40 0.08 62);--off-bg:oklch(0.38 0.018 255);--off-ink:#fff;--off-tint:oklch(0.945 0.006 255);--off-txt:oklch(0.36 0.018 255)}
+html[data-theme=dark]{--sold-bg:oklch(0.80 0.10 75);--sold-ink:oklch(0.24 0.05 62);--sold-tint:oklch(0.27 0.035 70);--sold-txt:oklch(0.84 0.09 78);--off-bg:oklch(0.76 0.014 255);--off-ink:oklch(0.2 0.012 255);--off-tint:oklch(0.26 0.01 255);--off-txt:oklch(0.84 0.01 255)}
+.lv-sold{--lv-bg:var(--sold-bg);--lv-ink:var(--sold-ink);--lv-tint:var(--sold-tint);--lv-txt:var(--sold-txt)}
+.lv-off:not(.lv-sold){--lv-bg:var(--off-bg);--lv-ink:var(--off-ink);--lv-tint:var(--off-tint);--lv-txt:var(--off-txt)}
+.lvb{position:absolute;left:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 11px 0 8px;border-radius:999px;background:var(--lv-bg);color:var(--lv-ink);font-size:13px;font-weight:800;letter-spacing:.03em;box-shadow:0 1px 2px oklch(0 0 0 / .28),0 0 0 1.5px oklch(1 0 0 / .55);pointer-events:none}
+.lvb svg{width:14px;height:14px;stroke-width:2.2}
+.card.lv-off .ph img{filter:grayscale(.45) brightness(.88)}
+.card.lv-off:hover .ph img{filter:grayscale(.3) brightness(.94)}
+.card.lv-off .noimg{filter:grayscale(.5);opacity:.8}
+.card.lv-off .row1 .price:not(.na){color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in oklch,var(--ink-3) 70%,transparent)}
+.card.lv-off .title{color:var(--ink-2)}
+.mbox.lv-off .stage img{filter:grayscale(.4) brightness(.9)}
+.mbox.lv-off .mprice .price:not(.na){color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:color-mix(in oklch,var(--ink-3) 70%,transparent)}
+.lvbanner{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:var(--r-ctl);background:var(--lv-tint);color:var(--lv-txt);margin-top:-6px}
+.lvbanner svg{width:18px;height:18px;margin-top:2px;stroke-width:2}
+.lv-txt{display:flex;flex-direction:column;gap:1px;min-width:0;font-size:13px;line-height:1.6}
+.lv-txt b{font-size:14.5px;font-weight:800;letter-spacing:.02em}
+@media (max-width:600px){
+ .lvb{left:6px;bottom:6px;height:22px;padding:0 8px 0 6px;font-size:11.5px;gap:3px}
+ .lvb svg{width:12px;height:12px}
+}
+

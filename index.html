@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=social1">
+<link rel="stylesheet" href="styles.css?v=status1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem('k350v2theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 </head><body>
@@ -50,7 +50,7 @@
    <div class="fgroup"><span class="flabel">价格</span><div class="pills pricePills" id="pricePills"></div>
     <div class="range"><input type="number" id="pmin" placeholder="最低 ¥" min="0" step="500" inputmode="numeric" aria-label="最低价格"><span aria-hidden="true">–</span><input type="number" id="pmax" placeholder="最高 ¥" min="0" step="500" inputmode="numeric" aria-label="最高价格"></div></div>
    <div class="fgroup"><span class="flabel">地区</span><select id="regionSel" aria-label="地区"></select></div>
-   <div class="fgroup"><span class="flabel">车况</span><select id="yearSel" aria-label="年份"></select><select id="condSel" aria-label="新旧"><option value="all">新旧不限</option><option value="new">新车 / 库存</option><option value="used">二手车</option></select></div>
+   <div class="fgroup"><span class="flabel">车况</span><select id="yearSel" aria-label="年份"></select><select id="condSel" aria-label="新旧"><option value="all">新旧不限</option><option value="new">新车 / 库存</option><option value="used">二手车</option></select><select id="lvSel" aria-label="在售状态"><option value="all">在售状态：全部</option><option value="live">仅在售</option><option value="off">仅已卖出 / 已下架</option></select></div>
    <div class="fgroup checks">
     <label class="chk"><input type="checkbox" id="hideFlag" checked><span>隐藏异常 / 事故 / 引流价</span></label>
     <label class="chk"><input type="checkbox" id="detOnly"><span>仅看已抓完整详情</span></label></div>
@@ -96,6 +96,6 @@
 <div class="ratepop" id="ratepop" role="dialog" aria-label="我的打分" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><p class="wrap" style="padding:20px 0">本页面需要启用 JavaScript。</p></noscript>
-<script src="social.js?v=social1" defer></script>
-<script src="app.js?v=social1" defer></script>
+<script src="social.js?v=status1" defer></script>
+<script src="app.js?v=status1" defer></script>
 </body></html>
