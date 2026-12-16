@@ -116,7 +116,7 @@ function activeFilterCount(){var n=0;if(S.min!=null||S.max!=null)n++;if(S.year!=
 
 /* ---------- score vocabulary ---------- */
 function scoreCls(v){return v>=9?'hot':(v>=8?'good':'');}
-var SUSP={none:['bad','避震未改'],partial:['warn','仅单端避震升级'],full:['ok','前后避震已升级']};
+var SUSP={none:['bad','避震未改'],partial:['warn','仅单端避震升级'],one:['warn','仅单端避震升级'],full:['ok','前后避震已升级']};
 function susp(b){var d=b.score_breakdown;if(!d||!d.suspension)return null;return SUSP[d.suspension]||null;}
 /* signature: value score drawn as three lap sectors, widths 5 : 3 : 2 */
 function sectors(b,big){var d=b.score_breakdown;if(!d)return '';
@@ -257,7 +257,7 @@ function alertBox(cls,lead,body){var ic=cls==='ok'?IC.ok:(cls==='flag'?IC.flag:(
 function scoreBlock(b){if(b.score_10==null)return '';var d=b.score_breakdown;var s=susp(b);
  return '<section class="blk score-blk'+(b.score_10>=9?' is-hot':'')+'"><div class="sb-head"><h4>性价比评分<span class="muted">改装 5 + 车况 3 + 距离 2</span></h4><div class="sbig '+scoreCls(b.score_10)+'"><b class="num">'+b.score_10.toFixed(1)+'</b><small class="num">/ 10</small></div></div>'+
  (b.score_10>=9?'<p class="hot-note">≥ 9 分高性价比</p>':'')+sectors(b,true)+
- (d.suspension?'<p class="susp"><span class="fl '+s[0]+'">'+esc(s[1])+'</span><span>'+esc(d.suspension_note||'')+(d.sus_deduction>0?'；避震扣 -'+d.sus_deduction.toFixed(1):'')+(d.fairing_deduction>0?'；无赛包扣 -'+d.fairing_deduction.toFixed(1):'')+((d.sus_deduction>0||d.fairing_deduction>0)&&d.base_mod_score!=null?'（基础 '+d.base_mod_score.toFixed(1)+' → '+d.mods.toFixed(1)+'）':'')+'</span></p>':'')+
+ (d.suspension&&s?'<p class="susp"><span class="fl '+s[0]+'">'+esc(s[1])+'</span><span>'+esc(d.suspension_note||'')+(d.sus_deduction>0?'；避震扣 -'+d.sus_deduction.toFixed(1):'')+(d.fairing_deduction>0?'；无赛包扣 -'+d.fairing_deduction.toFixed(1):'')+((d.sus_deduction>0||d.fairing_deduction>0)&&d.base_mod_score!=null?'（基础 '+d.base_mod_score.toFixed(1)+' → '+d.mods.toFixed(1)+'）':'')+'</span></p>':'')+
  '<p class="reason">'+esc(d.reason)+'</p><p class="fine">估算：改件二手估值约 '+(d.est_mod_value!=null?yen(d.est_mod_value):'—')+' ÷ 超出素车参考价（'+yen(d.base_price)+'）部分 '+yen(Math.max(d.premium,1000))+' = '+d.ratio+' 倍。评分为人工估算，仅供参考。</p></section>';}
 function detailHTML(b){var t=TM[b.tier];var al=[];
  if(b.flag)al.push(alertBox('flag','已隔离（'+esc(b.flag)+'）',esc(b.flag_reason)+'　· 原始归类：'+TM[b.tier0].label+'；不计入干净均价 / 中位数。'));
