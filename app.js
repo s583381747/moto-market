@@ -42,7 +42,7 @@ function applyModelChrome(){var r3=isR3();var key=MK();COUNTS[key]=B.length;
  document.title=MN()+' · 闲鱼赛道车行情';
  $('heroH1').textContent=MN();
  $('heroDek').textContent=r3?'完整赛化 / 半赛化 / 纯素车 + 异常价隔离 · 每台车真实列表封面 · 赛化车详情页全量抓取，按 5 + 3 + 2 性价比打分':'完整赛化 / 半赛化 / 纯素车 + 异常价隔离 · 每台车真实图片 · 详情页 DOM 原文';
- var hasScore=B.some(function(b){return b.score_10!=null;});var so=document.querySelector('#sortSel option[value="sc"]');if(so){so.hidden=!hasScore;so.disabled=!hasScore;}
+ var hasScore=B.some(function(b){return b.score_10!=null;});['sc','mc','near'].forEach(function(v){var so=document.querySelector('#sortSel option[value="'+v+'"]');if(so){so.hidden=!hasScore;so.disabled=!hasScore;}});
  document.querySelectorAll('.models .model[data-model]').forEach(function(a){var m=a.getAttribute('data-model');var on=m===key&&VIEW!=='watch';a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   if(COUNTS[m]!=null)a.querySelector('small').textContent=COUNTS[m]+' 台';});
 }
@@ -99,9 +99,22 @@ function timeKey(b){var i,t;
  var src=b.src||[];for(i=0;i<src.length;i++){var m=String(src[i]).match(/^incr(?:_[a-z]+)?_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})$/);if(m)return Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]+5,+m[5]);}
  return 0;}
 function idKey(b){var n=Number(b.id);return isFinite(n)?n:0;}
+/* ---------- 参考位置动态评分（geo.js）：苏州=数据原始口径；其他参考位置实时重算距离分 ---------- */
+var NEAR_BAND=150; /* 「离我最近」按 150km 一段分组，段内高分 / 改件好的在前 */
+function gTotal(b){return window.GEO?GEO.total(b):(b.score_10==null?null:b.score_10);}
+function gDist(b){return window.GEO?GEO.distScore(b):(b.score_breakdown?b.score_breakdown.dist:null);}
+function gMods(b){return b.score_breakdown&&b.score_breakdown.mods!=null?b.score_breakdown.mods:-1;}
+function priceAsc(a,b){return (a.price==null)-(b.price==null)||a.price-b.price;}
 function cmp(a,b){
  if(S.sort==='my_d'||S.sort==='my_a'){var mc=MM.cmpMine(a,b,S.sort==='my_a');if(mc)return mc;}
- if(S.sort==='sc'){var sa=a.score_10==null?-1:a.score_10,sb=b.score_10==null?-1:b.score_10;if(sa!==sb)return sb-sa;return (a.price==null)-(b.price==null)||a.price-b.price;}
+ if(S.sort==='sc'){var sa=gTotal(a),sb=gTotal(b);sa=sa==null?-1:sa;sb=sb==null?-1:sb;if(sa!==sb)return sb-sa;
+  var ma=gMods(a),mb=gMods(b);if(ma!==mb)return mb-ma;return priceAsc(a,b);}
+ if(S.sort==='mc'){var ca=window.GEO?GEO.modsCond(a):a.score_10,cb=window.GEO?GEO.modsCond(b):b.score_10;ca=ca==null?-1:ca;cb=cb==null?-1:cb;if(ca!==cb)return cb-ca;
+  var m1=gMods(a),m2=gMods(b);if(m1!==m2)return m2-m1;var t1=gTotal(a),t2=gTotal(b);if(t1!=null&&t2!=null&&t1!==t2)return t2-t1;return priceAsc(a,b);}
+ if(S.sort==='near'){var ka=window.GEO?GEO.kmOf(a):null,kb=window.GEO?GEO.kmOf(b):null;if((ka==null)!==(kb==null))return ka==null?1:-1;
+  if(ka!=null){var na=Math.floor(ka/NEAR_BAND),nb=Math.floor(kb/NEAR_BAND);if(na!==nb)return na-nb;}
+  var qa=gTotal(a),qb=gTotal(b);if((qa==null)!==(qb==null))return qa==null?1:-1;if(qa!=null&&qa!==qb)return qb-qa;
+  var n1=gMods(a),n2=gMods(b);if(n1!==n2)return n2-n1;if(ka!=null&&Math.round(ka)!==Math.round(kb))return ka-kb;return priceAsc(a,b);}
  if(S.sort==='pa'){return (a.price==null)-(b.price==null)||a.price-b.price;}
  if(S.sort==='pd'){return (a.price==null)-(b.price==null)||b.price-a.price;}
  if(S.sort==='yd'){return (b.year||0)-(a.year||0)||(a.price||0)-(b.price||0);}
@@ -120,7 +133,8 @@ var SUSP={none:['bad','避震未改'],partial:['warn','仅单端避震升级'],o
 function susp(b){var d=b.score_breakdown;if(!d||!d.suspension)return null;return SUSP[d.suspension]||null;}
 /* signature: value score drawn as three lap sectors, widths 5 : 3 : 2 */
 function sectors(b,big){var d=b.score_breakdown;if(!d)return '';
- var S3=[['改装',d.mods,d.mods_max],['车况',d.cond,d.cond_max],['距离',d.dist,d.dist_max]];
+ var dl=big&&window.GEO&&GEO.hasScore(b)?'距离（距'+GEO.refName()+'）':'距离';
+ var S3=[['改装',d.mods,d.mods_max],['车况',d.cond,d.cond_max],[dl,gDist(b),d.dist_max]];
  var lab='性价比分段：'+S3.map(function(s){return s[0]+' '+s[1].toFixed(1)+' / '+s[2];}).join('，');
  return '<div class="sectors'+(big?' big':'')+'" role="img" aria-label="'+lab+'">'+S3.map(function(s){var f=Math.max(0,Math.min(1,s[1]/s[2]));
   return '<div class="sec" style="flex:'+s[2]+'"><span class="sec-bar"><i style="transform:scaleX('+f.toFixed(3)+')"></i></span><span class="sec-l"><span>'+s[0]+'</span><b class="num">'+s[1].toFixed(1)+'</b>'+(big?'<small class="num">/ '+s[2]+'</small>':'')+'</span></div>';}).join('')+'</div>';}
@@ -157,10 +171,12 @@ function cardHTML(b,o){o=o||{};var t=TM[b.tier];var im=o.im;var lk=liveKind(b);
  var tag=b.flag?'<span class="tag t-flag" title="'+esc(b.flag_reason||'')+'">'+IC.flag+esc(b.flag)+'</span>':'<span class="tag '+t.cls+'">'+t.label+'</span>';
  var n=b.gal.length;
  var meta=[];if(o.model)meta.push(MM.short(o.model));meta.push(b.loc||'地区未知');if(b.year)meta.push(b.year+' 年款');(b.chips||[]).slice(0,2).forEach(function(c){meta.push(c);});
+ if(b.score_10==null&&window.GEO){var dk=GEO.kmOf(b);if(dk!=null)meta.push('距'+GEO.refName()+' '+GEO.kmText(dk));}
  var credit=b.credit_badge||b.credit||'';
  var fl=cardFlags(b);
- var score=b.score_10!=null?'<span class="score '+scoreCls(b.score_10)+'" title="AI 性价比评分（改装 5 + 车况 3 + 距离 2），不是你的打分"><i class="ai">AI</i><b class="num">'+b.score_10.toFixed(1)+'</b><small>/10</small></span>':'';
- return '<article class="card '+t.cls+(lk?' lv-off lv-'+lk:'')+(b.score_10!=null&&b.score_10>=9?' is-hot':'')+'" tabindex="0" role="group" data-id="'+b.id+'"'+(o.model?' data-model="'+o.model+'"':'')+' aria-label="'+esc((b.price==null?'价格未抓取':yen(b.price))+'，'+t.label+'，'+b.title.slice(0,60)+(lk?'，'+lvLabel(lk):''))+'">'+
+ var tv=gTotal(b);
+ var score=b.score_10!=null?'<span class="score '+scoreCls(tv)+'" title="AI 性价比评分（改装 5 + 车况 3 + 距离 2'+(window.GEO?'，距离按参考位置 '+esc(GEO.refLabel())+' 计算':'')+'），不是你的打分"><i class="ai">AI</i><b class="num">'+tv.toFixed(1)+'</b><small>/10</small></span>':'';
+ return '<article class="card '+t.cls+(lk?' lv-off lv-'+lk:'')+(b.score_10!=null&&tv>=9?' is-hot':'')+'" tabindex="0" role="group" data-id="'+b.id+'"'+(o.model?' data-model="'+o.model+'"':'')+' aria-label="'+esc((b.price==null?'价格未抓取':yen(b.price))+'，'+t.label+'，'+b.title.slice(0,60)+(lk?'，'+lvLabel(lk):''))+'">'+
   '<div class="ph">'+ph+tag+MM.wantBtn(b.id,b.title,false)+'<span class="pcount">'+IC.cam+'<span class="num">'+(n?n:'封面')+'</span></span>'+lvBadge(lk)+'</div>'+
   '<div class="cb"><div class="row1"><span class="price num'+(b.price==null?' na':'')+'">'+(b.price==null?'价格未抓取':yen(b.price))+'</span>'+score+'</div>'+
   '<h3 class="title">'+esc(b.title)+'</h3>'+
@@ -201,7 +217,7 @@ function setup(){
  var det=B.filter(function(b){return b.detail_captured;}).length;
  if(isR3()){
  $('heroMeta').innerHTML='<span>生成 '+esc(META.generated)+'</span><span>去重整车 <b class="num">'+B.length+'</b> 台</span><span>已抓详情 <b class="num">'+det+'</b> 台</span><span>图片 <b class="num">'+QA.n_imgs_embedded+'</b> 张（按需加载）</span><span class="m-x">'+esc(META.scan_label||'v2 Phase 1 赛道关键词列表穷举')+'</span>';
- $('heroNote').innerHTML='<p><b>状态：</b>'+esc(QA.status_note)+'。</p><p><b>数据口径：</b>'+B.length+' 台为 '+esc(META.scan_label||'Phase 1 赛道 / 改装类关键词')+' 去重'+(META.blindspot?' + BFS 推荐区 / 暗词盲区补漏':'')+'后的整车（已剔除 '+((QA.excluded_non_whole.rental||[]).length+(QA.excluded_non_whole.excluded||[]).length+((QA.blindspot&&QA.blindspot.excluded)||[]).length)+' 条出租 / 配件 / 已售 / 非整车）。其中 <b>'+det+'</b> 台已<b>完整抓取详情页</b>（全部缩略图 + 卖家原文 + 信用 + 规格 + 性价比评分），其余为<b>列表卡片级</b>信息（真实封面 + 标价 + 链接，档位为列表标题 / 封面初筛）；纯素车按 V2 规则只保留卡片级。</p><p>'+(META.flag_note?esc(META.flag_note):'已知异常低价（¥888 / ¥1,500 / ¥2,340）、占位价、疑似重复、一帖多车、疑似非 '+esc(MS()))+' 共 <b>'+B.filter(function(b){return b.tier==='FLAGGED';}).length+'</b> 台已隔离到「待核实/异常价」，<b>不计入</b>三档干净均价 / 中位数。</p><p><b>性价比评分</b>：改装件性价比 5 分 + 车况成色 3 分 + 距苏州距离 2 分；'+esc(MS())+' 避震必改——纯扣分无封顶：原厂避震 -1.5 / 仅单端升级 -0.6 / 前后都换 0；无赛道包围 -0.8；改装分最低 0'+(META.scoring&&META.scoring.base_stock_price?'；素车参考价 ¥'+Number(META.scoring.base_stock_price).toLocaleString('en-US')+'（'+esc(META.scoring.base_stock_basis||'')+'）':'')+'。卡片上以「避震未改」/「仅单端避震升级」标出。</p>';
+ $('heroNote').innerHTML='<p><b>状态：</b>'+esc(QA.status_note)+'。</p><p><b>数据口径：</b>'+B.length+' 台为 '+esc(META.scan_label||'Phase 1 赛道 / 改装类关键词')+' 去重'+(META.blindspot?' + BFS 推荐区 / 暗词盲区补漏':'')+'后的整车（已剔除 '+((QA.excluded_non_whole.rental||[]).length+(QA.excluded_non_whole.excluded||[]).length+((QA.blindspot&&QA.blindspot.excluded)||[]).length)+' 条出租 / 配件 / 已售 / 非整车）。其中 <b>'+det+'</b> 台已<b>完整抓取详情页</b>（全部缩略图 + 卖家原文 + 信用 + 规格 + 性价比评分），其余为<b>列表卡片级</b>信息（真实封面 + 标价 + 链接，档位为列表标题 / 封面初筛）；纯素车按 V2 规则只保留卡片级。</p><p>'+(META.flag_note?esc(META.flag_note):'已知异常低价（¥888 / ¥1,500 / ¥2,340）、占位价、疑似重复、一帖多车、疑似非 '+esc(MS()))+' 共 <b>'+B.filter(function(b){return b.tier==='FLAGGED';}).length+'</b> 台已隔离到「待核实/异常价」，<b>不计入</b>三档干净均价 / 中位数。</p><p><b>性价比评分</b>：改装件性价比 5 分 + 车况成色 3 分 + 距离 2 分（默认按距苏州，可在列表上方「参考位置」切换为山东或其他城市，距离分与总分实时重算）；'+esc(MS())+' 避震必改——纯扣分无封顶：原厂避震 -1.5 / 仅单端升级 -0.6 / 前后都换 0；无赛道包围 -0.8；改装分最低 0'+(META.scoring&&META.scoring.base_stock_price?'；素车参考价 ¥'+Number(META.scoring.base_stock_price).toLocaleString('en-US')+'（'+esc(META.scoring.base_stock_basis||'')+'）':'')+'。卡片上以「避震未改」/「仅单端避震升级」标出。</p>';
  }
  if(BOUND)return;BOUND=true;
  setTheme(document.documentElement.getAttribute('data-theme')==='dark');
@@ -225,6 +241,7 @@ function setup(){
  $('yearSel').onchange=function(){S.year=this.value;S.shown=PAGE;render();};$('condSel').onchange=function(){S.cond=this.value;S.shown=PAGE;render();};
  $('regionSel').onchange=function(){S.region=this.value;S.shown=PAGE;render();};
  $('sortSel').onchange=function(){S.sort=this.value;syncTimeBtn();render();};
+ renderRefBar();
  $('timeSortBtn').onclick=function(){S.sort=S.sort==='time'?'default':'time';$('sortSel').value=S.sort;S.shown=PAGE;syncTimeBtn();render();window.scrollTo({top:$('toolbar').offsetTop});};
  $('hideFlag').onchange=function(){S.hide=this.checked;S.shown=PAGE;render();};$('detOnly').onchange=function(){S.det=this.checked;S.shown=PAGE;render();};
  if($('lvSel')){$('lvSel').value=S.lv||'all';$('lvSel').onchange=function(){S.lv=this.value;S.shown=PAGE;render();};}
@@ -241,6 +258,21 @@ function setup(){
  $('lbimg').onclick=function(e){e.stopPropagation();lbZoom(e);};
  swipe($('lbStage'),function(d){if(!$('lb').classList.contains('zoom'))lbStep(d);});
 }
+/* ---------- 参考位置栏 ---------- */
+var REF_BOUND=false;
+function renderRefBar(){var el=$('refBar');if(!el||!window.GEO)return;
+ var rn=esc(GEO.refName());
+ el.innerHTML='<div class="ref-main"><span class="ref-l">'+svg('<path d="M12 20.5s-6.5-5.2-6.5-10.2a6.5 6.5 0 0 1 13 0c0 5-6.5 10.2-6.5 10.2z"/><circle cx="12" cy="10.2" r="2.3"/>')+'参考位置</span>'+
+  '<label class="sel refsel">'+GEO.selectHTML('refSel')+'</label>'+
+  (GEO.isDefault()?'':'<button type="button" class="linkbtn" id="refReset">回到苏州</button>')+'</div>'+
+  '<p class="ref-note">距离分（满分 2 分）按「'+rn+'」计算'+(GEO.isDefault()?'（默认，沿用原苏州口径）':'，已评分车的距离分与总分已实时重算')+'；同省或 ≤280km 为 2.0 分，越远越低。</p>';
+ if(REF_BOUND)return;REF_BOUND=true;
+ el.addEventListener('change',function(e){var s=e.target.closest('#refSel');if(!s)return;applyRef(s.value);});
+ el.addEventListener('click',function(e){if(e.target.closest('#refReset'))applyRef('江苏 苏州');});}
+function applyRef(v){if(!window.GEO)return;GEO.setRef(v,true);S.shown=PAGE;renderRefBar();render();
+ if(VIEW==='watch'&&MM.renderWatch)MM.renderWatch();
+ if(MO.on&&G.b){var mb=$('mbox');var st=mb.querySelector('.minfo');var top=st?st.scrollTop:0;var mt=$('modal').scrollTop;mb.innerHTML=detailHTML(G.b);wireModal(G.b,null);st=mb.querySelector('.minfo');if(st)st.scrollTop=top;$('modal').scrollTop=mt;}
+ if(P)renderQA();}
 function syncTimeBtn(){var b=$('timeSortBtn');if(!b)return;var on=S.sort==='time';b.setAttribute('aria-pressed',String(on));b.title=on?'当前：按时间排序（新→旧）。点击回到默认排序':'按收录 / 上架时间排序，最新的车排最前；再点一次回到默认排序';}
 function setFP(open){$('toolbar').classList.toggle('open',open);$('filterToggle').setAttribute('aria-expanded',String(open));}
 function switchTab(t){document.querySelectorAll('.tab').forEach(function(x){var on=x.getAttribute('data-tab')===t;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on));});$('p-lib').classList.toggle('on',t==='lib');$('p-qa').classList.toggle('on',t==='qa');window.scrollTo({top:0});}
@@ -254,9 +286,15 @@ var G={b:null,list:[],i:0};var LB={on:false};var MO={on:false,from:null,card:nul
 function bikeById(id){var L=(XCTX&&XCTX.bikes)||B;for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i];return null;}
 function kv(rows){return '<dl class="spec">'+rows.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+r[1]+'</dd></div>';}).join('')+'</dl>';}
 function alertBox(cls,lead,body){var ic=cls==='ok'?IC.ok:(cls==='flag'?IC.flag:(cls==='info'?IC.info:IC.warn));return '<div class="alert '+cls+'">'+ic+'<div><b>'+lead+'</b>'+body+'</div></div>';}
-function scoreBlock(b){if(b.score_10==null)return '';var d=b.score_breakdown;var s=susp(b);
- return '<section class="blk score-blk'+(b.score_10>=9?' is-hot':'')+'"><div class="sb-head"><h4>性价比评分<span class="muted">改装 5 + 车况 3 + 距离 2</span></h4><div class="sbig '+scoreCls(b.score_10)+'"><b class="num">'+b.score_10.toFixed(1)+'</b><small class="num">/ 10</small></div></div>'+
- (b.score_10>=9?'<p class="hot-note">≥ 9 分高性价比</p>':'')+sectors(b,true)+
+function distNote(b){if(!window.GEO||!GEO.hasScore(b))return '';var g=GEO.bikePlace(b),km=GEO.kmOf(b),dv=gDist(b),d=b.score_breakdown;
+ var t='距离（距'+esc(GEO.refName())+'）<b class="num">'+dv.toFixed(1)+'</b> / 2';
+ if(km!=null)t+=' · 估算直线距离 '+GEO.kmText(km)+(g&&g.level==='prov'?'（车源只标到省级，按省会估算）':'');
+ else t+=' · 车源地区未知，沿用原距离分';
+ if(!GEO.isDefault())t+=' · 原「距苏州」口径 '+d.dist.toFixed(1)+'，原总分 '+b.score_10.toFixed(1);
+ return '<p class="fine dist-note">'+t+'</p>';}
+function scoreBlock(b){if(b.score_10==null)return '';var d=b.score_breakdown;var s=susp(b);var tv=gTotal(b);
+ return '<section class="blk score-blk'+(tv>=9?' is-hot':'')+'"><div class="sb-head"><h4>性价比评分<span class="muted">改装 5 + 车况 3 + 距离 2'+(window.GEO&&!GEO.isDefault()?' · 按参考位置 '+esc(GEO.refLabel()):'')+'</span></h4><div class="sbig '+scoreCls(tv)+'"><b class="num">'+tv.toFixed(1)+'</b><small class="num">/ 10</small></div></div>'+
+ (tv>=9?'<p class="hot-note">≥ 9 分高性价比</p>':'')+sectors(b,true)+distNote(b)+
  (d.suspension&&s?'<p class="susp"><span class="fl '+s[0]+'">'+esc(s[1])+'</span><span>'+esc(d.suspension_note||'')+(d.sus_deduction>0?'；避震扣 -'+d.sus_deduction.toFixed(1):'')+(d.fairing_deduction>0?'；无赛包扣 -'+d.fairing_deduction.toFixed(1):'')+((d.sus_deduction>0||d.fairing_deduction>0)&&d.base_mod_score!=null?'（基础 '+d.base_mod_score.toFixed(1)+' → '+d.mods.toFixed(1)+'）':'')+'</span></p>':'')+
  '<p class="reason">'+esc(d.reason)+'</p><p class="fine">估算：改件二手估值约 '+(d.est_mod_value!=null?yen(d.est_mod_value):'—')+' ÷ 超出素车参考价（'+yen(d.base_price)+'）部分 '+yen(Math.max(d.premium,1000))+' = '+d.ratio+' 倍。评分为人工估算，仅供参考。</p></section>';}
 function detailHTML(b){var t=TM[b.tier];var al=[];
@@ -299,6 +337,7 @@ function detailHTML(b){var t=TM[b.tier];var al=[];
    lvBanner(b)+
    '<div class="mprice"><span class="price num'+(b.price==null?' na':'')+'">'+(b.price==null?'价格未抓取':yen(b.price))+'</span>'+(b.detail==='dom'&&b.price_text?'<span class="ptxt">'+esc(b.price_text)+'</span>':'')+'</div>'+
    '<h2 id="mTitle">'+esc(b.title)+'</h2>'+
+   (b.score_10==null&&window.GEO&&GEO.kmOf(b)!=null?'<p class="fine dk-note">距'+esc(GEO.refName())+' 估算直线距离 '+GEO.kmText(GEO.kmOf(b))+'（'+(b.loc?'车源地区：'+esc(b.loc):'按卖家所在地估算')+'）</p>':'')+
    '<a class="btn-primary" href="'+esc(b.url)+'" target="_blank" rel="noopener">在闲鱼打开原帖'+IC.ext+'</a>'+
    '<section class="minebox" id="mine" aria-label="我的打分与想要">'+MM.mineInner(b.id)+'</section>'+
    (al.length?'<div class="alerts">'+al.join('')+'</div>':'')+
@@ -388,7 +427,7 @@ function renderQA_R3(){
  G.push(gate('赛化/半赛化详情页全量抓取',dn+' / '+need.length+' 台','需进详情页的车（完整赛化 + 半赛化，含其中被隔离到异常价的）共 '+need.length+' 台。'+(dn===need.length?'已全部入库；':'<b>正在分批进行中</b>：其余 '+(need.length-dn)+' 台待抓；')+'每台须 100% 抓齐左侧全部缩略图、卖家描述 DOM 原文与卖家信用标签。',dn===need.length?'pass':'warn'));
  G.push(gate('详情完整性（缩略图数 = 已抓 = 本地图集）',okg+' / '+dn,'共 '+nGal+' 张图集图片全部下载为本地 JPEG（HTTP 200 + 可打开）；卖家描述为 DOM innerText 原文、规格键值对与卖家信用标签/资料一并入库。',okg===dn?'pass':'fail'));
  G.push(gate('BFS 推荐区收割（详情页「为你推荐」）',QA.bfs_new_ids+' 个新 ID','从已抓详情页同页 DOM 解析邻居节点共 '+QA.bfs_total_ids+' 个，其中不在 Phase 1 卡片内的新商品 ID '+QA.bfs_new_ids+' 个；尚未分类，不计入本页台数。','info'));
- G.push(gate('性价比评分（5 + 3 + 2 人工估算）',scored.length+' 台已评分','<b>'+esc(MS())+' 避震必改规则（纯扣分无封顶）</b>：原厂避震 -1.5、仅单端升级 -0.6、前后都换 0；无赛道包围 -0.8（无避震 '+scored.filter(function(b){return b.score_breakdown&&b.score_breakdown.suspension==='none';}).length+' 台、单端 '+scored.filter(function(b){return b.score_breakdown&&b.score_breakdown.suspension==='partial';}).length+' 台、前后齐全 '+scored.filter(function(b){return b.score_breakdown&&b.score_breakdown.suspension==='full';}).length+' 台）。改装件性价比 5 分（二手改件估值 ÷ 超出素车参考价）+ 车况成色 3 分（描述/照片/卖家信用）+ 距苏州距离 2 分；≥9 分高亮推送。当前已评分最高 '+Math.max.apply(null,scored.map(function(b){return b.score_10;})).toFixed(1)+' 分，≥9 分 '+scored.filter(function(b){return b.score_10>=9;}).length+' 台。'+(QA.oem_rule?'<br>'+esc(QA.oem_rule)+'。':''),'info'));
+ G.push(gate('性价比评分（5 + 3 + 2 人工估算）',scored.length+' 台已评分','<b>'+esc(MS())+' 避震必改规则（纯扣分无封顶）</b>：原厂避震 -1.5、仅单端升级 -0.6、前后都换 0；无赛道包围 -0.8（无避震 '+scored.filter(function(b){return b.score_breakdown&&b.score_breakdown.suspension==='none';}).length+' 台、单端 '+scored.filter(function(b){return b.score_breakdown&&b.score_breakdown.suspension==='partial';}).length+' 台、前后齐全 '+scored.filter(function(b){return b.score_breakdown&&b.score_breakdown.suspension==='full';}).length+' 台）。改装件性价比 5 分（二手改件估值 ÷ 超出素车参考价）+ 车况成色 3 分（描述/照片/卖家信用）+ 距离 2 分（默认按距苏州；网页可切换参考位置实时重算）；≥9 分高亮推送。当前已评分最高 '+Math.max.apply(null,scored.map(function(b){return b.score_10;})).toFixed(1)+' 分，≥9 分 '+scored.filter(function(b){return b.score_10>=9;}).length+' 台。'+(QA.oem_rule?'<br>'+esc(QA.oem_rule)+'。':''),'info'));
  G.push(gate('纯素车卡片级 byproduct',cnt('STOCK')+' 台','纯素车按 V2 规则不进详情页、不追收敛，仅保留封面缩略图 + 标价 + 链接（另有被隔离到异常价的原素车 '+B.filter(function(b){return b.tier0==='STOCK'&&b.tier==='FLAGGED';}).length+' 台）。','info'));
  G.push(gate('异常价隔离（不计入干净统计）',fl.length+' 台',Object.keys(fk).map(function(k){return k+' '+fk[k];}).join('、')+'。可用「待核实/异常价」档位查看。','pass'));
  G.push(gate('档位判定来源',META.model==='kove'?'详情页 + 实拍复核':'列表初筛',META.model==='kove'?'需进详情页的 '+need.length+' 台已按卖家原文 + 实拍逐台复核档位、赛包与避震（原厂件不计改件）；纯素车为卡片级。':'完整赛化 / 半赛化 / 纯素车 当前依据列表标题关键词与封面初筛；详情页抓取完成后按卖家原文复核，档位可能调整。','info'));

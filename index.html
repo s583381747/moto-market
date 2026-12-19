@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=status1">
+<link rel="stylesheet" href="styles.css?v=geo1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem('k350v2theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 </head><body>
@@ -42,7 +42,7 @@
   <div class="tb-row">
    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="q" placeholder="搜索标题 / 地区 / ID" autocomplete="off" aria-label="搜索车源"></label>
    <div class="pills pricePills quick" role="group" aria-label="价格区间"></div>
-   <label class="sel sort"><span class="vh">排序</span><select id="sortSel" aria-label="排序"><option value="default">默认排序</option><option value="sc">综合性价比 高→低</option><option value="pa">价格 低→高</option><option value="pd">价格 高→低</option><option value="yd">年份 新→旧</option><option value="det">已抓详情优先</option><option value="time">按时间排序 新→旧</option><option value="my_d">我的打分 高→低</option><option value="my_a">我的打分 低→高</option></select></label>
+   <label class="sel sort"><span class="vh">排序</span><select id="sortSel" aria-label="排序"><option value="default">默认排序</option><option value="sc">综合评分优先（按参考位置）</option><option value="mc">改件/车况优先（不看距离）</option><option value="near">离我最近（兼顾性价比）</option><option value="pa">价格 低→高</option><option value="pd">价格 高→低</option><option value="yd">年份 新→旧</option><option value="det">已抓详情优先</option><option value="time">按时间排序 新→旧</option><option value="my_d">我的打分 高→低</option><option value="my_a">我的打分 低→高</option></select></label>
    <button class="btn-ghost tsort" id="timeSortBtn" type="button" aria-pressed="false" aria-label="按时间排序（新→旧）" title="按收录 / 上架时间排序，最新的车排最前；再点一次回到默认排序"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>按时间排序</span><small class="ts-new" aria-hidden="true">新→旧</small></button>
    <button class="btn-ghost ftoggle" id="filterToggle" type="button" aria-expanded="false" aria-controls="fpanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="ft-l">筛选</span><span class="fcount num" id="fcount" hidden></span></button>
   </div>
@@ -59,6 +59,7 @@
  </div></div>
  <div class="wrap">
   <div class="resultbar" aria-live="polite"><div id="resTxt"></div><div id="resStat" class="num"></div></div>
+  <div class="refbar" id="refBar" role="region" aria-label="我的参考位置"></div>
   <div class="grid" id="grid"><div class="card skel" aria-hidden="true"><div class="ph"></div><div class="cb"><i></i><i></i><i></i></div></div><div class="card skel" aria-hidden="true"><div class="ph"></div><div class="cb"><i></i><i></i><i></i></div></div><div class="card skel" aria-hidden="true"><div class="ph"></div><div class="cb"><i></i><i></i><i></i></div></div><div class="card skel" aria-hidden="true"><div class="ph"></div><div class="cb"><i></i><i></i><i></i></div></div></div>
   <button class="more" id="moreBtn" type="button" hidden></button>
  </div>
@@ -71,7 +72,7 @@
  </div>
  <div id="wBody" hidden>
   <dl class="wsum" id="wSum"></dl>
-  <div class="wv-ctl"><div class="wchips" id="wChips"></div><label class="sel sort wsort"><span class="vh">排序</span><select id="wSort" aria-label="我的关注排序"><option value="recent">最近加入</option><option value="my_d">我的打分 高→低</option><option value="my_a">我的打分 低→高</option><option value="pa">价格 低→高</option><option value="pd">价格 高→低</option><option value="sc">AI 性价比分 高→低</option></select></label></div>
+  <div class="wv-ctl"><div class="wchips" id="wChips"></div><label class="sel sort wsort"><span class="vh">排序</span><select id="wSort" aria-label="我的关注排序"><option value="recent">最近加入</option><option value="my_d">我的打分 高→低</option><option value="my_a">我的打分 低→高</option><option value="pa">价格 低→高</option><option value="pd">价格 高→低</option><option value="sc">AI 性价比分 高→低</option><option value="mc">改件/车况优先（不看距离）</option><option value="near">离我最近（兼顾性价比）</option></select></label></div>
   <div class="resultbar" aria-live="polite"><div id="wRes"></div></div>
   <div class="grid" id="wGrid"></div>
  </div>
@@ -96,6 +97,7 @@
 <div class="ratepop" id="ratepop" role="dialog" aria-label="我的打分" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><p class="wrap" style="padding:20px 0">本页面需要启用 JavaScript。</p></noscript>
-<script src="social.js?v=status1" defer></script>
-<script src="app.js?v=status1" defer></script>
+<script src="geo.js?v=geo1" defer></script>
+<script src="social.js?v=geo1" defer></script>
+<script src="app.js?v=geo1" defer></script>
 </body></html>

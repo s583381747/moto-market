@@ -133,6 +133,10 @@ function renderBar(){navCount();var el=document.getElementById('myBar');if(!el||
  el.innerHTML='<span class="mb-t">'+IC.star+'我的</span>'+grp('看过','seen',SEEN)+grp('关注','want',WANT)+grp('我的打分','mine',BAND)+(active?'<button type="button" class="linkbtn" data-my="clear">清除我的筛选</button>':'');}
 
 /* ---------- 「我的关注」view ---------- */
+function GS(b){return window.GEO?GEO.total(b):(b.score_10==null?null:b.score_10);}
+function GMC(b){return window.GEO?GEO.modsCond(b):(b.score_10==null?null:b.score_10);}
+function GKM(b){return window.GEO?GEO.kmOf(b):null;}
+var NEAR_BAND=150;
 var W={model:'all',rate:'all',sort:'recent'},wSettled=false,wLoading=false;
 function priceOf(x){return x.h?x.h.b.price:(x.it.snap?x.it.snap.p:null);}
 function wItems(){var out=[];Object.keys(U.items).forEach(function(id){var it=U.items[id];if(!it.wanted)return;var h=lookup(id);out.push({id:id,it:it,h:h,m:h?h.model:(it.snap&&it.snap.m)||null});});return out;}
@@ -142,7 +146,9 @@ function wList(all){var l=all.filter(function(x){return (W.model==='all'||x.m===
  l.sort(function(a,b){var s=W.sort,d;
   if(s==='my_d'||s==='my_a'){d=nl(a.it.rating,b.it.rating);if(d)return d;if(a.it.rating!==b.it.rating)return s==='my_d'?b.it.rating-a.it.rating:a.it.rating-b.it.rating;}
   else if(s==='pa'||s==='pd'){var pa=priceOf(a),pb=priceOf(b);d=nl(pa,pb);if(d)return d;if(pa!==pb)return s==='pa'?pa-pb:pb-pa;}
-  else if(s==='sc'){var sa=a.h?a.h.b.score_10:null,sb=b.h?b.h.b.score_10:null;d=nl(sa,sb);if(d)return d;if(sa!==sb)return sb-sa;}
+  else if(s==='sc'){var sa=a.h?GS(a.h.b):null,sb=b.h?GS(b.h.b):null;d=nl(sa,sb);if(d)return d;if(sa!==sb)return sb-sa;}
+  else if(s==='mc'){var ma=a.h?GMC(a.h.b):null,mb2=b.h?GMC(b.h.b):null;d=nl(ma,mb2);if(d)return d;if(ma!==mb2)return mb2-ma;var xa=a.h&&a.h.b.score_breakdown?a.h.b.score_breakdown.mods:0,xb=b.h&&b.h.b.score_breakdown?b.h.b.score_breakdown.mods:0;if(xa!==xb)return xb-xa;}
+  else if(s==='near'){var ka=a.h?GKM(a.h.b):null,kb=b.h?GKM(b.h.b):null;d=nl(ka,kb);if(d)return d;if(ka!=null){var ba=Math.floor(ka/NEAR_BAND),bb=Math.floor(kb/NEAR_BAND);if(ba!==bb)return ba-bb;}var ta=a.h?GS(a.h.b):null,tb=b.h?GS(b.h.b):null;d=nl(ta,tb);if(d)return d;if(ta!=null&&ta!==tb)return tb-ta;if(ka!=null&&Math.round(ka)!==Math.round(kb))return ka-kb;}
   return (b.it.wanted_at||0)-(a.it.wanted_at||0);});return l;}
 function renderWatchHead(){
  var all=wItems(),n=all.length;var el=document.getElementById('wSum');if(!el)return;
@@ -242,5 +248,5 @@ function init(){
 document.addEventListener('DOMContentLoaded',init);
 return {pass:pass,cmpMine:cmpMine,renderBar:renderBar,wantBtn:wantBtn,actHTML:actHTML,mineInner:mineInner,short:function(m){return SHORT[m]||'';},
  ctx:function(model){if(model&&MODEL_CACHE[model]){var d=MODEL_CACHE[model];XCTX={bikes:d.bikes,imgs:d.imgs,meta:d.meta,model:model};}else XCTX=null;},
- setView:setView,showWatch:showWatch,rating:rating,wanted:wanted,toast:toast,_state:function(){return U;}};
+ setView:setView,showWatch:showWatch,renderWatch:renderWatch,rating:rating,wanted:wanted,toast:toast,_state:function(){return U;}};
 })();
