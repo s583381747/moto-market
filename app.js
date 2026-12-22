@@ -30,6 +30,7 @@ var IC={
  heart:svg('<path d="M12 19.6s-7.1-4.4-7.1-9.7A3.9 3.9 0 0 1 12 7.7a3.9 3.9 0 0 1 7.1 2.2c0 5.3-7.1 9.7-7.1 9.7z"/>'),
  star:svg('<path d="m12 4.3 2.35 4.9 5.35.7-3.95 3.7 1 5.3L12 16.3l-4.75 2.6 1-5.3L4.3 9.9l5.35-.7z"/>'),
  eye:svg('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.75"/>'),
+ phone:svg('<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.8 18.3h2.4"/>'),
  eyeoff:svg('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.75"/><path d="M4.5 4.5l15 15"/>'),
  ban:svg('<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>'),
  down:svg('<path d="M12 4.5v10M7.5 10 12 14.5 16.5 10M5 19.5h14"/>'),
@@ -281,6 +282,14 @@ function swipe(el,fn){var x0=null,y0=0;el.addEventListener('touchstart',function
 function focusables(root){return [].slice.call(root.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(function(x){return x.offsetParent!==null||x===document.activeElement;});}
 function trap(e,root){var f=focusables(root);if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}else if(!root.contains(document.activeElement)){e.preventDefault();a.focus();}}
 
+/* ---------- Xianyu links: desktop / mobile H5 / open App ---------- */
+function xyItemId(b){var id=String(b.id==null?'':b.id).trim();if(/^\d+$/.test(id))return id;var m=/[?&]id=(\d+)/.exec(String(b.url||''));return m?m[1]:'';}
+function xyLinks(b){var id=xyItemId(b);
+ var pc='<a class="btn-primary" href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">'+(id?'电脑版闲鱼':'在闲鱼打开原帖')+IC.ext+'</a>';
+ if(!id)return pc;
+ return '<div class="xy-links" role="group" aria-label="在闲鱼打开">'+pc+
+  '<a class="btn-xy" href="https://h5.m.goofish.com/item?id='+id+'" target="_blank" rel="noopener noreferrer">手机版闲鱼'+IC.ext+'</a>'+
+  '<a class="btn-xy btn-xy-app" href="fleamarket://item?id='+id+'">'+IC.phone+'打开闲鱼 App</a></div>';}
 /* ---------- detail sheet ---------- */
 var G={b:null,list:[],i:0};var LB={on:false};var MO={on:false,from:null,card:null};
 function bikeById(id){var L=(XCTX&&XCTX.bikes)||B;for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i];return null;}
@@ -338,7 +347,7 @@ function detailHTML(b){var t=TM[b.tier];var al=[];
    '<div class="mprice"><span class="price num'+(b.price==null?' na':'')+'">'+(b.price==null?'价格未抓取':yen(b.price))+'</span>'+(b.detail==='dom'&&b.price_text?'<span class="ptxt">'+esc(b.price_text)+'</span>':'')+'</div>'+
    '<h2 id="mTitle">'+esc(b.title)+'</h2>'+
    (b.score_10==null&&window.GEO&&GEO.kmOf(b)!=null?'<p class="fine dk-note">距'+esc(GEO.refName())+' 估算直线距离 '+GEO.kmText(GEO.kmOf(b))+'（'+(b.loc?'车源地区：'+esc(b.loc):'按卖家所在地估算')+'）</p>':'')+
-   '<a class="btn-primary" href="'+esc(b.url)+'" target="_blank" rel="noopener">在闲鱼打开原帖'+IC.ext+'</a>'+
+   xyLinks(b)+
    '<section class="minebox" id="mine" aria-label="我的打分与想要">'+MM.mineInner(b.id)+'</section>'+
    (al.length?'<div class="alerts">'+al.join('')+'</div>':'')+
    scoreBlock(b)+desc+sel+
