@@ -4,9 +4,9 @@
    Storage: localStorage["moto_market_user_state_v1"] = {version:1, items:{[id]:{rating,wanted,rated_at,wanted_at,updated_at,snap}}} */
 var MM=(function(){
 var KEY='moto_market_user_state_v1';
-var MODELS=['kove','r3','r15'];
-var LABEL={kove:'凯越 350RR',r3:'雅马哈 R3',r15:'雅马哈 R15'};
-var SHORT={kove:'凯越 350RR',r3:'R3',r15:'R15'};
+var MODELS=['kove','r3','r15','gpr250r'];
+var LABEL={kove:'凯越 350RR',r3:'雅马哈 R3',r15:'雅马哈 R15',gpr250r:'阿普利亚 GPR250R'};
+var SHORT={kove:'凯越 350RR',r3:'R3',r15:'R15',gpr250r:'GPR250R'};
 var memOnly=false,warned=false,lastBrowse='';
 function now(){return Date.now();}
 function blank(){return {version:1,items:{}};}

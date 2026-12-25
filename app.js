@@ -3,8 +3,8 @@
 var P,B,IM,QA,CONV,META;
 var XCTX=null,VIEW='browse'; /* XCTX: other-model context while a 我的关注 card's detail sheet is open; VIEW: browse | watch */
 function CM(){return (XCTX&&XCTX.meta)||META;}
-function isR3(){var M=CM();return !!(M&&(M.model==='r3'||M.model==='r15'||M.model==='kove'||M.scored));}
-function MK(){var M=CM();return M&&M.model==='r15'?'r15':(M&&M.model==='r3'?'r3':'kove');}
+function isR3(){var M=CM();return !!(M&&(M.model==='r3'||M.model==='r15'||M.model==='kove'||M.model==='gpr250r'||M.scored));}
+function MK(){var M=CM();var m=M&&M.model;return (m==='r15'||m==='r3'||m==='gpr250r')?m:'kove';}
 function MN(){var M=CM();return isR3()?(M.model_name||'雅马哈 R3'):'凯越 350RR / 赫雷兹';}
 function MS(){var M=CM();return isR3()?(M.model_short||(M.model_name||'雅马哈 R3').replace('雅马哈 ','')):'凯越 350RR';}
 function $(id){return document.getElementById(id);}
@@ -458,8 +458,8 @@ function renderQA_R3(){
   '<h2 class="h2">待核实/异常价 隔离清单</h2>'+flt+
   '<h2 class="h2">Phase 1 · 列表穷举日志 <span class="sub">（V2，'+rows.length+' 页）</span></h2><p class="lead">「新增去重卡片」为该页相对此前已见卡片的新增去重数（含随后判定为整车的卡片）。</p>'+ct+
   '<h2 class="h2">已知缺口与下一步</h2>'+gaps;}
-var MODEL_FILES={kove:'data/kove350-v2.json',r3:'data/yamaha-r3-v2.json',r15:'data/yamaha-r15-v2.json'};var MODEL_CACHE={};var CUR_MODEL=null;var LOAD_SEQ=0;
-function modelFromHash(){return /^#r15\b/.test(location.hash)?'r15':(/^#r3\b/.test(location.hash)?'r3':'kove');}
+var MODEL_FILES={kove:'data/kove350-v2.json',r3:'data/yamaha-r3-v2.json',r15:'data/yamaha-r15-v2.json',gpr250r:'data/aprilia-gpr250r-v2.json'};var MODEL_CACHE={};var CUR_MODEL=null;var LOAD_SEQ=0;
+function modelFromHash(){return /^#gpr250r\b/.test(location.hash)?'gpr250r':(/^#r15\b/.test(location.hash)?'r15':(/^#r3\b/.test(location.hash)?'r3':'kove'));}
 function fetchModel(m){if(MODEL_CACHE[m])return Promise.resolve(MODEL_CACHE[m]);return fetch(MODEL_FILES[m],{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){MODEL_CACHE[m]=d;COUNTS[m]=d.bikes.length;return d;});}
 function loadModel(m){if(m===CUR_MODEL&&P)return;var seq=++LOAD_SEQ;document.body.classList.add('loading');
  function done(data){if(seq!==LOAD_SEQ)return;var first=CUR_MODEL===null;CUR_MODEL=m;if(!first){try{closeLB();}catch(e){}try{closeModal();}catch(e){}resetFilters(true);}
@@ -474,7 +474,7 @@ function prefetchOther(m){var os=Object.keys(MODEL_FILES).filter(function(k){ret
 document.querySelector('.models').addEventListener('click',function(e){var a=e.target.closest('a.model[data-model]');if(!a)return;e.preventDefault();
  var m=a.getAttribute('data-model');var h=m==='kove'?'':'#'+m;
  MM.setView('browse',h);if(location.hash!==h){history.pushState(null,'',h||location.pathname+location.search);}loadModel(m);});
-function route(){if(location.hash==='#watch'){MM.showWatch();return;}MM.setView('browse',location.hash==='#r3'||location.hash==='#r15'?location.hash:'');loadModel(modelFromHash());}
+function route(){if(location.hash==='#watch'){MM.showWatch();return;}MM.setView('browse',location.hash==='#r3'||location.hash==='#r15'||location.hash==='#gpr250r'?location.hash:'');loadModel(modelFromHash());}
 window.addEventListener('hashchange',route);
 window.addEventListener('popstate',route);
 route();
