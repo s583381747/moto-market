@@ -2671,5 +2671,32 @@
   "w": 450,
   "h": 600,
   "bytes": 65506
+ },
+ {
+  "idx": 297,
+  "src": "https://img.alicdn.com/bao/uploaded/i3/O1CN01ON81U8b0zsF3thGS~livephoto~_!!4611686018427386196-0-fleamarket.jpg",
+  "role": "cover",
+  "file": "images/aprilia-gpr250r-v2/1111391909571_cover.jpg",
+  "w": 1920,
+  "h": 1440,
+  "bytes": 663894
+ },
+ {
+  "idx": 298,
+  "src": "https://img.alicdn.com/bao/uploaded/i4/2220719549427/O1CN01uz2Fi4c2PaI3thGS_!!4611686018427382771-0-xy_item.jpg",
+  "role": "cover",
+  "file": "images/aprilia-gpr250r-v2/1110281770523_cover.jpg",
+  "w": 1920,
+  "h": 1440,
+  "bytes": 347352
+ },
+ {
+  "idx": 299,
+  "src": "https://img.alicdn.com/bao/uploaded/i3/O1CN01OYrsUD1n1KxbHCaDW~livephoto~_!!4611686018427386037-53-fleamarket.heic",
+  "role": "cover",
+  "file": "images/aprilia-gpr250r-v2/1058502700319_cover.jpg",
+  "w": 1920,
+  "h": 1440,
+  "bytes": 1042499
  }
 ]
