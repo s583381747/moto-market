@@ -1626,7 +1626,7 @@
    "score_flagged": false,
    "live_status": "在售",
    "last_checked_at": "2026-12-25T18:40:00+08:00",
-   "last_seen_live_at": "2026-12-26T15:35:00+08:00",
+   "last_seen_live_at": "2026-12-26T14:12:17-05:00",
    "highlights": "浙江杭州，江浙沪；¥6,650 价格不高，CNC脚踏",
    "drawbacks": "过户三次；原厂避震、街车壳"
   },
@@ -2998,7 +2998,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 91,
-   "last_seen_live_at": "2026-12-26T15:35:00+08:00"
+   "last_seen_live_at": "2026-12-26T14:12:17-05:00"
   },
   {
    "id": "1065566286066",
@@ -6142,7 +6142,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 156,
-   "last_seen_live_at": "2026-12-26T15:35:00+08:00"
+   "last_seen_live_at": "2026-12-26T14:12:17-05:00"
   },
   {
    "id": "1085984971551",
@@ -7484,7 +7484,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 184,
-   "last_seen_live_at": "2026-12-26T15:35:00+08:00"
+   "last_seen_live_at": "2026-12-26T14:12:17-05:00"
   },
   {
    "id": "1112250412172",
@@ -7531,7 +7531,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 185,
-   "last_seen_live_at": "2026-12-26T15:35:00+08:00"
+   "last_seen_live_at": "2026-12-26T14:12:17-05:00"
   },
   {
    "id": "1108566331380",
@@ -7625,7 +7625,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 187,
-   "last_seen_live_at": "2026-12-26T15:35:00+08:00"
+   "last_seen_live_at": "2026-12-26T14:12:17-05:00"
   },
   {
    "id": "1092220397432",
@@ -7672,7 +7672,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 188,
-   "last_seen_live_at": "2026-12-26T15:35:00+08:00"
+   "last_seen_live_at": "2026-12-26T14:12:17-05:00"
   },
   {
    "id": "1104498927893",
@@ -12796,7 +12796,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 297,
-   "last_seen_live_at": "2026-12-26T15:35:00+08:00"
+   "last_seen_live_at": "2026-12-26T14:12:17-05:00"
   },
   {
    "id": "1110281770523",
@@ -12843,7 +12843,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 298,
-   "last_seen_live_at": "2026-12-26T15:35:00+08:00"
+   "last_seen_live_at": "2026-12-26T14:12:17-05:00"
   },
   {
    "id": "1058502700319",
@@ -13321,7 +13321,7 @@
   ]
  },
  "meta": {
-  "generated": "2026-12-26 15:35 (北京时间 CST) 手动增量",
+  "generated": "2026-12-27 03:15 (北京时间 CST) 手动增量（12-26 晚间）",
   "source": "incremental/run_20261225_gpr250/cards.json + details.json",
   "model": "gpr250r",
   "model_name": "阿普利亚 GPR250R",
