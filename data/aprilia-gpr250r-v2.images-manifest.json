@@ -2887,5 +2887,95 @@
   "w": 1440,
   "h": 1920,
   "bytes": 259834
+ },
+ {
+  "idx": 321,
+  "src": "https://img.alicdn.com/bao/uploaded/i1/2213210711004/O1CN01JQpXhGOtBSD2vHAO_!!4611686018427380700-0-xy_item.jpg_450x10000Q90.jpg_.webp",
+  "role": "cover",
+  "file": "images/aprilia-gpr250r-v2/1112655481060_cover.jpg",
+  "w": 450,
+  "h": 600,
+  "bytes": 68625
+ },
+ {
+  "idx": 322,
+  "src": "https://img.alicdn.com/bao/uploaded/i2/2201531568564/O1CN01TWsxIuZ8yNJ68gFc_!!4611686018427384244-0-xy_item.jpg",
+  "role": "cover",
+  "file": "images/aprilia-gpr250r-v2/1111665993938_cover.jpg",
+  "w": 3024,
+  "h": 4032,
+  "bytes": 2832901
+ },
+ {
+  "idx": 323,
+  "src": "https://img.alicdn.com/bao/uploaded/i1/2209555365057/O1CN01WeuGnD1nEA3eaBSrk_!!4611686018427387073-53-xy_item.heic",
+  "role": "cover",
+  "file": "images/aprilia-gpr250r-v2/1068012260951_cover.jpg",
+  "w": 1920,
+  "h": 1440,
+  "bytes": 651205
+ },
+ {
+  "idx": 324,
+  "src": "https://img.alicdn.com/bao/uploaded/i2/O1CN01OCpq0cB0hmJ2vmNw~livephoto~_!!4611686018427382530-0-fleamarket.jpg",
+  "role": "cover",
+  "file": "images/aprilia-gpr250r-v2/1083306047780_cover.jpg",
+  "w": 1444,
+  "h": 1920,
+  "bytes": 625165
+ },
+ {
+  "idx": 325,
+  "src": "https://img.alicdn.com/bao/uploaded/i1/150248897/O1CN01aephTVZ9u8L2b8QS_!!4611686018427387329-0-xy_item.jpg_450x10000Q90.jpg_.webp",
+  "role": "cover",
+  "file": "images/aprilia-gpr250r-v2/1111249326943_cover.jpg",
+  "w": 450,
+  "h": 675,
+  "bytes": 44633
+ },
+ {
+  "idx": 326,
+  "src": "https://img.alicdn.com/bao/uploaded/i1/150248897/O1CN01aephTVZ9u8L2b8QS_!!4611686018427387329-0-xy_item.jpg",
+  "role": "gal",
+  "file": "images/aprilia-gpr250r-v2/1111249326943_1.jpg",
+  "w": 1280,
+  "h": 1920,
+  "bytes": 236603
+ },
+ {
+  "idx": 327,
+  "src": "https://img.alicdn.com/bao/uploaded/i3/150248897/O1CN01s0FFcko2iHF2b8QS_!!4611686018427387329-0-xy_item.jpg",
+  "role": "gal",
+  "file": "images/aprilia-gpr250r-v2/1111249326943_2.jpg",
+  "w": 1280,
+  "h": 1920,
+  "bytes": 358361
+ },
+ {
+  "idx": 328,
+  "src": "https://img.alicdn.com/bao/uploaded/i3/150248897/O1CN01RzuESxo9eXK2b8QS_!!4611686018427387329-0-xy_item.jpg",
+  "role": "gal",
+  "file": "images/aprilia-gpr250r-v2/1111249326943_3.jpg",
+  "w": 1280,
+  "h": 1920,
+  "bytes": 211050
+ },
+ {
+  "idx": 329,
+  "src": "https://img.alicdn.com/bao/uploaded/i3/150248897/O1CN01tQPALPD6lDG2b8QS_!!4611686018427387329-0-xy_item.jpg",
+  "role": "gal",
+  "file": "images/aprilia-gpr250r-v2/1111249326943_4.jpg",
+  "w": 1280,
+  "h": 1920,
+  "bytes": 168005
+ },
+ {
+  "idx": 330,
+  "src": "https://img.alicdn.com/bao/uploaded/i1/150248897/O1CN01YnK0OPfaSoE2b8QS_!!4611686018427387329-0-xy_item.jpg",
+  "role": "gal",
+  "file": "images/aprilia-gpr250r-v2/1111249326943_5.jpg",
+  "w": 1280,
+  "h": 1920,
+  "bytes": 138929
  }
 ]

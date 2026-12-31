@@ -2998,7 +2998,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 91,
-   "last_seen_live_at": "2026-12-29T12:28:27-05:00"
+   "last_seen_live_at": "2026-12-31T02:35:15-05:00"
   },
   {
    "id": "1065566286066",
@@ -6142,7 +6142,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 156,
-   "last_seen_live_at": "2026-12-29T12:28:27-05:00"
+   "last_seen_live_at": "2026-12-31T02:35:15-05:00"
   },
   {
    "id": "1085984971551",
@@ -7484,7 +7484,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 184,
-   "last_seen_live_at": "2026-12-29T12:28:27-05:00"
+   "last_seen_live_at": "2026-12-31T02:35:15-05:00"
   },
   {
    "id": "1112250412172",
@@ -7625,7 +7625,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 187,
-   "last_seen_live_at": "2026-12-29T12:28:27-05:00"
+   "last_seen_live_at": "2026-12-31T02:35:15-05:00"
   },
   {
    "id": "1092220397432",
@@ -7672,7 +7672,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 188,
-   "last_seen_live_at": "2026-12-29T12:28:27-05:00"
+   "last_seen_live_at": "2026-12-31T02:35:15-05:00"
   },
   {
    "id": "1104498927893",
@@ -13125,7 +13125,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 304,
-   "last_seen_live_at": "2026-12-29T12:28:27-05:00"
+   "last_seen_live_at": "2026-12-31T02:35:15-05:00"
   },
   {
    "id": "1110118663552",
@@ -13172,7 +13172,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 305,
-   "last_seen_live_at": "2026-12-29T12:28:27-05:00"
+   "last_seen_live_at": "2026-12-31T02:35:15-05:00"
   },
   {
    "id": "1109920087741",
@@ -13219,7 +13219,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 306,
-   "last_seen_live_at": "2026-12-29T12:28:27-05:00"
+   "last_seen_live_at": "2026-12-31T02:35:15-05:00"
   },
   {
    "id": "1113087208313",
@@ -13313,7 +13313,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 308,
-   "last_seen_live_at": "2026-12-29T12:28:27-05:00"
+   "last_seen_live_at": "2026-12-31T02:35:15-05:00"
   },
   {
    "id": "1110105591899",
@@ -13360,7 +13360,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 309,
-   "last_seen_live_at": "2026-12-29T12:28:27-05:00"
+   "last_seen_live_at": "2026-12-31T02:35:15-05:00"
   },
   {
    "id": "1110865006963",
@@ -13407,7 +13407,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 310,
-   "last_seen_live_at": "2026-12-29T12:28:27-05:00"
+   "last_seen_live_at": "2026-12-31T02:35:15-05:00"
   },
   {
    "id": "1112346085512",
@@ -13454,7 +13454,7 @@
    "seller_credit": null,
    "description": null,
    "card_img": 311,
-   "last_seen_live_at": "2026-12-29T12:28:27-05:00"
+   "last_seen_live_at": "2026-12-31T02:35:15-05:00"
   },
   {
    "id": "1113148932328",
@@ -13704,7 +13704,335 @@
    "score_flagged": false,
    "live_status": "在售",
    "last_checked_at": "2026-12-29T12:28:27-05:00",
-   "last_seen_live_at": "2026-12-29T12:28:27-05:00"
+   "last_seen_live_at": "2026-12-31T02:35:15-05:00"
+  },
+  {
+   "id": "1112655481060",
+   "url": "https://www.goofish.com/item?id=1112655481060",
+   "title": "24年阿普利亚GPR250R，250cc双缸水冷汽油跑车，个 人自用一手，0次过户，手续齐全，支持过户，保险到明年八月，无改装，加了手机支架，动力足，操控好，骑着拉风，适合新手练手、通勤代步，成色几乎全新，轻微使用痕迹，4000公里，没出过事故，可以试车，价格11111",
+   "title_fid": "card",
+   "notes": [],
+   "price": null,
+   "loc": "陕西",
+   "year": null,
+   "isnew": true,
+   "chips": [],
+   "credit": null,
+   "wanted": null,
+   "drop": null,
+   "cpv": "",
+   "card": "",
+   "tags": "",
+   "src": [
+    "incr_20261231_manual"
+   ],
+   "queries": [
+    "B_gpr250r_new"
+   ],
+   "captured_at": "2026-12-31T02:35:15-05:00",
+   "gal_src": null,
+   "detail": "list",
+   "tier0": "STOCK",
+   "tier": "STOCK",
+   "why": "纯素车（卡片级 byproduct，按 V2 规则不进详情页；手动增量 2026-12-31 手动增量）",
+   "gal": [],
+   "has_real_img": true,
+   "n_img": 1,
+   "cover_only": true,
+   "has_cover_url": true,
+   "gal_src_note": null,
+   "price_raw": "价格私聊",
+   "needs_full_detail": false,
+   "cover_local": "images/aprilia-gpr250r-v2/1112655481060_cover.jpg",
+   "gallery_local": [],
+   "mod_value_used_est": null,
+   "sus_deduction": null,
+   "fairing_deduction": null,
+   "seller_credit": null,
+   "description": null,
+   "card_img": 321,
+   "last_seen_live_at": "2026-12-31T02:35:15-05:00"
+  },
+  {
+   "id": "1111665993938",
+   "url": "https://www.goofish.com/item?id=1111665993938",
+   "title": "因为实习了没有时间骑车了，出22年gpr250战斗小子摩托车",
+   "title_fid": "card",
+   "notes": [],
+   "price": 5888,
+   "loc": null,
+   "year": null,
+   "isnew": true,
+   "chips": [],
+   "credit": null,
+   "wanted": null,
+   "drop": null,
+   "cpv": "",
+   "card": "",
+   "tags": "",
+   "src": [
+    "incr_20261231_manual"
+   ],
+   "queries": [
+    "B_gpr250r_new"
+   ],
+   "captured_at": "2026-12-31T02:35:15-05:00",
+   "gal_src": null,
+   "detail": "list",
+   "tier0": "STOCK",
+   "tier": "STOCK",
+   "why": "纯素车（卡片级 byproduct，按 V2 规则不进详情页；手动增量 2026-12-31 手动增量）",
+   "gal": [],
+   "has_real_img": true,
+   "n_img": 1,
+   "cover_only": true,
+   "has_cover_url": true,
+   "gal_src_note": null,
+   "price_raw": "¥5888",
+   "needs_full_detail": false,
+   "cover_local": "images/aprilia-gpr250r-v2/1111665993938_cover.jpg",
+   "gallery_local": [],
+   "mod_value_used_est": null,
+   "sus_deduction": null,
+   "fairing_deduction": null,
+   "seller_credit": null,
+   "description": null,
+   "card_img": 322,
+   "last_seen_live_at": "2026-12-31T02:35:15-05:00"
+  },
+  {
+   "id": "1068012260951",
+   "url": "https://www.goofish.com/item?id=1068012260951",
+   "title": "阿普利亚gpr250 21款22上牌 1.4w公里 保险到明",
+   "title_fid": "card",
+   "notes": [],
+   "price": 8000,
+   "loc": null,
+   "year": null,
+   "isnew": true,
+   "chips": [],
+   "credit": null,
+   "wanted": null,
+   "drop": null,
+   "cpv": "",
+   "card": "",
+   "tags": "",
+   "src": [
+    "incr_20261231_manual"
+   ],
+   "queries": [
+    "B_gpr250r_new"
+   ],
+   "captured_at": "2026-12-31T02:35:15-05:00",
+   "gal_src": null,
+   "detail": "list",
+   "tier0": "STOCK",
+   "tier": "STOCK",
+   "why": "纯素车（卡片级 byproduct，按 V2 规则不进详情页；手动增量 2026-12-31 手动增量）",
+   "gal": [],
+   "has_real_img": true,
+   "n_img": 1,
+   "cover_only": true,
+   "has_cover_url": true,
+   "gal_src_note": null,
+   "price_raw": "¥8000",
+   "needs_full_detail": false,
+   "cover_local": "images/aprilia-gpr250r-v2/1068012260951_cover.jpg",
+   "gallery_local": [],
+   "mod_value_used_est": null,
+   "sus_deduction": null,
+   "fairing_deduction": null,
+   "seller_credit": null,
+   "description": null,
+   "card_img": 323,
+   "last_seen_live_at": "2026-12-31T02:35:15-05:00"
+  },
+  {
+   "id": "1083306047780",
+   "url": "https://www.goofish.com/item?id=1083306047780",
+   "title": "阿普利亚GPR250运动版",
+   "title_fid": "card",
+   "notes": [],
+   "price": 8400,
+   "loc": null,
+   "year": null,
+   "isnew": true,
+   "chips": [],
+   "credit": null,
+   "wanted": null,
+   "drop": null,
+   "cpv": "",
+   "card": "",
+   "tags": "",
+   "src": [
+    "incr_20261231_manual"
+   ],
+   "queries": [
+    "B_gpr250r_new"
+   ],
+   "captured_at": "2026-12-31T02:35:15-05:00",
+   "gal_src": null,
+   "detail": "list",
+   "tier0": "STOCK",
+   "tier": "STOCK",
+   "why": "纯素车（卡片级 byproduct，按 V2 规则不进详情页；手动增量 2026-12-31 手动增量）",
+   "gal": [],
+   "has_real_img": true,
+   "n_img": 1,
+   "cover_only": true,
+   "has_cover_url": true,
+   "gal_src_note": null,
+   "price_raw": "¥8400",
+   "needs_full_detail": false,
+   "cover_local": "images/aprilia-gpr250r-v2/1083306047780_cover.jpg",
+   "gallery_local": [],
+   "mod_value_used_est": null,
+   "sus_deduction": null,
+   "fairing_deduction": null,
+   "seller_credit": null,
+   "description": null,
+   "card_img": 324,
+   "last_seen_live_at": "2026-12-31T02:35:15-05:00"
+  },
+  {
+   "id": "1111249326943",
+   "url": "https://www.goofish.com/item?id=1111249326943",
+   "title": "阿普利亚GPR250R仿赛摩托车，银黑配色带红绿轮圈拉花，颜值真的很能打！250cc汽油水冷单缸，国四电喷，动力够用声浪也好听。配全彩TFT液晶仪表、前后碟刹，日常通勤跑山都很合适.",
+   "title_fid": "detail",
+   "notes": [],
+   "price": 10800,
+   "loc": "陕西 西安",
+   "year": 2023,
+   "isnew": true,
+   "chips": [],
+   "credit": null,
+   "wanted": null,
+   "drop": null,
+   "cpv": "",
+   "card": "",
+   "tags": "西安 | 9小时前来过 | 来闲鱼10年 | 卖出21件宝贝 | 好评率100%",
+   "src": [
+    "incr_20261231_manual"
+   ],
+   "queries": [
+    "B_gpr250r_new"
+   ],
+   "captured_at": "2026-12-31T02:35:15-05:00",
+   "gal_src": "v2",
+   "detail": "dom",
+   "tier0": "STOCK",
+   "tier": "STOCK",
+   "why": "详情页+实拍5图复核：23年银黑阿普利亚 GPR250R（陕西西安，0过户，里程0.1万公里以内），银黑配色带红绿轮圈拉花，实拍原厂手把、后视镜和街车壳，描述未列改装，仅写有使用痕迹、原地倒过 → 纯素车",
+   "gal": [
+    326,
+    327,
+    328,
+    329,
+    330
+   ],
+   "has_real_img": true,
+   "n_img": 6,
+   "cover_only": false,
+   "has_cover_url": true,
+   "gal_src_note": "v2",
+   "price_raw": "¥10800",
+   "needs_full_detail": true,
+   "cover_local": "images/aprilia-gpr250r-v2/1111249326943_cover.jpg",
+   "gallery_local": [
+    "images/aprilia-gpr250r-v2/1111249326943_1.jpg",
+    "images/aprilia-gpr250r-v2/1111249326943_2.jpg",
+    "images/aprilia-gpr250r-v2/1111249326943_3.jpg",
+    "images/aprilia-gpr250r-v2/1111249326943_4.jpg",
+    "images/aprilia-gpr250r-v2/1111249326943_5.jpg"
+   ],
+   "mod_value_used_est": 0,
+   "sus_deduction": 1.5,
+   "fairing_deduction": 0.8,
+   "seller_credit": null,
+   "description": "阿普利亚GPR250R仿赛摩托车，银黑配色带红绿轮圈拉花，颜值真的很能打！250cc汽油水冷单缸，国四电喷，动力够用声浪也好听。配全彩TFT液晶仪表、前后碟刹，日常通勤跑山都很合适.\n\n有使用痕迹，原地倒过，发动机状态正常，轮胎刹车片都还厚。女生骑。很爱惜，没有暴力驾驶过,除了日常保养没大修过、手续齐全，大本行驶证牌照都在，保险有效，必须过户。\n可以小刀，不要上来大砍价，我可以慢出 .不卖跳水价.",
+   "card_img": 325,
+   "detail_captured": true,
+   "images": [
+    "images/aprilia-gpr250r-v2/1111249326943_1.jpg",
+    "images/aprilia-gpr250r-v2/1111249326943_2.jpg",
+    "images/aprilia-gpr250r-v2/1111249326943_3.jpg",
+    "images/aprilia-gpr250r-v2/1111249326943_4.jpg",
+    "images/aprilia-gpr250r-v2/1111249326943_5.jpg"
+   ],
+   "thumb_count": 5,
+   "captured": 5,
+   "match": true,
+   "desc": "阿普利亚GPR250R仿赛摩托车，银黑配色带红绿轮圈拉花，颜值真的很能打！250cc汽油水冷单缸，国四电喷，动力够用声浪也好听。配全彩TFT液晶仪表、前后碟刹，日常通勤跑山都很合适.\n\n有使用痕迹，原地倒过，发动机状态正常，轮胎刹车片都还厚。女生骑。很爱惜，没有暴力驾驶过,除了日常保养没大修过、手续齐全，大本行驶证牌照都在，保险有效，必须过户。\n可以小刀，不要上来大砍价，我可以慢出 .不卖跳水价.",
+   "seller_description": "阿普利亚GPR250R仿赛摩托车，银黑配色带红绿轮圈拉花，颜值真的很能打！250cc汽油水冷单缸，国四电喷，动力够用声浪也好听。配全彩TFT液晶仪表、前后碟刹，日常通勤跑山都很合适.\n\n有使用痕迹，原地倒过，发动机状态正常，轮胎刹车片都还厚。女生骑。很爱惜，没有暴力驾驶过,除了日常保养没大修过、手续齐全，大本行驶证牌照都在，保险有效，必须过户。\n可以小刀，不要上来大砍价，我可以慢出 .不卖跳水价.",
+   "specs": {
+    "品牌：": "阿普利亚",
+    "型号：": "其他",
+    "能源类型：": "汽油",
+    "车源所在地：": "陕西 西安",
+    "过户次数：": "0次",
+    "成色：": "明显使用痕迹",
+    "类型：": "其他",
+    "里程：": "0.1万公里以内",
+    "排量：": "250cc",
+    "上牌地：": "陕 A",
+    "上牌时间：": "2023年 02月",
+    "电池类型：": "其他"
+   },
+   "structured_specs": {
+    "品牌：": "阿普利亚",
+    "型号：": "其他",
+    "能源类型：": "汽油",
+    "车源所在地：": "陕西 西安",
+    "过户次数：": "0次",
+    "成色：": "明显使用痕迹",
+    "类型：": "其他",
+    "里程：": "0.1万公里以内",
+    "排量：": "250cc",
+    "上牌地：": "陕 A",
+    "上牌时间：": "2023年 02月",
+    "电池类型：": "其他"
+   },
+   "seller": "伊斯坦布尔",
+   "seller_meta": "西安 | 9小时前来过 | 来闲鱼10年 | 卖出21件宝贝 | 好评率100%",
+   "seller_credit_badge": null,
+   "seller_loc": "陕西 西安",
+   "price_text": "¥10800",
+   "views": 66,
+   "detail_warnings": [
+    "详情页信用徽章仅以图片呈现或为空，DOM 无文字（西安 | 9小时前来过 | 来闲鱼10年 | 卖出21件宝贝 | 好评率100%）"
+   ],
+   "score_10": 3.2,
+   "score_breakdown": {
+    "mods": 0,
+    "cond": 2.2,
+    "dist": 1.0,
+    "mods_max": 5,
+    "cond_max": 3,
+    "dist_max": 2,
+    "est_mod_value": 0,
+    "v_used": 0,
+    "value_basis": "used",
+    "parts": [],
+    "base_price": 7800,
+    "premium": 3000,
+    "ratio": 0.0,
+    "base_mod_score": 0.0,
+    "mods_raw": 0,
+    "mods_capped": false,
+    "suspension": "none",
+    "sus_tier": "none",
+    "sus_deduction": 1.5,
+    "has_track_fairings": false,
+    "fairing_deduction": 0.8,
+    "suspension_note": "实拍前后避震为 GPR250R 原厂外观，未见升级 → 原厂避震未改（改装分 -1.5）",
+    "cond_note": "0过户、低里程，但平台成色「明显使用痕迹」，卖家写原地倒过；卖家来闲鱼10年/卖出21件/好评率100%",
+    "dist_note": "陕西西安（距苏州约1,139km）",
+    "reason": "改件二手估值约 ¥0 ÷ 超出素车部分 ¥3000 = 0.00 → 基础 0.0；实拍前后避震为 GPR250R 原厂外观，未见升级 → 原厂避震未改（改装分 -1.5）；无赛道包围（街车壳，改装分 -0.8） → 改装分 0.0"
+   },
+   "score_flagged": false,
+   "live_status": "在售",
+   "last_checked_at": "2026-12-31T02:35:15-05:00",
+   "last_seen_live_at": "2026-12-31T02:35:15-05:00"
   }
  ],
  "imgs": [
@@ -14028,19 +14356,29 @@
   "images/aprilia-gpr250r-v2/1112162729868_3.jpg",
   "images/aprilia-gpr250r-v2/1112162729868_4.jpg",
   "images/aprilia-gpr250r-v2/1112162729868_5.jpg",
-  "images/aprilia-gpr250r-v2/1112162729868_6.jpg"
+  "images/aprilia-gpr250r-v2/1112162729868_6.jpg",
+  "images/aprilia-gpr250r-v2/1112655481060_cover.jpg",
+  "images/aprilia-gpr250r-v2/1111665993938_cover.jpg",
+  "images/aprilia-gpr250r-v2/1068012260951_cover.jpg",
+  "images/aprilia-gpr250r-v2/1083306047780_cover.jpg",
+  "images/aprilia-gpr250r-v2/1111249326943_cover.jpg",
+  "images/aprilia-gpr250r-v2/1111249326943_1.jpg",
+  "images/aprilia-gpr250r-v2/1111249326943_2.jpg",
+  "images/aprilia-gpr250r-v2/1111249326943_3.jpg",
+  "images/aprilia-gpr250r-v2/1111249326943_4.jpg",
+  "images/aprilia-gpr250r-v2/1111249326943_5.jpg"
  ],
  "qa": {
-  "dl_total": 321,
-  "dl_ok": 321,
-  "dl_cover": 260,
-  "dl_gal": 61,
+  "dl_total": 331,
+  "dl_ok": 331,
+  "dl_cover": 265,
+  "dl_gal": 66,
   "v1_total": 0,
   "v1_ok": 0,
-  "n_bikes": 260,
-  "n_real": 260,
+  "n_bikes": 265,
+  "n_real": 265,
   "nocover": [],
-  "n_imgs_embedded": 321,
+  "n_imgs_embedded": 331,
   "mb_b64": 0,
   "v2_detail": [
    {
@@ -14133,6 +14471,13 @@
     "cap": 6,
     "match": true,
     "desc_len": 147
+   },
+   {
+    "id": "1111249326943",
+    "thumb": 5,
+    "cap": 5,
+    "match": true,
+    "desc_len": 200
    }
   ],
   "needs_full_detail": 12,
@@ -14175,6 +14520,19 @@
     "detail": [
      "1112162729868"
     ]
+   },
+   {
+    "run": "2026-12-31 手动增量",
+    "added": [
+     "1112655481060",
+     "1111665993938",
+     "1068012260951",
+     "1083306047780",
+     "1111249326943"
+    ],
+    "detail": [
+     "1111249326943"
+    ]
    }
   ]
  },
@@ -14186,7 +14544,7 @@
   ]
  },
  "meta": {
-  "generated": "2026-12-30 01:30 (北京时间 CST) 手动增量（12-29）",
+  "generated": "2026-12-31 手动增量（12-31）",
   "source": "incremental/run_20261225_gpr250/cards.json + details.json",
   "model": "gpr250r",
   "model_name": "阿普利亚 GPR250R",
@@ -14196,7 +14554,7 @@
   "final": true,
   "final_tiers": {
    "半赛化": 13,
-   "纯素车": 247
+   "纯素车": 252
   },
   "scoring": {
    "version": "v2-final-used-2026-12-11",
